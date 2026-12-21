@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "guideId": "fastapi-study-guide",
-  "status": "planned",
+  "status": "in-progress",
   "locales": [
     "en",
     "pt-BR",
@@ -83,7 +83,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/what-is-fastapi/README.md",
             "pt-BR": "modules/m00/what-is-fastapi/README.pt-BR.md",
@@ -116,7 +116,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/python-environment/README.md",
             "pt-BR": "modules/m00/python-environment/README.pt-BR.md",
@@ -149,7 +149,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/asgi-and-uvicorn/README.md",
             "pt-BR": "modules/m00/asgi-and-uvicorn/README.pt-BR.md",
@@ -182,7 +182,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/first-application/README.md",
             "pt-BR": "modules/m00/first-application/README.pt-BR.md",
@@ -215,7 +215,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/interactive-docs/README.md",
             "pt-BR": "modules/m00/interactive-docs/README.pt-BR.md",
@@ -248,7 +248,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/project-layout/README.md",
             "pt-BR": "modules/m00/project-layout/README.pt-BR.md",
@@ -281,7 +281,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/reload-and-debugging/README.md",
             "pt-BR": "modules/m00/reload-and-debugging/README.pt-BR.md",
@@ -314,7 +314,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/calling-your-api/README.md",
             "pt-BR": "modules/m00/calling-your-api/README.pt-BR.md",

@@ -3,8 +3,8 @@
 [English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
 
 - 00 · Discovery & Planning: approved
-- 01 · Project Foundation & Governance: in progress
-- 02 · Getting Started & Environment: planned
+- 01 · Project Foundation & Governance: completed
+- 02 · Getting Started & Environment: in progress ([spec](specs/getting-started/README.md))
 - 03 · Path Operations & Routing: planned
 - 04 · Pydantic Models & Validation: planned
 - 05 · Dependencies & App Structure: planned

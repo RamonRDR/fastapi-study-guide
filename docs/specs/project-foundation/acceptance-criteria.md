@@ -2,7 +2,7 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 01: 01A–01C closed, 01D in progress. Checked items have recorded evidence; everything else is pending. Do not equate a file or green CI with final acceptance. AC-01.03 stays open: the description, website and six initial topics are set, and the full institutional topic set is applied before the release, when the content exists.
+Sprint 01: 01A–01D closed; only AC-01.03 stays open. Checked items have recorded evidence; everything else is pending. Do not equate a file or green CI with final acceptance. AC-01.03 stays open: the description, website and six initial topics are set, and the full institutional topic set is applied before the release, when the content exists.
 
 - [x] AC-01.01 · Public repository and correct slug
 - [x] AC-01.02 · MIT license and main branch
@@ -23,8 +23,8 @@ Sprint 01: 01A–01C closed, 01D in progress. Checked items have recorded eviden
 - [x] AC-01.17 · Ruleset and strict checks verified
 - [x] AC-01.18 · Squash-only and other protections
 - [x] AC-01.19 · Post-merge gates passed
-- [ ] AC-01.20 · Manifest with 13 modules and 106 planned entries
-- [ ] AC-01.21 · Curriculum IDs, objectives and prerequisites
-- [ ] AC-01.22 · Standard profile and target inventory
-- [ ] AC-01.23 · Preliminary contracts, Inventory Service and execution boundaries
-- [ ] AC-01.24 · Final audit and authorized closure
+- [x] AC-01.20 · Manifest with 13 modules and 106 planned entries
+- [x] AC-01.21 · Curriculum IDs, objectives and prerequisites
+- [x] AC-01.22 · Standard profile and target inventory
+- [x] AC-01.23 · Preliminary contracts, Inventory Service and execution boundaries
+- [x] AC-01.24 · Final audit and authorized closure

@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 02 candidate: eight M00 lessons in three languages (24 files), M00 start and solution folders, fixed M00 smoke with urllib and curl, publication and lesson tests; guide status in-progress.
+- Sprint 01D merged (`5f7b009`); Sprint 01 completed.
 - Sprint 01D candidate: planned curriculum manifest (13 modules, 106 entries), schema, curriculum validator and negative fixtures, preliminary contracts, Inventory Service 0.1.0 read-only skeleton with fixed contract cases.
 - Sprint 01B merged (`5d2149c`, rewritten as `f721db4`); Sprint 01C strict required checks configured.
 - Sprint 01B candidate: foundation documents, ten ADRs, repository configuration, bootstrap validator and tests, hashed dependency lock, fixed loopback FastAPI smoke and CI on Ubuntu, Windows and macOS. No release or tag created.

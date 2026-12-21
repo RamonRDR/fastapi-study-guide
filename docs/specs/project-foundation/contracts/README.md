@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.1.0, proposed in Sprint 01D and accepted only after its authorized squash. No integration is active.
+Status: 0.1.0, accepted with the authorized squash of Sprint 01D. No integration is active.
 
 ## 1. Curriculum manifest
 
