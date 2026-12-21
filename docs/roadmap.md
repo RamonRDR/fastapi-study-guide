@@ -1,0 +1,28 @@
+# Roadmap v1.0.0
+
+[English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
+
+- 00 · Discovery & Planning: approved
+- 01 · Project Foundation & Governance: in progress
+- 02 · Getting Started & Environment: planned
+- 03 · Path Operations & Routing: planned
+- 04 · Pydantic Models & Validation: planned
+- 05 · Dependencies & App Structure: planned
+- 06 · Errors & Responses: planned
+- 07 · Persistence, ORM & Migrations: planned
+- 08 · Authentication, Authorization & Security: planned
+- 09 · Testing FastAPI Apps: planned
+- 10 · Async, Background Tasks & Performance: planned
+- 11 · OpenAPI, Contracts & Versioning: planned
+- 12 · Practical Projects: planned
+- 13 · FastAPI Reference: planned
+- 14 · Quizzes & Challenges: planned
+- 15 · Technical Interviews: planned
+- 16 · Mock Interviews: planned
+- 17 · Learning Hub Foundation: planned
+- 18 · Curriculum Final QA: planned
+- 19 · Visual Identity: planned
+- 20 · README & Repository Presentation: planned
+- 21 · Final Release v1.0.0: planned
+
+Sprint 00 discovery approved by the maintainer on 2026-12-21: FastAPI Study Guide, guide ID `fastapi-study-guide`, Standard profile, the Inventory Service built with a pinned FastAPI stack on loopback with SQLite, dependency policy with exact versions and hashes, sprints 00–21. Each PR still needs its own gates and squash authorization. Integration with the Learning Hub after the release requires separate approval.
