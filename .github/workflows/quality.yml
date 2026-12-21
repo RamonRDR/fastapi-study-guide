@@ -36,7 +36,9 @@ jobs:
           python --version
       - name: Foundation, locale links, dependency lock and heuristic secret checks
         run: python scripts/validate.py
-      - name: Bootstrap unit tests (standard library only)
+      - name: Curriculum contract (standard library only)
+        run: python -m scripts.validate_curriculum
+      - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 
   fastapi-smoke:
@@ -73,3 +75,6 @@ jobs:
       - name: Fixed loopback FastAPI smoke
         shell: bash
         run: '"$PY" scripts/fastapi_smoke.py'
+      - name: Inventory Service contract cases
+        shell: bash
+        run: '"$PY" scripts/inventory_service_smoke.py'
