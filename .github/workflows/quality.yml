@@ -41,6 +41,8 @@ jobs:
 
   fastapi-smoke:
     name: FastAPI Smoke (${{ matrix.os }})
+    # Runs after Repository Quality, so the two macOS jobs never wait for a runner at the same time.
+    needs: quality
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
