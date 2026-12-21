@@ -78,7 +78,7 @@ Use --reload only during development. Do not send tracebacks to clients, because
 
 ## Guided activity
 
-Fix the buggy route in a copy of the file, so that it returns the price in cents. Start your copy, request /price and check that the log line now ends with 200 OK.
+Copy buggy.py to fixed.py in the same folder and fix the route there, so that it returns the price in cents. Run the same command with fixed:app instead of buggy:app, request /price and check that the log line now ends with 200 OK.
 
 ## Summary
 

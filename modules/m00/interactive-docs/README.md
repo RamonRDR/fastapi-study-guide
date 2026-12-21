@@ -54,7 +54,13 @@ Execute really runs the operation, so later, with writes, it will change data. T
 
 ## Guided activity
 
-Add a docstring to the health function in the start folder, restart and reload /docs. Where does the text appear? Then find it in /openapi.json.
+Stop the solution with Ctrl+C and run your own application from the start folder, with the health route from the previous lesson:
+
+```bash
+python -m uvicorn main:app --app-dir inventory-service/steps/m00/start --host 127.0.0.1 --port 8000
+```
+
+Add a docstring to the health function in the main.py of the start folder, restart this server and reload /docs. Where does the text appear? Then find it in /openapi.json.
 
 ## Summary
 

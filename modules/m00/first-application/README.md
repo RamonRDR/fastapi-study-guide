@@ -73,7 +73,7 @@ A health check is usually open to anyone who can reach the service. Return only 
 
 ## Guided activity
 
-Add a second route, GET /about, that returns the name of the service and your fictional warehouse. Restart, request it with curl and check the status and the content type.
+In the main.py of the start folder, add a second route, GET /about, that returns the name of the service and your fictional warehouse. Start the server with the start folder command, request it with curl and check the status and the content type.
 
 ## Summary
 

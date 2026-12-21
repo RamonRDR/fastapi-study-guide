@@ -78,7 +78,7 @@ Use --reload só durante o desenvolvimento. Não envie tracebacks aos clientes, 
 
 ## Atividade guiada
 
-Corrija a rota com erro em uma cópia do arquivo, para que ela retorne o preço em centavos. Inicie a sua cópia, peça /price e confira se a linha do log agora termina com 200 OK.
+Copie buggy.py para fixed.py na mesma pasta e corrija a rota ali, para que ela retorne o preço em centavos. Execute o mesmo comando com fixed:app no lugar de buggy:app, peça /price e confira se a linha do log agora termina com 200 OK.
 
 ## Resumo
 

@@ -73,7 +73,7 @@ Um health check costuma ficar aberto a quem alcança o serviço. Retorne só que
 
 ## Atividade guiada
 
-Adicione uma segunda rota, GET /about, que retorna o nome do serviço e do seu depósito fictício. Reinicie, faça a requisição com curl e confira o status e o content type.
+No main.py da pasta start, adicione uma segunda rota, GET /about, que retorna o nome do serviço e do seu depósito fictício. Inicie o servidor com o comando da pasta start, faça a requisição com curl e confira o status e o content type.
 
 ## Resumo
 

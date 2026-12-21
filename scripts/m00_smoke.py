@@ -50,7 +50,7 @@ CASES = {
         ("curl -I http://127.0.0.1:8000/docs", 200, HTML, None),
         ("curl -I http://127.0.0.1:8000/redoc", 200, HTML, None),
         ("curl http://127.0.0.1:8000/openapi.json", 200, JSON, None),
-    )),),
+    )), (START, (("curl -I http://127.0.0.1:8000/docs", 200, HTML, None),))),
     "project-layout": ((SERVICE, (("curl http://127.0.0.1:8000/health", 200, JSON, SERVICE_HEALTH),)),),
     "reload-and-debugging": ((BUGGY, (
         ("curl -i http://127.0.0.1:8000/price", 500, TEXT, "Internal Server Error"),)),),

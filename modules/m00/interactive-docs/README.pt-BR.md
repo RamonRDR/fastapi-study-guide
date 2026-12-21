@@ -54,7 +54,13 @@ O Execute executa mesmo a operação, então mais adiante, com escrita, ele vai 
 
 ## Atividade guiada
 
-Adicione uma docstring à função health na pasta start, reinicie e recarregue /docs. Onde o texto aparece? Depois encontre-o em /openapi.json.
+Pare a solução com Ctrl+C e execute a sua própria aplicação, da pasta start, com a rota health da lição anterior:
+
+```bash
+python -m uvicorn main:app --app-dir inventory-service/steps/m00/start --host 127.0.0.1 --port 8000
+```
+
+Adicione uma docstring à função health no main.py da pasta start, reinicie este servidor e recarregue /docs. Onde o texto aparece? Depois encontre-o em /openapi.json.
 
 ## Resumo
 

@@ -73,7 +73,7 @@ Un health check suele estar abierto a cualquiera que alcance el servicio. Devuel
 
 ## Actividad guiada
 
-Añade una segunda ruta, GET /about, que devuelva el nombre del servicio y de tu almacén ficticio. Reinicia, haz la solicitud con curl y comprueba el estado y el content type.
+En el main.py de la carpeta start, añade una segunda ruta, GET /about, que devuelva el nombre del servicio y de tu almacén ficticio. Inicia el servidor con el comando de la carpeta start, haz la solicitud con curl y comprueba el estado y el content type.
 
 ## Resumen
 
