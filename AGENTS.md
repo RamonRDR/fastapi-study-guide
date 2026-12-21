@@ -1,0 +1,7 @@
+# Agent instructions
+
+[English](AGENTS.md) · [Português](docs/localized/AGENTS.pt-BR.md) · [Español](docs/localized/AGENTS.es.md)
+
+Each PR: scope approval, verify baseline, authorized branch, implementation/tests, PR, Actions logs, Codex Review on exact HEAD, fix and revalidate findings, separate Final Pre-Merge Audit, explicit squash authorization, squash, post-merge main CI/commit/tree/parent/branch/protection verification, closure. No direct push to main, auto-merge, bypass, force push, or unresolved review threads. Conventional Commits in English; maintainer noreply authorship; verify actual metadata. Signal green is not permission. The maintainer created the active ruleset `main protection` before the bootstrap PR (PR required, squash only, linear history, resolved conversations, no bypass, no force push or deletion of main, auto-delete head branches); strict required checks are added by the administrator only after their real names appear in CI, and are read back before further work. Never disable checks to merge.
+
+Read the constitution and specification. Validators, QA tooling and their tests use only the Python standard library; the FastAPI stack is installed only from the hashed lock `requirements/runtime.txt` (ADR-0003). Keep locale parity; no unreviewed generated claims, real credentials or personal data, third-party APIs in practice or CI, servers bound beyond loopback, or private Drive links. Preserve existing guide releases. Run the validator, the unit tests and the FastAPI smoke; report limitations and do not fabricate results.

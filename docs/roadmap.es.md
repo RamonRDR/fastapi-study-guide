@@ -1,0 +1,28 @@
+# Roadmap v1.0.0
+
+[English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
+
+- 00 · Discovery & Planning: aprobado
+- 01 · Fundación y gobernanza del proyecto: en curso
+- 02 · Primeros pasos y entorno: planificado
+- 03 · Path operations y enrutamiento: planificado
+- 04 · Modelos Pydantic y validación: planificado
+- 05 · Dependencias y estructura de la aplicación: planificado
+- 06 · Errores y respuestas: planificado
+- 07 · Persistencia, ORM y migraciones: planificado
+- 08 · Autenticación, autorización y seguridad: planificado
+- 09 · Pruebas de aplicaciones FastAPI: planificado
+- 10 · Async, tareas en segundo plano y rendimiento: planificado
+- 11 · OpenAPI, contratos y versionado: planificado
+- 12 · Proyectos prácticos: planificado
+- 13 · Referencia de FastAPI: planificado
+- 14 · Quizzes y desafíos: planificado
+- 15 · Entrevistas técnicas: planificado
+- 16 · Simulacros de entrevista: planificado
+- 17 · Fundación del Learning Hub: planificado
+- 18 · QA final del currículo: planificado
+- 19 · Identidad visual: planificado
+- 20 · README y presentación del repositorio: planificado
+- 21 · Release final v1.0.0: planificado
+
+Discovery del Sprint 00 aprobado por el mantenedor el 2026-12-21: FastAPI Study Guide, ID de la guía `fastapi-study-guide`, perfil Standard, el Inventory Service construido con un stack de FastAPI fijado, en loopback y con SQLite, política de dependencias con versiones exactas y hashes, sprints 00–21. Cada PR aún necesita sus propios gates y la autorización de squash. La integración con el Learning Hub después de la release requiere aprobación separada.

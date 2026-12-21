@@ -223,3 +223,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local QA and disposable workspaces
+.local/
+.scratch/
+*.local.log
+.DS_Store
+Thumbs.db
