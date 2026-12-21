@@ -1,0 +1,167 @@
+{
+  "contractVersion": "0.1.0",
+  "cases": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "mediaType": "application/json",
+      "body": {
+        "status": "ok",
+        "serviceVersion": "0.1.0"
+      }
+    },
+    {
+      "name": "product-list",
+      "method": "GET",
+      "path": "/products",
+      "status": 200,
+      "mediaType": "application/json",
+      "body": {
+        "items": [
+          {
+            "id": 1,
+            "sku": "CBL-001",
+            "name": "USB-C cable 1 m",
+            "category": "cables",
+            "priceCents": 1290,
+            "quantity": 120
+          },
+          {
+            "id": 2,
+            "sku": "CBL-002",
+            "name": "HDMI cable 2 m",
+            "category": "cables",
+            "priceCents": 2450,
+            "quantity": 45
+          },
+          {
+            "id": 3,
+            "sku": "STO-001",
+            "name": "Storage box small",
+            "category": "storage",
+            "priceCents": 890,
+            "quantity": 300
+          },
+          {
+            "id": 4,
+            "sku": "STO-002",
+            "name": "Storage box large",
+            "category": "storage",
+            "priceCents": 1590,
+            "quantity": 0
+          },
+          {
+            "id": 5,
+            "sku": "TOL-001",
+            "name": "Screwdriver set",
+            "category": "tools",
+            "priceCents": 3990,
+            "quantity": 18
+          },
+          {
+            "id": 6,
+            "sku": "TOL-002",
+            "name": "Cable tester",
+            "category": "tools",
+            "priceCents": 5490,
+            "quantity": 7
+          }
+        ],
+        "total": 6
+      }
+    },
+    {
+      "name": "product-item",
+      "method": "GET",
+      "path": "/products/CBL-001",
+      "status": 200,
+      "mediaType": "application/json",
+      "body": {
+        "id": 1,
+        "sku": "CBL-001",
+        "name": "USB-C cable 1 m",
+        "category": "cables",
+        "priceCents": 1290,
+        "quantity": 120
+      }
+    },
+    {
+      "name": "product-missing",
+      "method": "GET",
+      "path": "/products/ZZZ-999",
+      "status": 404,
+      "mediaType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "No product has this SKU."
+      }
+    },
+    {
+      "name": "invalid-sku",
+      "method": "GET",
+      "path": "/products/abc",
+      "status": 422,
+      "mediaType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Unprocessable Content",
+        "status": 422,
+        "detail": "The request has invalid parameters.",
+        "errors": [
+          {
+            "loc": [
+              "path",
+              "sku"
+            ],
+            "type": "string_pattern_mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown-path",
+      "method": "GET",
+      "path": "/orders",
+      "status": 404,
+      "mediaType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "No resource matches this path."
+      }
+    },
+    {
+      "name": "method-not-allowed",
+      "method": "DELETE",
+      "path": "/products/CBL-001",
+      "status": 405,
+      "mediaType": "application/problem+json",
+      "headers": {
+        "Allow": "GET"
+      },
+      "body": {
+        "type": "about:blank",
+        "title": "Method Not Allowed",
+        "status": 405,
+        "detail": "This resource does not support DELETE."
+      }
+    },
+    {
+      "name": "openapi-document",
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "mediaType": "application/json",
+      "bodyPaths": {
+        "openapi": "3.1.0",
+        "info.title": "Inventory Service",
+        "info.version": "0.1.0"
+      }
+    }
+  ]
+}

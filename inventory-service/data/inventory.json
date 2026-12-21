@@ -1,0 +1,16 @@
+{
+  "datasetVersion": "0.1.0",
+  "categories": [
+    {"id": "cables", "name": "Cables"},
+    {"id": "storage", "name": "Storage"},
+    {"id": "tools", "name": "Tools"}
+  ],
+  "products": [
+    {"id": 1, "sku": "CBL-001", "name": "USB-C cable 1 m", "category": "cables", "priceCents": 1290, "quantity": 120},
+    {"id": 2, "sku": "CBL-002", "name": "HDMI cable 2 m", "category": "cables", "priceCents": 2450, "quantity": 45},
+    {"id": 3, "sku": "STO-001", "name": "Storage box small", "category": "storage", "priceCents": 890, "quantity": 300},
+    {"id": 4, "sku": "STO-002", "name": "Storage box large", "category": "storage", "priceCents": 1590, "quantity": 0},
+    {"id": 5, "sku": "TOL-001", "name": "Screwdriver set", "category": "tools", "priceCents": 3990, "quantity": 18},
+    {"id": 6, "sku": "TOL-002", "name": "Cable tester", "category": "tools", "priceCents": 5490, "quantity": 7}
+  ]
+}

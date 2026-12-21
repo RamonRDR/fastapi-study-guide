@@ -129,7 +129,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("fastapi==", direct)
 
     def test_quality_tooling_uses_standard_library_only(self):
-        for relative in ("scripts/validate.py", "tests/test_bootstrap.py"):
+        for relative in ("scripts/validate.py", "scripts/validate_curriculum.py",
+                         "tests/test_bootstrap.py", "tests/test_curriculum.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):

@@ -1,0 +1,3701 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "fastapi-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceEntries": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started & Environment",
+        "pt-BR": "Primeiros passos e ambiente",
+        "es": "Primeros pasos y entorno"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.what-is-fastapi",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What FastAPI Is",
+            "pt-BR": "O que é o FastAPI",
+            "es": "Qué es FastAPI"
+          },
+          "objectives": {
+            "en": [
+              "Explain what FastAPI is, how it builds on Starlette and Pydantic, and where it fits in a Python backend"
+            ],
+            "pt-BR": [
+              "Explicar o que é o FastAPI, como ele se apoia no Starlette e no Pydantic e onde ele entra em um backend Python"
+            ],
+            "es": [
+              "Explicar qué es FastAPI, cómo se apoya en Starlette y Pydantic y dónde encaja en un backend Python"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/what-is-fastapi/README.md",
+            "pt-BR": "modules/m00/what-is-fastapi/README.pt-BR.md",
+            "es": "modules/m00/what-is-fastapi/README.es.md"
+          }
+        },
+        {
+          "id": "m00.python-environment",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Python, Virtual Environments and Pinned Dependencies",
+            "pt-BR": "Python, ambientes virtuais e dependências fixadas",
+            "es": "Python, entornos virtuales y dependencias fijadas"
+          },
+          "objectives": {
+            "en": [
+              "Create a virtual environment and install the pinned stack from the hashed lock"
+            ],
+            "pt-BR": [
+              "Criar um ambiente virtual e instalar a stack fixada a partir do lock com hashes"
+            ],
+            "es": [
+              "Crear un entorno virtual e instalar el stack fijado a partir del lock con hashes"
+            ]
+          },
+          "prerequisites": [
+            "m00.what-is-fastapi"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/python-environment/README.md",
+            "pt-BR": "modules/m00/python-environment/README.pt-BR.md",
+            "es": "modules/m00/python-environment/README.es.md"
+          }
+        },
+        {
+          "id": "m00.asgi-and-uvicorn",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "ASGI and the Uvicorn Server",
+            "pt-BR": "ASGI e o servidor Uvicorn",
+            "es": "ASGI y el servidor Uvicorn"
+          },
+          "objectives": {
+            "en": [
+              "Describe the ASGI interface and run an application with uvicorn on 127.0.0.1"
+            ],
+            "pt-BR": [
+              "Descrever a interface ASGI e executar uma aplicação com o uvicorn em 127.0.0.1"
+            ],
+            "es": [
+              "Describir la interfaz ASGI y ejecutar una aplicación con uvicorn en 127.0.0.1"
+            ]
+          },
+          "prerequisites": [
+            "m00.python-environment"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/asgi-and-uvicorn/README.md",
+            "pt-BR": "modules/m00/asgi-and-uvicorn/README.pt-BR.md",
+            "es": "modules/m00/asgi-and-uvicorn/README.es.md"
+          }
+        },
+        {
+          "id": "m00.first-application",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First FastAPI Application",
+            "pt-BR": "Sua primeira aplicação FastAPI",
+            "es": "Tu primera aplicación FastAPI"
+          },
+          "objectives": {
+            "en": [
+              "Write and run a minimal application that answers a JSON health check"
+            ],
+            "pt-BR": [
+              "Escrever e executar uma aplicação mínima que responde a um health check em JSON"
+            ],
+            "es": [
+              "Escribir y ejecutar una aplicación mínima que responde a un health check en JSON"
+            ]
+          },
+          "prerequisites": [
+            "m00.asgi-and-uvicorn"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/first-application/README.md",
+            "pt-BR": "modules/m00/first-application/README.pt-BR.md",
+            "es": "modules/m00/first-application/README.es.md"
+          }
+        },
+        {
+          "id": "m00.interactive-docs",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Interactive Docs: Swagger UI and ReDoc",
+            "pt-BR": "Documentação interativa: Swagger UI e ReDoc",
+            "es": "Documentación interactiva: Swagger UI y ReDoc"
+          },
+          "objectives": {
+            "en": [
+              "Explore the generated /docs and /redoc pages and send a request from them"
+            ],
+            "pt-BR": [
+              "Explorar as páginas /docs e /redoc geradas e enviar uma requisição a partir delas"
+            ],
+            "es": [
+              "Explorar las páginas /docs y /redoc generadas y enviar una solicitud desde ellas"
+            ]
+          },
+          "prerequisites": [
+            "m00.first-application"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/interactive-docs/README.md",
+            "pt-BR": "modules/m00/interactive-docs/README.pt-BR.md",
+            "es": "modules/m00/interactive-docs/README.es.md"
+          }
+        },
+        {
+          "id": "m00.project-layout",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Project Layout and the Inventory Service",
+            "pt-BR": "Estrutura do projeto e o Inventory Service",
+            "es": "Estructura del proyecto y el Inventory Service"
+          },
+          "objectives": {
+            "en": [
+              "Navigate the Inventory Service starting point and reference solution folders"
+            ],
+            "pt-BR": [
+              "Navegar pelas pastas de ponto de partida e de solução de referência do Inventory Service"
+            ],
+            "es": [
+              "Navegar por las carpetas de punto de partida y de solución de referencia del Inventory Service"
+            ]
+          },
+          "prerequisites": [
+            "m00.interactive-docs"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/project-layout/README.md",
+            "pt-BR": "modules/m00/project-layout/README.pt-BR.md",
+            "es": "modules/m00/project-layout/README.es.md"
+          }
+        },
+        {
+          "id": "m00.reload-and-debugging",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Auto-reload, Logs and Debugging",
+            "pt-BR": "Recarga automática, logs e depuração",
+            "es": "Recarga automática, logs y depuración"
+          },
+          "objectives": {
+            "en": [
+              "Use auto-reload during development and read server logs to find a failing request"
+            ],
+            "pt-BR": [
+              "Usar a recarga automática durante o desenvolvimento e ler os logs do servidor para achar uma requisição com falha"
+            ],
+            "es": [
+              "Usar la recarga automática durante el desarrollo y leer los logs del servidor para encontrar una solicitud con fallo"
+            ]
+          },
+          "prerequisites": [
+            "m00.project-layout"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/reload-and-debugging/README.md",
+            "pt-BR": "modules/m00/reload-and-debugging/README.pt-BR.md",
+            "es": "modules/m00/reload-and-debugging/README.es.md"
+          }
+        },
+        {
+          "id": "m00.calling-your-api",
+          "moduleId": "M00",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Calling Your API with curl and Python",
+            "pt-BR": "Chamando sua API com curl e Python",
+            "es": "Llamar a tu API con curl y Python"
+          },
+          "objectives": {
+            "en": [
+              "Send requests to the local service with curl and urllib and read status, headers and body"
+            ],
+            "pt-BR": [
+              "Enviar requisições ao serviço local com curl e urllib e ler status, headers e corpo"
+            ],
+            "es": [
+              "Enviar solicitudes al servicio local con curl y urllib y leer estado, headers y cuerpo"
+            ]
+          },
+          "prerequisites": [
+            "m00.reload-and-debugging"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/calling-your-api/README.md",
+            "pt-BR": "modules/m00/calling-your-api/README.pt-BR.md",
+            "es": "modules/m00/calling-your-api/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Path Operations & Routing",
+        "pt-BR": "Path operations e roteamento",
+        "es": "Path operations y enrutamiento"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.path-operations",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Path Operations and HTTP Methods",
+            "pt-BR": "Path operations e métodos HTTP",
+            "es": "Path operations y métodos HTTP"
+          },
+          "objectives": {
+            "en": [
+              "Declare GET, POST, PUT, PATCH and DELETE path operations with decorators"
+            ],
+            "pt-BR": [
+              "Declarar path operations GET, POST, PUT, PATCH e DELETE com decorators"
+            ],
+            "es": [
+              "Declarar path operations GET, POST, PUT, PATCH y DELETE con decoradores"
+            ]
+          },
+          "prerequisites": [
+            "m00.calling-your-api"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/path-operations/README.md",
+            "pt-BR": "modules/m01/path-operations/README.pt-BR.md",
+            "es": "modules/m01/path-operations/README.es.md"
+          }
+        },
+        {
+          "id": "m01.path-parameters",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Path Parameters and Type Conversion",
+            "pt-BR": "Parâmetros de path e conversão de tipos",
+            "es": "Parámetros de path y conversión de tipos"
+          },
+          "objectives": {
+            "en": [
+              "Declare typed path parameters and observe automatic conversion and validation"
+            ],
+            "pt-BR": [
+              "Declarar parâmetros de path tipados e observar a conversão e a validação automáticas"
+            ],
+            "es": [
+              "Declarar parámetros de path tipados y observar la conversión y la validación automáticas"
+            ]
+          },
+          "prerequisites": [
+            "m01.path-operations"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/path-parameters/README.md",
+            "pt-BR": "modules/m01/path-parameters/README.pt-BR.md",
+            "es": "modules/m01/path-parameters/README.es.md"
+          }
+        },
+        {
+          "id": "m01.query-parameters",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Query Parameters, Defaults and Optional Values",
+            "pt-BR": "Parâmetros de query, valores padrão e opcionais",
+            "es": "Parámetros de query, valores por defecto y opcionales"
+          },
+          "objectives": {
+            "en": [
+              "Declare required, optional and defaulted query parameters"
+            ],
+            "pt-BR": [
+              "Declarar parâmetros de query obrigatórios, opcionais e com valor padrão"
+            ],
+            "es": [
+              "Declarar parámetros de query obligatorios, opcionales y con valor por defecto"
+            ]
+          },
+          "prerequisites": [
+            "m01.path-parameters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/query-parameters/README.md",
+            "pt-BR": "modules/m01/query-parameters/README.pt-BR.md",
+            "es": "modules/m01/query-parameters/README.es.md"
+          }
+        },
+        {
+          "id": "m01.parameter-validation",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Validating Parameters with Path and Query",
+            "pt-BR": "Validando parâmetros com Path e Query",
+            "es": "Validar parámetros con Path y Query"
+          },
+          "objectives": {
+            "en": [
+              "Add constraints, aliases and descriptions to parameters with Path and Query"
+            ],
+            "pt-BR": [
+              "Adicionar restrições, aliases e descrições a parâmetros com Path e Query"
+            ],
+            "es": [
+              "Añadir restricciones, alias y descripciones a parámetros con Path y Query"
+            ]
+          },
+          "prerequisites": [
+            "m01.query-parameters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/parameter-validation/README.md",
+            "pt-BR": "modules/m01/parameter-validation/README.pt-BR.md",
+            "es": "modules/m01/parameter-validation/README.es.md"
+          }
+        },
+        {
+          "id": "m01.request-body-basics",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Receiving a Request Body",
+            "pt-BR": "Recebendo um corpo de requisição",
+            "es": "Recibir un cuerpo de solicitud"
+          },
+          "objectives": {
+            "en": [
+              "Accept a JSON request body and combine it with path and query parameters"
+            ],
+            "pt-BR": [
+              "Aceitar um corpo de requisição JSON e combiná-lo com parâmetros de path e de query"
+            ],
+            "es": [
+              "Aceptar un cuerpo de solicitud JSON y combinarlo con parámetros de path y de query"
+            ]
+          },
+          "prerequisites": [
+            "m01.parameter-validation"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/request-body-basics/README.md",
+            "pt-BR": "modules/m01/request-body-basics/README.pt-BR.md",
+            "es": "modules/m01/request-body-basics/README.es.md"
+          }
+        },
+        {
+          "id": "m01.status-codes",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Choosing Status Codes",
+            "pt-BR": "Escolhendo status codes",
+            "es": "Elegir códigos de estado"
+          },
+          "objectives": {
+            "en": [
+              "Set the success status code of each path operation and use the status helpers"
+            ],
+            "pt-BR": [
+              "Definir o status code de sucesso de cada path operation e usar os helpers de status"
+            ],
+            "es": [
+              "Definir el código de estado de éxito de cada path operation y usar los helpers de estado"
+            ]
+          },
+          "prerequisites": [
+            "m01.request-body-basics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/status-codes/README.md",
+            "pt-BR": "modules/m01/status-codes/README.pt-BR.md",
+            "es": "modules/m01/status-codes/README.es.md"
+          }
+        },
+        {
+          "id": "m01.headers-and-cookies",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading Headers and Cookies",
+            "pt-BR": "Lendo headers e cookies",
+            "es": "Leer headers y cookies"
+          },
+          "objectives": {
+            "en": [
+              "Read request headers and cookies with Header and Cookie parameters"
+            ],
+            "pt-BR": [
+              "Ler headers e cookies da requisição com parâmetros Header e Cookie"
+            ],
+            "es": [
+              "Leer headers y cookies de la solicitud con parámetros Header y Cookie"
+            ]
+          },
+          "prerequisites": [
+            "m01.status-codes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/headers-and-cookies/README.md",
+            "pt-BR": "modules/m01/headers-and-cookies/README.pt-BR.md",
+            "es": "modules/m01/headers-and-cookies/README.es.md"
+          }
+        },
+        {
+          "id": "m01.route-order-and-methods",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Route Order, Conflicts and Method Semantics",
+            "pt-BR": "Ordem de rotas, conflitos e semântica dos métodos",
+            "es": "Orden de rutas, conflictos y semántica de los métodos"
+          },
+          "objectives": {
+            "en": [
+              "Order routes to avoid conflicts and keep the HTTP semantics of each method"
+            ],
+            "pt-BR": [
+              "Ordenar rotas para evitar conflitos e manter a semântica HTTP de cada método"
+            ],
+            "es": [
+              "Ordenar rutas para evitar conflictos y mantener la semántica HTTP de cada método"
+            ]
+          },
+          "prerequisites": [
+            "m01.headers-and-cookies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/route-order-and-methods/README.md",
+            "pt-BR": "modules/m01/route-order-and-methods/README.pt-BR.md",
+            "es": "modules/m01/route-order-and-methods/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Pydantic Models & Validation",
+        "pt-BR": "Modelos Pydantic e validação",
+        "es": "Modelos Pydantic y validación"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.pydantic-basics",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Pydantic v2 Models",
+            "pt-BR": "Modelos do Pydantic v2",
+            "es": "Modelos de Pydantic v2"
+          },
+          "objectives": {
+            "en": [
+              "Define Pydantic v2 models with typed fields and create instances from JSON"
+            ],
+            "pt-BR": [
+              "Definir modelos do Pydantic v2 com campos tipados e criar instâncias a partir de JSON"
+            ],
+            "es": [
+              "Definir modelos de Pydantic v2 con campos tipados y crear instancias a partir de JSON"
+            ]
+          },
+          "prerequisites": [
+            "m01.route-order-and-methods"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/pydantic-basics/README.md",
+            "pt-BR": "modules/m02/pydantic-basics/README.pt-BR.md",
+            "es": "modules/m02/pydantic-basics/README.es.md"
+          }
+        },
+        {
+          "id": "m02.field-types-and-constraints",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Field Types and Constraints",
+            "pt-BR": "Tipos de campo e restrições",
+            "es": "Tipos de campo y restricciones"
+          },
+          "objectives": {
+            "en": [
+              "Constrain fields with Field, annotated types and standard types"
+            ],
+            "pt-BR": [
+              "Restringir campos com Field, tipos anotados e tipos padrão"
+            ],
+            "es": [
+              "Restringir campos con Field, tipos anotados y tipos estándar"
+            ]
+          },
+          "prerequisites": [
+            "m02.pydantic-basics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/field-types-and-constraints/README.md",
+            "pt-BR": "modules/m02/field-types-and-constraints/README.pt-BR.md",
+            "es": "modules/m02/field-types-and-constraints/README.es.md"
+          }
+        },
+        {
+          "id": "m02.nested-models",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Nested Models and Collections",
+            "pt-BR": "Modelos aninhados e coleções",
+            "es": "Modelos anidados y colecciones"
+          },
+          "objectives": {
+            "en": [
+              "Model nested objects, lists and dictionaries in request bodies"
+            ],
+            "pt-BR": [
+              "Modelar objetos aninhados, listas e dicionários em corpos de requisição"
+            ],
+            "es": [
+              "Modelar objetos anidados, listas y diccionarios en cuerpos de solicitud"
+            ]
+          },
+          "prerequisites": [
+            "m02.field-types-and-constraints"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/nested-models/README.md",
+            "pt-BR": "modules/m02/nested-models/README.pt-BR.md",
+            "es": "modules/m02/nested-models/README.es.md"
+          }
+        },
+        {
+          "id": "m02.validators",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Field and Model Validators",
+            "pt-BR": "Validadores de campo e de modelo",
+            "es": "Validadores de campo y de modelo"
+          },
+          "objectives": {
+            "en": [
+              "Write field and model validators for rules that types alone cannot express"
+            ],
+            "pt-BR": [
+              "Escrever validadores de campo e de modelo para regras que os tipos sozinhos não expressam"
+            ],
+            "es": [
+              "Escribir validadores de campo y de modelo para reglas que los tipos por sí solos no expresan"
+            ]
+          },
+          "prerequisites": [
+            "m02.nested-models"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/validators/README.md",
+            "pt-BR": "modules/m02/validators/README.pt-BR.md",
+            "es": "modules/m02/validators/README.es.md"
+          }
+        },
+        {
+          "id": "m02.input-output-models",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Separate Input and Output Models",
+            "pt-BR": "Modelos separados de entrada e saída",
+            "es": "Modelos separados de entrada y salida"
+          },
+          "objectives": {
+            "en": [
+              "Design create, update and read models so that clients never receive internal fields"
+            ],
+            "pt-BR": [
+              "Desenhar modelos de criação, atualização e leitura para que os clientes nunca recebam campos internos"
+            ],
+            "es": [
+              "Diseñar modelos de creación, actualización y lectura para que los clientes nunca reciban campos internos"
+            ]
+          },
+          "prerequisites": [
+            "m02.validators"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/input-output-models/README.md",
+            "pt-BR": "modules/m02/input-output-models/README.pt-BR.md",
+            "es": "modules/m02/input-output-models/README.es.md"
+          }
+        },
+        {
+          "id": "m02.response-model",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Filtering Output with response_model",
+            "pt-BR": "Filtrando a saída com response_model",
+            "es": "Filtrar la salida con response_model"
+          },
+          "objectives": {
+            "en": [
+              "Use response_model and return type annotations to filter and document responses"
+            ],
+            "pt-BR": [
+              "Usar response_model e anotações de tipo de retorno para filtrar e documentar respostas"
+            ],
+            "es": [
+              "Usar response_model y anotaciones de tipo de retorno para filtrar y documentar respuestas"
+            ]
+          },
+          "prerequisites": [
+            "m02.input-output-models"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/response-model/README.md",
+            "pt-BR": "modules/m02/response-model/README.pt-BR.md",
+            "es": "modules/m02/response-model/README.es.md"
+          }
+        },
+        {
+          "id": "m02.validation-errors",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading Validation Errors (422)",
+            "pt-BR": "Lendo erros de validação (422)",
+            "es": "Leer errores de validación (422)"
+          },
+          "objectives": {
+            "en": [
+              "Read the structure of a 422 error and map each error to the input that caused it"
+            ],
+            "pt-BR": [
+              "Ler a estrutura de um erro 422 e relacionar cada erro à entrada que o causou"
+            ],
+            "es": [
+              "Leer la estructura de un error 422 y relacionar cada error con la entrada que lo causó"
+            ]
+          },
+          "prerequisites": [
+            "m02.response-model"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/validation-errors/README.md",
+            "pt-BR": "modules/m02/validation-errors/README.pt-BR.md",
+            "es": "modules/m02/validation-errors/README.es.md"
+          }
+        },
+        {
+          "id": "m02.serialization",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Serialization, Aliases and JSON Mode",
+            "pt-BR": "Serialização, aliases e modo JSON",
+            "es": "Serialización, alias y modo JSON"
+          },
+          "objectives": {
+            "en": [
+              "Control serialization with aliases, model_dump and JSON mode"
+            ],
+            "pt-BR": [
+              "Controlar a serialização com aliases, model_dump e o modo JSON"
+            ],
+            "es": [
+              "Controlar la serialización con alias, model_dump y el modo JSON"
+            ]
+          },
+          "prerequisites": [
+            "m02.validation-errors"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/serialization/README.md",
+            "pt-BR": "modules/m02/serialization/README.pt-BR.md",
+            "es": "modules/m02/serialization/README.es.md"
+          }
+        },
+        {
+          "id": "m02.partial-updates",
+          "moduleId": "M02",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Partial Updates with PATCH",
+            "pt-BR": "Atualizações parciais com PATCH",
+            "es": "Actualizaciones parciales con PATCH"
+          },
+          "objectives": {
+            "en": [
+              "Apply partial updates with exclude_unset without overwriting missing fields"
+            ],
+            "pt-BR": [
+              "Aplicar atualizações parciais com exclude_unset sem sobrescrever campos ausentes"
+            ],
+            "es": [
+              "Aplicar actualizaciones parciales con exclude_unset sin sobrescribir campos ausentes"
+            ]
+          },
+          "prerequisites": [
+            "m02.serialization"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/partial-updates/README.md",
+            "pt-BR": "modules/m02/partial-updates/README.pt-BR.md",
+            "es": "modules/m02/partial-updates/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Dependencies & App Structure",
+        "pt-BR": "Dependências e estrutura da aplicação",
+        "es": "Dependencias y estructura de la aplicación"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.dependency-injection",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Dependency Injection with Depends",
+            "pt-BR": "Injeção de dependências com Depends",
+            "es": "Inyección de dependencias con Depends"
+          },
+          "objectives": {
+            "en": [
+              "Declare dependencies with Depends and explain how FastAPI resolves them for each request"
+            ],
+            "pt-BR": [
+              "Declarar dependências com Depends e explicar como o FastAPI as resolve em cada requisição"
+            ],
+            "es": [
+              "Declarar dependencias con Depends y explicar cómo FastAPI las resuelve en cada solicitud"
+            ]
+          },
+          "prerequisites": [
+            "m02.partial-updates"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/dependency-injection/README.md",
+            "pt-BR": "modules/m03/dependency-injection/README.pt-BR.md",
+            "es": "modules/m03/dependency-injection/README.es.md"
+          }
+        },
+        {
+          "id": "m03.class-and-yield-dependencies",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Class Dependencies and Dependencies with yield",
+            "pt-BR": "Dependências de classe e dependências com yield",
+            "es": "Dependencias de clase y dependencias con yield"
+          },
+          "objectives": {
+            "en": [
+              "Write class dependencies and yield dependencies that release resources"
+            ],
+            "pt-BR": [
+              "Escrever dependências de classe e dependências com yield que liberam recursos"
+            ],
+            "es": [
+              "Escribir dependencias de clase y dependencias con yield que liberan recursos"
+            ]
+          },
+          "prerequisites": [
+            "m03.dependency-injection"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/class-and-yield-dependencies/README.md",
+            "pt-BR": "modules/m03/class-and-yield-dependencies/README.pt-BR.md",
+            "es": "modules/m03/class-and-yield-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m03.sub-dependencies",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Sub-dependencies, Caching and Annotated Aliases",
+            "pt-BR": "Subdependências, cache e aliases com Annotated",
+            "es": "Subdependencias, caché y alias con Annotated"
+          },
+          "objectives": {
+            "en": [
+              "Chain sub-dependencies and reuse them through Annotated aliases"
+            ],
+            "pt-BR": [
+              "Encadear subdependências e reutilizá-las com aliases de Annotated"
+            ],
+            "es": [
+              "Encadenar subdependencias y reutilizarlas con alias de Annotated"
+            ]
+          },
+          "prerequisites": [
+            "m03.class-and-yield-dependencies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/sub-dependencies/README.md",
+            "pt-BR": "modules/m03/sub-dependencies/README.pt-BR.md",
+            "es": "modules/m03/sub-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m03.routers",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Organizing with APIRouter",
+            "pt-BR": "Organizando com APIRouter",
+            "es": "Organizar con APIRouter"
+          },
+          "objectives": {
+            "en": [
+              "Split the service into routers with prefixes, tags and shared dependencies"
+            ],
+            "pt-BR": [
+              "Dividir o serviço em routers com prefixos, tags e dependências compartilhadas"
+            ],
+            "es": [
+              "Dividir el servicio en routers con prefijos, tags y dependencias compartidas"
+            ]
+          },
+          "prerequisites": [
+            "m03.sub-dependencies"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/routers/README.md",
+            "pt-BR": "modules/m03/routers/README.pt-BR.md",
+            "es": "modules/m03/routers/README.es.md"
+          }
+        },
+        {
+          "id": "m03.settings",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Settings and Environment Variables",
+            "pt-BR": "Configurações e variáveis de ambiente",
+            "es": "Configuración y variables de entorno"
+          },
+          "objectives": {
+            "en": [
+              "Load typed settings from environment variables without committing secrets"
+            ],
+            "pt-BR": [
+              "Carregar configurações tipadas de variáveis de ambiente sem versionar segredos"
+            ],
+            "es": [
+              "Cargar configuración tipada desde variables de entorno sin versionar secretos"
+            ]
+          },
+          "prerequisites": [
+            "m03.routers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/settings/README.md",
+            "pt-BR": "modules/m03/settings/README.pt-BR.md",
+            "es": "modules/m03/settings/README.es.md"
+          }
+        },
+        {
+          "id": "m03.lifespan",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Lifespan: Startup and Shutdown",
+            "pt-BR": "Lifespan: inicialização e encerramento",
+            "es": "Lifespan: arranque y cierre"
+          },
+          "objectives": {
+            "en": [
+              "Open and close shared resources with the lifespan context manager"
+            ],
+            "pt-BR": [
+              "Abrir e fechar recursos compartilhados com o context manager de lifespan"
+            ],
+            "es": [
+              "Abrir y cerrar recursos compartidos con el context manager de lifespan"
+            ]
+          },
+          "prerequisites": [
+            "m03.settings"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/lifespan/README.md",
+            "pt-BR": "modules/m03/lifespan/README.pt-BR.md",
+            "es": "modules/m03/lifespan/README.es.md"
+          }
+        },
+        {
+          "id": "m03.service-layer",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Separating Routes, Services and Repositories",
+            "pt-BR": "Separando rotas, serviços e repositórios",
+            "es": "Separar rutas, servicios y repositorios"
+          },
+          "objectives": {
+            "en": [
+              "Move business rules out of path operations into testable services"
+            ],
+            "pt-BR": [
+              "Tirar as regras de negócio das path operations e levá-las para serviços testáveis"
+            ],
+            "es": [
+              "Sacar las reglas de negocio de las path operations y llevarlas a servicios testeables"
+            ]
+          },
+          "prerequisites": [
+            "m03.lifespan"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/service-layer/README.md",
+            "pt-BR": "modules/m03/service-layer/README.pt-BR.md",
+            "es": "modules/m03/service-layer/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Errors & Responses",
+        "pt-BR": "Erros e respostas",
+        "es": "Errores y respuestas"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.http-exception",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Raising HTTPException",
+            "pt-BR": "Lançando HTTPException",
+            "es": "Lanzar HTTPException"
+          },
+          "objectives": {
+            "en": [
+              "Raise HTTPException with the right status, detail and headers"
+            ],
+            "pt-BR": [
+              "Lançar HTTPException com o status, o detail e os headers corretos"
+            ],
+            "es": [
+              "Lanzar HTTPException con el estado, el detail y los headers correctos"
+            ]
+          },
+          "prerequisites": [
+            "m03.service-layer"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/http-exception/README.md",
+            "pt-BR": "modules/m04/http-exception/README.pt-BR.md",
+            "es": "modules/m04/http-exception/README.es.md"
+          }
+        },
+        {
+          "id": "m04.exception-handlers",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Custom Exception Handlers",
+            "pt-BR": "Handlers de exceção personalizados",
+            "es": "Manejadores de excepciones personalizados"
+          },
+          "objectives": {
+            "en": [
+              "Register handlers that turn domain exceptions into consistent responses"
+            ],
+            "pt-BR": [
+              "Registrar handlers que transformam exceções de domínio em respostas consistentes"
+            ],
+            "es": [
+              "Registrar manejadores que convierten excepciones de dominio en respuestas consistentes"
+            ]
+          },
+          "prerequisites": [
+            "m04.http-exception"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/exception-handlers/README.md",
+            "pt-BR": "modules/m04/exception-handlers/README.pt-BR.md",
+            "es": "modules/m04/exception-handlers/README.es.md"
+          }
+        },
+        {
+          "id": "m04.error-contract",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "A Consistent Error Contract",
+            "pt-BR": "Um contrato de erro consistente",
+            "es": "Un contrato de error consistente"
+          },
+          "objectives": {
+            "en": [
+              "Define one error format for 404, 409, 422 and 500 and apply it to every route"
+            ],
+            "pt-BR": [
+              "Definir um único formato de erro para 404, 409, 422 e 500 e aplicá-lo a todas as rotas"
+            ],
+            "es": [
+              "Definir un único formato de error para 404, 409, 422 y 500 y aplicarlo a todas las rutas"
+            ]
+          },
+          "prerequisites": [
+            "m04.exception-handlers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/error-contract/README.md",
+            "pt-BR": "modules/m04/error-contract/README.pt-BR.md",
+            "es": "modules/m04/error-contract/README.es.md"
+          }
+        },
+        {
+          "id": "m04.response-classes",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Response Classes and Media Types",
+            "pt-BR": "Classes de resposta e media types",
+            "es": "Clases de respuesta y media types"
+          },
+          "objectives": {
+            "en": [
+              "Return JSON, plain text, files and streams with the right response class"
+            ],
+            "pt-BR": [
+              "Retornar JSON, texto simples, arquivos e streams com a classe de resposta correta"
+            ],
+            "es": [
+              "Devolver JSON, texto plano, archivos y streams con la clase de respuesta correcta"
+            ]
+          },
+          "prerequisites": [
+            "m04.error-contract"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/response-classes/README.md",
+            "pt-BR": "modules/m04/response-classes/README.pt-BR.md",
+            "es": "modules/m04/response-classes/README.es.md"
+          }
+        },
+        {
+          "id": "m04.response-headers",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Response Headers and Location",
+            "pt-BR": "Headers de resposta e Location",
+            "es": "Headers de respuesta y Location"
+          },
+          "objectives": {
+            "en": [
+              "Set response headers, including Location for created resources"
+            ],
+            "pt-BR": [
+              "Definir headers de resposta, incluindo Location para recursos criados"
+            ],
+            "es": [
+              "Definir headers de respuesta, incluido Location para recursos creados"
+            ]
+          },
+          "prerequisites": [
+            "m04.response-classes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/response-headers/README.md",
+            "pt-BR": "modules/m04/response-headers/README.pt-BR.md",
+            "es": "modules/m04/response-headers/README.es.md"
+          }
+        },
+        {
+          "id": "m04.pagination",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Pagination, Filtering and Sorting",
+            "pt-BR": "Paginação, filtros e ordenação",
+            "es": "Paginación, filtros y ordenación"
+          },
+          "objectives": {
+            "en": [
+              "Implement limit and offset pagination with filters, sorting and total counts"
+            ],
+            "pt-BR": [
+              "Implementar paginação com limit e offset, filtros, ordenação e contagem total"
+            ],
+            "es": [
+              "Implementar paginación con limit y offset, filtros, ordenación y conteo total"
+            ]
+          },
+          "prerequisites": [
+            "m04.response-headers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/pagination/README.md",
+            "pt-BR": "modules/m04/pagination/README.pt-BR.md",
+            "es": "modules/m04/pagination/README.es.md"
+          }
+        },
+        {
+          "id": "m04.conditional-responses",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Empty and Conditional Responses",
+            "pt-BR": "Respostas vazias e condicionais",
+            "es": "Respuestas vacías y condicionales"
+          },
+          "objectives": {
+            "en": [
+              "Return 204 responses and handle ETag-based conditional requests with 304"
+            ],
+            "pt-BR": [
+              "Retornar respostas 204 e tratar requisições condicionais baseadas em ETag com 304"
+            ],
+            "es": [
+              "Devolver respuestas 204 y tratar solicitudes condicionales basadas en ETag con 304"
+            ]
+          },
+          "prerequisites": [
+            "m04.pagination"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/conditional-responses/README.md",
+            "pt-BR": "modules/m04/conditional-responses/README.pt-BR.md",
+            "es": "modules/m04/conditional-responses/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Persistence, ORM & Migrations",
+        "pt-BR": "Persistência, ORM e migrations",
+        "es": "Persistencia, ORM y migraciones"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m05.sqlite-and-sqlalchemy",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "SQLite and SQLAlchemy 2.x",
+            "pt-BR": "SQLite e SQLAlchemy 2.x",
+            "es": "SQLite y SQLAlchemy 2.x"
+          },
+          "objectives": {
+            "en": [
+              "Connect to a local SQLite database through a SQLAlchemy 2.x engine"
+            ],
+            "pt-BR": [
+              "Conectar a um banco SQLite local por meio de uma engine do SQLAlchemy 2.x"
+            ],
+            "es": [
+              "Conectarse a una base de datos SQLite local mediante un engine de SQLAlchemy 2.x"
+            ]
+          },
+          "prerequisites": [
+            "m03.service-layer"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/sqlite-and-sqlalchemy/README.md",
+            "pt-BR": "modules/m05/sqlite-and-sqlalchemy/README.pt-BR.md",
+            "es": "modules/m05/sqlite-and-sqlalchemy/README.es.md"
+          }
+        },
+        {
+          "id": "m05.orm-models",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Declarative ORM Models",
+            "pt-BR": "Modelos ORM declarativos",
+            "es": "Modelos ORM declarativos"
+          },
+          "objectives": {
+            "en": [
+              "Map tables with typed declarative models and Mapped columns"
+            ],
+            "pt-BR": [
+              "Mapear tabelas com modelos declarativos tipados e colunas Mapped"
+            ],
+            "es": [
+              "Mapear tablas con modelos declarativos tipados y columnas Mapped"
+            ]
+          },
+          "prerequisites": [
+            "m05.sqlite-and-sqlalchemy"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/orm-models/README.md",
+            "pt-BR": "modules/m05/orm-models/README.pt-BR.md",
+            "es": "modules/m05/orm-models/README.es.md"
+          }
+        },
+        {
+          "id": "m05.session-per-request",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "One Session per Request",
+            "pt-BR": "Uma sessão por requisição",
+            "es": "Una sesión por solicitud"
+          },
+          "objectives": {
+            "en": [
+              "Provide one session per request with a yield dependency and always close it"
+            ],
+            "pt-BR": [
+              "Fornecer uma sessão por requisição com uma dependência com yield e sempre fechá-la"
+            ],
+            "es": [
+              "Proporcionar una sesión por solicitud con una dependencia con yield y cerrarla siempre"
+            ]
+          },
+          "prerequisites": [
+            "m05.orm-models"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/session-per-request/README.md",
+            "pt-BR": "modules/m05/session-per-request/README.pt-BR.md",
+            "es": "modules/m05/session-per-request/README.es.md"
+          }
+        },
+        {
+          "id": "m05.crud-statements",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "CRUD with select, insert, update and delete",
+            "pt-BR": "CRUD com select, insert, update e delete",
+            "es": "CRUD con select, insert, update y delete"
+          },
+          "objectives": {
+            "en": [
+              "Implement create, read, update and delete with SQLAlchemy 2.x statements"
+            ],
+            "pt-BR": [
+              "Implementar criação, leitura, atualização e exclusão com statements do SQLAlchemy 2.x"
+            ],
+            "es": [
+              "Implementar creación, lectura, actualización y borrado con statements de SQLAlchemy 2.x"
+            ]
+          },
+          "prerequisites": [
+            "m05.session-per-request"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/crud-statements/README.md",
+            "pt-BR": "modules/m05/crud-statements/README.pt-BR.md",
+            "es": "modules/m05/crud-statements/README.es.md"
+          }
+        },
+        {
+          "id": "m05.relationships",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Relationships and Loading Strategies",
+            "pt-BR": "Relacionamentos e estratégias de carregamento",
+            "es": "Relaciones y estrategias de carga"
+          },
+          "objectives": {
+            "en": [
+              "Model one-to-many relationships and avoid N+1 queries with loading strategies"
+            ],
+            "pt-BR": [
+              "Modelar relacionamentos um-para-muitos e evitar consultas N+1 com estratégias de carregamento"
+            ],
+            "es": [
+              "Modelar relaciones uno-a-muchos y evitar consultas N+1 con estrategias de carga"
+            ]
+          },
+          "prerequisites": [
+            "m05.crud-statements"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/relationships/README.md",
+            "pt-BR": "modules/m05/relationships/README.pt-BR.md",
+            "es": "modules/m05/relationships/README.es.md"
+          }
+        },
+        {
+          "id": "m05.transactions-and-integrity",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Transactions, Constraints and Integrity Errors",
+            "pt-BR": "Transações, constraints e erros de integridade",
+            "es": "Transacciones, restricciones y errores de integridad"
+          },
+          "objectives": {
+            "en": [
+              "Commit and roll back transactions and turn integrity errors into 409 responses"
+            ],
+            "pt-BR": [
+              "Confirmar e desfazer transações e transformar erros de integridade em respostas 409"
+            ],
+            "es": [
+              "Confirmar y deshacer transacciones y convertir errores de integridad en respuestas 409"
+            ]
+          },
+          "prerequisites": [
+            "m05.relationships"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/transactions-and-integrity/README.md",
+            "pt-BR": "modules/m05/transactions-and-integrity/README.pt-BR.md",
+            "es": "modules/m05/transactions-and-integrity/README.es.md"
+          }
+        },
+        {
+          "id": "m05.orm-to-response-models",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "From ORM Objects to Response Models",
+            "pt-BR": "De objetos ORM a modelos de resposta",
+            "es": "De objetos ORM a modelos de respuesta"
+          },
+          "objectives": {
+            "en": [
+              "Convert ORM objects into Pydantic response models with from_attributes"
+            ],
+            "pt-BR": [
+              "Converter objetos ORM em modelos de resposta do Pydantic com from_attributes"
+            ],
+            "es": [
+              "Convertir objetos ORM en modelos de respuesta de Pydantic con from_attributes"
+            ]
+          },
+          "prerequisites": [
+            "m05.transactions-and-integrity"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/orm-to-response-models/README.md",
+            "pt-BR": "modules/m05/orm-to-response-models/README.pt-BR.md",
+            "es": "modules/m05/orm-to-response-models/README.es.md"
+          }
+        },
+        {
+          "id": "m05.alembic-migrations",
+          "moduleId": "M05",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Migrations with Alembic",
+            "pt-BR": "Migrations com Alembic",
+            "es": "Migraciones con Alembic"
+          },
+          "objectives": {
+            "en": [
+              "Create, apply and roll back schema migrations with Alembic"
+            ],
+            "pt-BR": [
+              "Criar, aplicar e reverter migrations de schema com o Alembic"
+            ],
+            "es": [
+              "Crear, aplicar y revertir migraciones de esquema con Alembic"
+            ]
+          },
+          "prerequisites": [
+            "m05.orm-to-response-models"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/alembic-migrations/README.md",
+            "pt-BR": "modules/m05/alembic-migrations/README.pt-BR.md",
+            "es": "modules/m05/alembic-migrations/README.es.md"
+          }
+        },
+        {
+          "id": "m05.data-evolution",
+          "moduleId": "M05",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Evolving Data Safely",
+            "pt-BR": "Evoluindo dados com segurança",
+            "es": "Evolucionar datos con seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Plan additive migrations and data backfills that do not break running clients"
+            ],
+            "pt-BR": [
+              "Planejar migrations aditivas e preenchimentos de dados que não quebram clientes em uso"
+            ],
+            "es": [
+              "Planificar migraciones aditivas y rellenos de datos que no rompen a los clientes en uso"
+            ]
+          },
+          "prerequisites": [
+            "m05.alembic-migrations"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/data-evolution/README.md",
+            "pt-BR": "modules/m05/data-evolution/README.pt-BR.md",
+            "es": "modules/m05/data-evolution/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Authentication, Authorization & Security",
+        "pt-BR": "Autenticação, autorização e segurança",
+        "es": "Autenticación, autorización y seguridad"
+      },
+      "prerequisites": [
+        "M04",
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.security-fundamentals",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Security Fundamentals for APIs",
+            "pt-BR": "Fundamentos de segurança para APIs",
+            "es": "Fundamentos de seguridad para APIs"
+          },
+          "objectives": {
+            "en": [
+              "Identify the main API threats and the controls that this module applies"
+            ],
+            "pt-BR": [
+              "Identificar as principais ameaças a APIs e os controles que este módulo aplica"
+            ],
+            "es": [
+              "Identificar las principales amenazas a las APIs y los controles que aplica este módulo"
+            ]
+          },
+          "prerequisites": [
+            "m05.data-evolution"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/security-fundamentals/README.md",
+            "pt-BR": "modules/m06/security-fundamentals/README.pt-BR.md",
+            "es": "modules/m06/security-fundamentals/README.es.md"
+          }
+        },
+        {
+          "id": "m06.password-hashing",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Password Hashing",
+            "pt-BR": "Hash de senhas",
+            "es": "Hash de contraseñas"
+          },
+          "objectives": {
+            "en": [
+              "Store passwords only as salted hashes and verify them in constant time"
+            ],
+            "pt-BR": [
+              "Guardar senhas apenas como hashes com salt e verificá-las em tempo constante"
+            ],
+            "es": [
+              "Guardar contraseñas solo como hashes con salt y verificarlas en tiempo constante"
+            ]
+          },
+          "prerequisites": [
+            "m06.security-fundamentals"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/password-hashing/README.md",
+            "pt-BR": "modules/m06/password-hashing/README.pt-BR.md",
+            "es": "modules/m06/password-hashing/README.es.md"
+          }
+        },
+        {
+          "id": "m06.oauth2-password-flow",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "The OAuth2 Password Flow",
+            "pt-BR": "O fluxo OAuth2 password",
+            "es": "El flujo OAuth2 password"
+          },
+          "objectives": {
+            "en": [
+              "Implement the OAuth2 password flow with OAuth2PasswordBearer and a token endpoint"
+            ],
+            "pt-BR": [
+              "Implementar o fluxo OAuth2 password com OAuth2PasswordBearer e um endpoint de token"
+            ],
+            "es": [
+              "Implementar el flujo OAuth2 password con OAuth2PasswordBearer y un endpoint de token"
+            ]
+          },
+          "prerequisites": [
+            "m06.password-hashing"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/oauth2-password-flow/README.md",
+            "pt-BR": "modules/m06/oauth2-password-flow/README.pt-BR.md",
+            "es": "modules/m06/oauth2-password-flow/README.es.md"
+          }
+        },
+        {
+          "id": "m06.tokens",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Issuing and Validating Tokens",
+            "pt-BR": "Emitindo e validando tokens",
+            "es": "Emitir y validar tokens"
+          },
+          "objectives": {
+            "en": [
+              "Issue signed, expiring tokens and reject invalid or expired tokens with 401"
+            ],
+            "pt-BR": [
+              "Emitir tokens assinados e com expiração e rejeitar tokens inválidos ou expirados com 401"
+            ],
+            "es": [
+              "Emitir tokens firmados y con expiración y rechazar tokens inválidos o expirados con 401"
+            ]
+          },
+          "prerequisites": [
+            "m06.oauth2-password-flow"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/tokens/README.md",
+            "pt-BR": "modules/m06/tokens/README.pt-BR.md",
+            "es": "modules/m06/tokens/README.es.md"
+          }
+        },
+        {
+          "id": "m06.current-user",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "The Current User Dependency",
+            "pt-BR": "A dependência do usuário atual",
+            "es": "La dependencia del usuario actual"
+          },
+          "objectives": {
+            "en": [
+              "Resolve the authenticated user through a dependency and protect routes with it"
+            ],
+            "pt-BR": [
+              "Obter o usuário autenticado por meio de uma dependência e proteger rotas com ela"
+            ],
+            "es": [
+              "Obtener el usuario autenticado mediante una dependencia y proteger rutas con ella"
+            ]
+          },
+          "prerequisites": [
+            "m06.tokens"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/current-user/README.md",
+            "pt-BR": "modules/m06/current-user/README.pt-BR.md",
+            "es": "modules/m06/current-user/README.es.md"
+          }
+        },
+        {
+          "id": "m06.scopes-and-roles",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Scopes and Role-Based Authorization",
+            "pt-BR": "Scopes e autorização por papéis",
+            "es": "Scopes y autorización por roles"
+          },
+          "objectives": {
+            "en": [
+              "Restrict operations with OAuth2 scopes and roles and return 403 when access is denied"
+            ],
+            "pt-BR": [
+              "Restringir operações com scopes do OAuth2 e papéis e retornar 403 quando o acesso é negado"
+            ],
+            "es": [
+              "Restringir operaciones con scopes de OAuth2 y roles y devolver 403 cuando se deniega el acceso"
+            ]
+          },
+          "prerequisites": [
+            "m06.current-user"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/scopes-and-roles/README.md",
+            "pt-BR": "modules/m06/scopes-and-roles/README.pt-BR.md",
+            "es": "modules/m06/scopes-and-roles/README.es.md"
+          }
+        },
+        {
+          "id": "m06.api-keys-and-security-headers",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "API Keys and Security Headers",
+            "pt-BR": "API keys e headers de segurança",
+            "es": "API keys y headers de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Accept API keys safely and add security headers to responses"
+            ],
+            "pt-BR": [
+              "Aceitar API keys com segurança e adicionar headers de segurança às respostas"
+            ],
+            "es": [
+              "Aceptar API keys de forma segura y añadir headers de seguridad a las respuestas"
+            ]
+          },
+          "prerequisites": [
+            "m06.scopes-and-roles"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/api-keys-and-security-headers/README.md",
+            "pt-BR": "modules/m06/api-keys-and-security-headers/README.pt-BR.md",
+            "es": "modules/m06/api-keys-and-security-headers/README.es.md"
+          }
+        },
+        {
+          "id": "m06.cors",
+          "moduleId": "M06",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "CORS Configuration",
+            "pt-BR": "Configuração de CORS",
+            "es": "Configuración de CORS"
+          },
+          "objectives": {
+            "en": [
+              "Configure CORSMiddleware with explicit origins, methods and headers"
+            ],
+            "pt-BR": [
+              "Configurar o CORSMiddleware com origens, métodos e headers explícitos"
+            ],
+            "es": [
+              "Configurar CORSMiddleware con orígenes, métodos y headers explícitos"
+            ]
+          },
+          "prerequisites": [
+            "m06.api-keys-and-security-headers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/cors/README.md",
+            "pt-BR": "modules/m06/cors/README.pt-BR.md",
+            "es": "modules/m06/cors/README.es.md"
+          }
+        },
+        {
+          "id": "m06.secrets-and-hardening",
+          "moduleId": "M06",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Secrets, Rate Limits and Hardening",
+            "pt-BR": "Segredos, limites de taxa e hardening",
+            "es": "Secretos, límites de tasa y hardening"
+          },
+          "objectives": {
+            "en": [
+              "Keep secrets out of code, limit abusive requests and review a hardening checklist"
+            ],
+            "pt-BR": [
+              "Manter segredos fora do código, limitar requisições abusivas e revisar um checklist de hardening"
+            ],
+            "es": [
+              "Mantener los secretos fuera del código, limitar solicitudes abusivas y revisar un checklist de hardening"
+            ]
+          },
+          "prerequisites": [
+            "m06.cors"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/secrets-and-hardening/README.md",
+            "pt-BR": "modules/m06/secrets-and-hardening/README.pt-BR.md",
+            "es": "modules/m06/secrets-and-hardening/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Testing FastAPI Apps",
+        "pt-BR": "Testes de aplicações FastAPI",
+        "es": "Pruebas de aplicaciones FastAPI"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m07.testing-strategy",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "A Testing Strategy for APIs",
+            "pt-BR": "Uma estratégia de testes para APIs",
+            "es": "Una estrategia de pruebas para APIs"
+          },
+          "objectives": {
+            "en": [
+              "Choose what to test at the unit, API and contract levels"
+            ],
+            "pt-BR": [
+              "Escolher o que testar nos níveis de unidade, de API e de contrato"
+            ],
+            "es": [
+              "Elegir qué probar en los niveles de unidad, de API y de contrato"
+            ]
+          },
+          "prerequisites": [
+            "m04.conditional-responses"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/testing-strategy/README.md",
+            "pt-BR": "modules/m07/testing-strategy/README.pt-BR.md",
+            "es": "modules/m07/testing-strategy/README.es.md"
+          }
+        },
+        {
+          "id": "m07.test-client",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing with TestClient",
+            "pt-BR": "Testando com TestClient",
+            "es": "Probar con TestClient"
+          },
+          "objectives": {
+            "en": [
+              "Write endpoint tests with TestClient that check status, headers and JSON"
+            ],
+            "pt-BR": [
+              "Escrever testes de endpoint com TestClient que conferem status, headers e JSON"
+            ],
+            "es": [
+              "Escribir pruebas de endpoint con TestClient que comprueban estado, headers y JSON"
+            ]
+          },
+          "prerequisites": [
+            "m07.testing-strategy"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/test-client/README.md",
+            "pt-BR": "modules/m07/test-client/README.pt-BR.md",
+            "es": "modules/m07/test-client/README.es.md"
+          }
+        },
+        {
+          "id": "m07.dependency-overrides",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Dependency Overrides",
+            "pt-BR": "Sobrescrita de dependências",
+            "es": "Sobrescritura de dependencias"
+          },
+          "objectives": {
+            "en": [
+              "Replace dependencies in tests with dependency_overrides"
+            ],
+            "pt-BR": [
+              "Substituir dependências nos testes com dependency_overrides"
+            ],
+            "es": [
+              "Sustituir dependencias en las pruebas con dependency_overrides"
+            ]
+          },
+          "prerequisites": [
+            "m07.test-client"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/dependency-overrides/README.md",
+            "pt-BR": "modules/m07/dependency-overrides/README.pt-BR.md",
+            "es": "modules/m07/dependency-overrides/README.es.md"
+          }
+        },
+        {
+          "id": "m07.database-tests",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing with an Isolated Database",
+            "pt-BR": "Testando com um banco isolado",
+            "es": "Probar con una base de datos aislada"
+          },
+          "objectives": {
+            "en": [
+              "Run tests against an isolated SQLite database that is reset between tests"
+            ],
+            "pt-BR": [
+              "Rodar testes em um banco SQLite isolado que é reiniciado entre os testes"
+            ],
+            "es": [
+              "Ejecutar pruebas contra una base de datos SQLite aislada que se reinicia entre pruebas"
+            ]
+          },
+          "prerequisites": [
+            "m07.dependency-overrides"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/database-tests/README.md",
+            "pt-BR": "modules/m07/database-tests/README.pt-BR.md",
+            "es": "modules/m07/database-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m07.testing-auth",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing Authentication and Authorization",
+            "pt-BR": "Testando autenticação e autorização",
+            "es": "Probar autenticación y autorización"
+          },
+          "objectives": {
+            "en": [
+              "Test protected routes for 401, 403 and allowed access"
+            ],
+            "pt-BR": [
+              "Testar rotas protegidas para 401, 403 e acesso permitido"
+            ],
+            "es": [
+              "Probar rutas protegidas para 401, 403 y acceso permitido"
+            ]
+          },
+          "prerequisites": [
+            "m07.database-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/testing-auth/README.md",
+            "pt-BR": "modules/m07/testing-auth/README.pt-BR.md",
+            "es": "modules/m07/testing-auth/README.es.md"
+          }
+        },
+        {
+          "id": "m07.fixtures-and-factories",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Fixtures, Factories and Fictional Data",
+            "pt-BR": "Fixtures, factories e dados fictícios",
+            "es": "Fixtures, factories y datos ficticios"
+          },
+          "objectives": {
+            "en": [
+              "Build reusable fixtures and factories that create fictional data"
+            ],
+            "pt-BR": [
+              "Construir fixtures e factories reutilizáveis que criam dados fictícios"
+            ],
+            "es": [
+              "Construir fixtures y factories reutilizables que crean datos ficticios"
+            ]
+          },
+          "prerequisites": [
+            "m07.testing-auth"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/fixtures-and-factories/README.md",
+            "pt-BR": "modules/m07/fixtures-and-factories/README.pt-BR.md",
+            "es": "modules/m07/fixtures-and-factories/README.es.md"
+          }
+        },
+        {
+          "id": "m07.contract-regression-tests",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Contract and Regression Tests",
+            "pt-BR": "Testes de contrato e de regressão",
+            "es": "Pruebas de contrato y de regresión"
+          },
+          "objectives": {
+            "en": [
+              "Compare responses and the OpenAPI document against fixed expected cases"
+            ],
+            "pt-BR": [
+              "Comparar respostas e o documento OpenAPI com casos esperados fixos"
+            ],
+            "es": [
+              "Comparar respuestas y el documento OpenAPI con casos esperados fijos"
+            ]
+          },
+          "prerequisites": [
+            "m07.fixtures-and-factories"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/contract-regression-tests/README.md",
+            "pt-BR": "modules/m07/contract-regression-tests/README.pt-BR.md",
+            "es": "modules/m07/contract-regression-tests/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Async, Background Tasks & Performance",
+        "pt-BR": "Async, tarefas em segundo plano e desempenho",
+        "es": "Async, tareas en segundo plano y rendimiento"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m08.sync-vs-async",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Sync or Async Path Operations",
+            "pt-BR": "Path operations síncronas ou assíncronas",
+            "es": "Path operations síncronas o asíncronas"
+          },
+          "objectives": {
+            "en": [
+              "Choose between def and async def and explain how FastAPI runs each one"
+            ],
+            "pt-BR": [
+              "Escolher entre def e async def e explicar como o FastAPI executa cada um"
+            ],
+            "es": [
+              "Elegir entre def y async def y explicar cómo FastAPI ejecuta cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m05.data-evolution"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/sync-vs-async/README.md",
+            "pt-BR": "modules/m08/sync-vs-async/README.pt-BR.md",
+            "es": "modules/m08/sync-vs-async/README.es.md"
+          }
+        },
+        {
+          "id": "m08.event-loop-and-blocking",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "The Event Loop and Blocking Calls",
+            "pt-BR": "O event loop e chamadas bloqueantes",
+            "es": "El event loop y las llamadas bloqueantes"
+          },
+          "objectives": {
+            "en": [
+              "Detect blocking calls and move them to a thread pool"
+            ],
+            "pt-BR": [
+              "Detectar chamadas bloqueantes e movê-las para um pool de threads"
+            ],
+            "es": [
+              "Detectar llamadas bloqueantes y moverlas a un pool de hilos"
+            ]
+          },
+          "prerequisites": [
+            "m08.sync-vs-async"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/event-loop-and-blocking/README.md",
+            "pt-BR": "modules/m08/event-loop-and-blocking/README.pt-BR.md",
+            "es": "modules/m08/event-loop-and-blocking/README.es.md"
+          }
+        },
+        {
+          "id": "m08.background-tasks",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Background Tasks",
+            "pt-BR": "Tarefas em segundo plano",
+            "es": "Tareas en segundo plano"
+          },
+          "objectives": {
+            "en": [
+              "Run short work after the response with BackgroundTasks and know its limits"
+            ],
+            "pt-BR": [
+              "Executar trabalhos curtos depois da resposta com BackgroundTasks e conhecer seus limites"
+            ],
+            "es": [
+              "Ejecutar trabajos cortos después de la respuesta con BackgroundTasks y conocer sus límites"
+            ]
+          },
+          "prerequisites": [
+            "m08.event-loop-and-blocking"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/background-tasks/README.md",
+            "pt-BR": "modules/m08/background-tasks/README.pt-BR.md",
+            "es": "modules/m08/background-tasks/README.es.md"
+          }
+        },
+        {
+          "id": "m08.streaming-responses",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Streaming and Large Responses",
+            "pt-BR": "Streaming e respostas grandes",
+            "es": "Streaming y respuestas grandes"
+          },
+          "objectives": {
+            "en": [
+              "Stream large results without loading everything into memory"
+            ],
+            "pt-BR": [
+              "Enviar resultados grandes por streaming sem carregar tudo na memória"
+            ],
+            "es": [
+              "Enviar resultados grandes por streaming sin cargar todo en memoria"
+            ]
+          },
+          "prerequisites": [
+            "m08.background-tasks"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/streaming-responses/README.md",
+            "pt-BR": "modules/m08/streaming-responses/README.pt-BR.md",
+            "es": "modules/m08/streaming-responses/README.es.md"
+          }
+        },
+        {
+          "id": "m08.middleware",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Middleware and Request Timing",
+            "pt-BR": "Middleware e tempo de requisição",
+            "es": "Middleware y tiempo de solicitud"
+          },
+          "objectives": {
+            "en": [
+              "Write middleware that measures request time and adds a request ID"
+            ],
+            "pt-BR": [
+              "Escrever um middleware que mede o tempo da requisição e adiciona um ID de requisição"
+            ],
+            "es": [
+              "Escribir un middleware que mide el tiempo de la solicitud y añade un ID de solicitud"
+            ]
+          },
+          "prerequisites": [
+            "m08.streaming-responses"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/middleware/README.md",
+            "pt-BR": "modules/m08/middleware/README.pt-BR.md",
+            "es": "modules/m08/middleware/README.es.md"
+          }
+        },
+        {
+          "id": "m08.measuring-performance",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Measuring Performance",
+            "pt-BR": "Medindo desempenho",
+            "es": "Medir el rendimiento"
+          },
+          "objectives": {
+            "en": [
+              "Measure latency locally and find slow queries and endpoints"
+            ],
+            "pt-BR": [
+              "Medir a latência localmente e encontrar consultas e endpoints lentos"
+            ],
+            "es": [
+              "Medir la latencia localmente y encontrar consultas y endpoints lentos"
+            ]
+          },
+          "prerequisites": [
+            "m08.middleware"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/measuring-performance/README.md",
+            "pt-BR": "modules/m08/measuring-performance/README.pt-BR.md",
+            "es": "modules/m08/measuring-performance/README.es.md"
+          }
+        },
+        {
+          "id": "m08.workers-and-concurrency",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Workers, Concurrency and Limits",
+            "pt-BR": "Workers, concorrência e limites",
+            "es": "Workers, concurrencia y límites"
+          },
+          "objectives": {
+            "en": [
+              "Explain uvicorn workers and concurrency limits and when a task queue is needed"
+            ],
+            "pt-BR": [
+              "Explicar os workers do uvicorn, os limites de concorrência e quando uma fila de tarefas é necessária"
+            ],
+            "es": [
+              "Explicar los workers de uvicorn, los límites de concurrencia y cuándo hace falta una cola de tareas"
+            ]
+          },
+          "prerequisites": [
+            "m08.measuring-performance"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/workers-and-concurrency/README.md",
+            "pt-BR": "modules/m08/workers-and-concurrency/README.pt-BR.md",
+            "es": "modules/m08/workers-and-concurrency/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "OpenAPI, Contracts & Versioning",
+        "pt-BR": "OpenAPI, contratos e versionamento",
+        "es": "OpenAPI, contratos y versionado"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m09.openapi-generation",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "How FastAPI Generates OpenAPI",
+            "pt-BR": "Como o FastAPI gera o OpenAPI",
+            "es": "Cómo FastAPI genera OpenAPI"
+          },
+          "objectives": {
+            "en": [
+              "Trace how routes, models and parameters become the OpenAPI 3.1 document"
+            ],
+            "pt-BR": [
+              "Acompanhar como rotas, modelos e parâmetros viram o documento OpenAPI 3.1"
+            ],
+            "es": [
+              "Seguir cómo rutas, modelos y parámetros se convierten en el documento OpenAPI 3.1"
+            ]
+          },
+          "prerequisites": [
+            "m04.conditional-responses"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/openapi-generation/README.md",
+            "pt-BR": "modules/m09/openapi-generation/README.pt-BR.md",
+            "es": "modules/m09/openapi-generation/README.es.md"
+          }
+        },
+        {
+          "id": "m09.documenting-operations",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Documenting Operations",
+            "pt-BR": "Documentando operações",
+            "es": "Documentar operaciones"
+          },
+          "objectives": {
+            "en": [
+              "Add summaries, descriptions, tags, examples and documented error responses"
+            ],
+            "pt-BR": [
+              "Adicionar resumos, descrições, tags, exemplos e respostas de erro documentadas"
+            ],
+            "es": [
+              "Añadir resúmenes, descripciones, tags, ejemplos y respuestas de error documentadas"
+            ]
+          },
+          "prerequisites": [
+            "m09.openapi-generation"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/documenting-operations/README.md",
+            "pt-BR": "modules/m09/documenting-operations/README.pt-BR.md",
+            "es": "modules/m09/documenting-operations/README.es.md"
+          }
+        },
+        {
+          "id": "m09.customizing-openapi",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Customizing the OpenAPI Document",
+            "pt-BR": "Personalizando o documento OpenAPI",
+            "es": "Personalizar el documento OpenAPI"
+          },
+          "objectives": {
+            "en": [
+              "Customize metadata, servers and the schema without breaking generation"
+            ],
+            "pt-BR": [
+              "Personalizar metadados, servers e o schema sem quebrar a geração"
+            ],
+            "es": [
+              "Personalizar metadatos, servers y el esquema sin romper la generación"
+            ]
+          },
+          "prerequisites": [
+            "m09.documenting-operations"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/customizing-openapi/README.md",
+            "pt-BR": "modules/m09/customizing-openapi/README.pt-BR.md",
+            "es": "modules/m09/customizing-openapi/README.es.md"
+          }
+        },
+        {
+          "id": "m09.contract-review",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing a Contract Change",
+            "pt-BR": "Revisando uma mudança de contrato",
+            "es": "Revisar un cambio de contrato"
+          },
+          "objectives": {
+            "en": [
+              "Compare two OpenAPI documents and classify each change as compatible or breaking"
+            ],
+            "pt-BR": [
+              "Comparar dois documentos OpenAPI e classificar cada mudança como compatível ou quebra de contrato"
+            ],
+            "es": [
+              "Comparar dos documentos OpenAPI y clasificar cada cambio como compatible o como ruptura"
+            ]
+          },
+          "prerequisites": [
+            "m09.customizing-openapi"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/contract-review/README.md",
+            "pt-BR": "modules/m09/contract-review/README.pt-BR.md",
+            "es": "modules/m09/contract-review/README.es.md"
+          }
+        },
+        {
+          "id": "m09.versioning-strategies",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "API Versioning Strategies",
+            "pt-BR": "Estratégias de versionamento de API",
+            "es": "Estrategias de versionado de API"
+          },
+          "objectives": {
+            "en": [
+              "Compare path, header and media type versioning and choose one for the service"
+            ],
+            "pt-BR": [
+              "Comparar versionamento por path, por header e por media type e escolher um para o serviço"
+            ],
+            "es": [
+              "Comparar el versionado por path, por header y por media type y elegir uno para el servicio"
+            ]
+          },
+          "prerequisites": [
+            "m09.contract-review"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/versioning-strategies/README.md",
+            "pt-BR": "modules/m09/versioning-strategies/README.pt-BR.md",
+            "es": "modules/m09/versioning-strategies/README.es.md"
+          }
+        },
+        {
+          "id": "m09.deprecation",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Deprecation and Sunset",
+            "pt-BR": "Depreciação e sunset",
+            "es": "Deprecación y sunset"
+          },
+          "objectives": {
+            "en": [
+              "Mark operations as deprecated and communicate a removal timeline"
+            ],
+            "pt-BR": [
+              "Marcar operações como depreciadas e comunicar um prazo de remoção"
+            ],
+            "es": [
+              "Marcar operaciones como deprecadas y comunicar un plazo de retirada"
+            ]
+          },
+          "prerequisites": [
+            "m09.versioning-strategies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/deprecation/README.md",
+            "pt-BR": "modules/m09/deprecation/README.pt-BR.md",
+            "es": "modules/m09/deprecation/README.es.md"
+          }
+        },
+        {
+          "id": "m09.graphql-and-websockets",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "GraphQL and WebSockets in Brief",
+            "pt-BR": "GraphQL e WebSockets em resumo",
+            "es": "GraphQL y WebSockets en resumen"
+          },
+          "objectives": {
+            "en": [
+              "Compare REST with GraphQL and WebSockets and recognize when each one fits"
+            ],
+            "pt-BR": [
+              "Comparar REST com GraphQL e WebSockets e reconhecer quando cada um se encaixa"
+            ],
+            "es": [
+              "Comparar REST con GraphQL y WebSockets y reconocer cuándo encaja cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m09.deprecation"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m09/graphql-and-websockets/README.md",
+            "pt-BR": "modules/m09/graphql-and-websockets/README.pt-BR.md",
+            "es": "modules/m09/graphql-and-websockets/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M09"
+      ],
+      "entries": [
+        {
+          "id": "m10.inventory-crud-api",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Inventory CRUD API",
+            "pt-BR": "Inventory CRUD API",
+            "es": "Inventory CRUD API"
+          },
+          "objectives": {
+            "en": [
+              "Build the Inventory Service CRUD endpoints with business rules, fixed tests and a rubric"
+            ],
+            "pt-BR": [
+              "Construir os endpoints CRUD do Inventory Service com regras de negócio, testes fixos e rubrica"
+            ],
+            "es": [
+              "Construir los endpoints CRUD del Inventory Service con reglas de negocio, pruebas fijas y rúbrica"
+            ]
+          },
+          "prerequisites": [
+            "m02.partial-updates"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/inventory-crud-api/README.md",
+            "pt-BR": "projects/inventory-crud-api/README.pt-BR.md",
+            "es": "projects/inventory-crud-api/README.es.md"
+          }
+        },
+        {
+          "id": "m10.validation-error-contract",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Validation & Error Contract",
+            "pt-BR": "Validation & Error Contract",
+            "es": "Validation & Error Contract"
+          },
+          "objectives": {
+            "en": [
+              "Apply strict validation and one consistent error contract across the Inventory Service"
+            ],
+            "pt-BR": [
+              "Aplicar validação rigorosa e um contrato de erro consistente em todo o Inventory Service"
+            ],
+            "es": [
+              "Aplicar validación estricta y un contrato de error consistente en todo el Inventory Service"
+            ]
+          },
+          "prerequisites": [
+            "m04.error-contract"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/validation-error-contract/README.md",
+            "pt-BR": "projects/validation-error-contract/README.pt-BR.md",
+            "es": "projects/validation-error-contract/README.es.md"
+          }
+        },
+        {
+          "id": "m10.persistent-catalog-sqlite",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Persistent Catalog with SQLite",
+            "pt-BR": "Persistent Catalog with SQLite",
+            "es": "Persistent Catalog with SQLite"
+          },
+          "objectives": {
+            "en": [
+              "Persist the catalog in SQLite with SQLAlchemy 2.x without changing the API contract"
+            ],
+            "pt-BR": [
+              "Persistir o catálogo no SQLite com SQLAlchemy 2.x sem mudar o contrato da API"
+            ],
+            "es": [
+              "Persistir el catálogo en SQLite con SQLAlchemy 2.x sin cambiar el contrato de la API"
+            ]
+          },
+          "prerequisites": [
+            "m05.orm-to-response-models"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/persistent-catalog-sqlite/README.md",
+            "pt-BR": "projects/persistent-catalog-sqlite/README.pt-BR.md",
+            "es": "projects/persistent-catalog-sqlite/README.es.md"
+          }
+        },
+        {
+          "id": "m10.authenticated-inventory",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Authenticated Inventory",
+            "pt-BR": "Authenticated Inventory",
+            "es": "Authenticated Inventory"
+          },
+          "objectives": {
+            "en": [
+              "Protect the Inventory Service with hashed passwords, tokens and scopes"
+            ],
+            "pt-BR": [
+              "Proteger o Inventory Service com senhas em hash, tokens e scopes"
+            ],
+            "es": [
+              "Proteger el Inventory Service con contraseñas en hash, tokens y scopes"
+            ]
+          },
+          "prerequisites": [
+            "m06.scopes-and-roles"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/authenticated-inventory/README.md",
+            "pt-BR": "projects/authenticated-inventory/README.pt-BR.md",
+            "es": "projects/authenticated-inventory/README.es.md"
+          }
+        },
+        {
+          "id": "m10.migrations-data-evolution",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Migrations & Data Evolution",
+            "pt-BR": "Migrations & Data Evolution",
+            "es": "Migrations & Data Evolution"
+          },
+          "objectives": {
+            "en": [
+              "Evolve the schema with Alembic migrations and a safe data backfill"
+            ],
+            "pt-BR": [
+              "Evoluir o schema com migrations do Alembic e um preenchimento de dados seguro"
+            ],
+            "es": [
+              "Evolucionar el esquema con migraciones de Alembic y un relleno de datos seguro"
+            ]
+          },
+          "prerequisites": [
+            "m05.data-evolution"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/migrations-data-evolution/README.md",
+            "pt-BR": "projects/migrations-data-evolution/README.pt-BR.md",
+            "es": "projects/migrations-data-evolution/README.es.md"
+          }
+        },
+        {
+          "id": "m10.tested-service-layer",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Tested Service Layer",
+            "pt-BR": "Tested Service Layer",
+            "es": "Tested Service Layer"
+          },
+          "objectives": {
+            "en": [
+              "Cover the service layer and endpoints with TestClient, dependency overrides and an isolated database"
+            ],
+            "pt-BR": [
+              "Cobrir a camada de serviço e os endpoints com TestClient, sobrescrita de dependências e um banco isolado"
+            ],
+            "es": [
+              "Cubrir la capa de servicio y los endpoints con TestClient, sobrescritura de dependencias y una base de datos aislada"
+            ]
+          },
+          "prerequisites": [
+            "m03.service-layer",
+            "m07.database-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/tested-service-layer/README.md",
+            "pt-BR": "projects/tested-service-layer/README.pt-BR.md",
+            "es": "projects/tested-service-layer/README.es.md"
+          }
+        },
+        {
+          "id": "m10.versioned-public-contract",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Versioned Public Contract",
+            "pt-BR": "Versioned Public Contract",
+            "es": "Versioned Public Contract"
+          },
+          "objectives": {
+            "en": [
+              "Publish a documented, versioned OpenAPI contract with a deprecation plan"
+            ],
+            "pt-BR": [
+              "Publicar um contrato OpenAPI documentado e versionado com um plano de depreciação"
+            ],
+            "es": [
+              "Publicar un contrato OpenAPI documentado y versionado con un plan de deprecación"
+            ]
+          },
+          "prerequisites": [
+            "m07.contract-regression-tests",
+            "m09.deprecation"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/versioned-public-contract/README.md",
+            "pt-BR": "projects/versioned-public-contract/README.pt-BR.md",
+            "es": "projects/versioned-public-contract/README.es.md"
+          }
+        },
+        {
+          "id": "m10.production-readiness-review",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Production Readiness Review",
+            "pt-BR": "Production Readiness Review",
+            "es": "Production Readiness Review"
+          },
+          "objectives": {
+            "en": [
+              "Review security, performance, tests and contract readiness without a real deployment"
+            ],
+            "pt-BR": [
+              "Revisar a prontidão de segurança, desempenho, testes e contrato sem um deploy real"
+            ],
+            "es": [
+              "Revisar la preparación de seguridad, rendimiento, pruebas y contrato sin un despliegue real"
+            ]
+          },
+          "prerequisites": [
+            "m06.secrets-and-hardening",
+            "m08.workers-and-concurrency"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/production-readiness-review/README.md",
+            "pt-BR": "projects/production-readiness-review/README.pt-BR.md",
+            "es": "projects/production-readiness-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "FastAPI Reference",
+        "pt-BR": "Referência do FastAPI",
+        "es": "Referencia de FastAPI"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m11.path-operation-parameters",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Path Operation Parameters",
+            "pt-BR": "Parâmetros de path operations",
+            "es": "Parámetros de path operations"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Path Operation Parameters category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Parâmetros de path operations por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Parámetros de path operations por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/path-operation-parameters/README.md",
+            "pt-BR": "reference/path-operation-parameters/README.pt-BR.md",
+            "es": "reference/path-operation-parameters/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m11.pydantic-field-options",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Pydantic Field Options",
+            "pt-BR": "Opções de campos do Pydantic",
+            "es": "Opciones de campos de Pydantic"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Pydantic Field Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de campos do Pydantic por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de campos de Pydantic por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/pydantic-field-options/README.md",
+            "pt-BR": "reference/pydantic-field-options/README.pt-BR.md",
+            "es": "reference/pydantic-field-options/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m11.dependency-patterns",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Dependency Patterns",
+            "pt-BR": "Padrões de dependências",
+            "es": "Patrones de dependencias"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Dependency Patterns category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Padrões de dependências por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Patrones de dependencias por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/dependency-patterns/README.md",
+            "pt-BR": "reference/dependency-patterns/README.pt-BR.md",
+            "es": "reference/dependency-patterns/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.response-classes",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Response Classes",
+            "pt-BR": "Classes de resposta",
+            "es": "Clases de respuesta"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Response Classes category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Classes de resposta por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Clases de respuesta por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/response-classes/README.md",
+            "pt-BR": "reference/response-classes/README.pt-BR.md",
+            "es": "reference/response-classes/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.status-helpers",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Status Codes and Helpers",
+            "pt-BR": "Status codes e helpers",
+            "es": "Códigos de estado y helpers"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Status Codes and Helpers category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Status codes e helpers por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Códigos de estado y helpers por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/status-helpers/README.md",
+            "pt-BR": "reference/status-helpers/README.pt-BR.md",
+            "es": "reference/status-helpers/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.exceptions-and-handlers",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Exceptions and Handlers",
+            "pt-BR": "Exceções e handlers",
+            "es": "Excepciones y manejadores"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Exceptions and Handlers category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Exceções e handlers por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Excepciones y manejadores por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/exceptions-and-handlers/README.md",
+            "pt-BR": "reference/exceptions-and-handlers/README.pt-BR.md",
+            "es": "reference/exceptions-and-handlers/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.security-utilities",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Security Utilities",
+            "pt-BR": "Utilitários de segurança",
+            "es": "Utilidades de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Security Utilities category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Utilitários de segurança por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Utilidades de seguridad por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/security-utilities/README.md",
+            "pt-BR": "reference/security-utilities/README.pt-BR.md",
+            "es": "reference/security-utilities/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m11.app-and-router-options",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Application and Router Options",
+            "pt-BR": "Opções de aplicação e router",
+            "es": "Opciones de aplicación y router"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Application and Router Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de aplicação e router por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de aplicación y router por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/app-and-router-options/README.md",
+            "pt-BR": "reference/app-and-router-options/README.pt-BR.md",
+            "es": "reference/app-and-router-options/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m11.middleware",
+          "moduleId": "M11",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Middleware",
+            "pt-BR": "Middleware",
+            "es": "Middleware"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Middleware category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Middleware por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Middleware por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/middleware/README.md",
+            "pt-BR": "reference/middleware/README.pt-BR.md",
+            "es": "reference/middleware/README.es.md"
+          },
+          "targetEntries": 6
+        },
+        {
+          "id": "m11.testing-utilities",
+          "moduleId": "M11",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Testing Utilities",
+            "pt-BR": "Utilitários de teste",
+            "es": "Utilidades de prueba"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Testing Utilities category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Utilitários de teste por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Utilidades de prueba por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/testing-utilities/README.md",
+            "pt-BR": "reference/testing-utilities/README.pt-BR.md",
+            "es": "reference/testing-utilities/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.sqlalchemy-patterns",
+          "moduleId": "M11",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "SQLAlchemy Patterns",
+            "pt-BR": "Padrões do SQLAlchemy",
+            "es": "Patrones de SQLAlchemy"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the SQLAlchemy Patterns category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Padrões do SQLAlchemy por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Patrones de SQLAlchemy por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/sqlalchemy-patterns/README.md",
+            "pt-BR": "reference/sqlalchemy-patterns/README.pt-BR.md",
+            "es": "reference/sqlalchemy-patterns/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m11.uvicorn-options",
+          "moduleId": "M11",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Uvicorn Options",
+            "pt-BR": "Opções do uvicorn",
+            "es": "Opciones de uvicorn"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Uvicorn Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções do uvicorn por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de uvicorn por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/uvicorn-options/README.md",
+            "pt-BR": "reference/uvicorn-options/README.pt-BR.md",
+            "es": "reference/uvicorn-options/README.es.md"
+          },
+          "targetEntries": 8
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "order": 13,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m12.quiz-junior",
+          "moduleId": "M12",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Quiz",
+            "pt-BR": "Quiz Junior",
+            "es": "Quiz Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level FastAPI knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de FastAPI de nível Junior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de FastAPI de nivel Junior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m12.quiz-mid",
+          "moduleId": "M12",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Quiz",
+            "pt-BR": "Quiz Mid-level",
+            "es": "Quiz Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level FastAPI knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de FastAPI de nível Mid-level com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de FastAPI de nivel Mid-level con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m12.quiz-senior",
+          "moduleId": "M12",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Quiz",
+            "pt-BR": "Quiz Senior",
+            "es": "Quiz Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level FastAPI knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de FastAPI de nível Senior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de FastAPI de nivel Senior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m12.challenges",
+          "moduleId": "M12",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Challenges",
+            "pt-BR": "Desafios",
+            "es": "Desafíos"
+          },
+          "objectives": {
+            "en": [
+              "Solve 12 practical challenges checked by fixed tests against the Inventory Service"
+            ],
+            "pt-BR": [
+              "Resolver 12 desafios práticos conferidos por testes fixos contra o Inventory Service"
+            ],
+            "es": [
+              "Resolver 12 desafíos prácticos comprobados con pruebas fijas contra el Inventory Service"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m12.technical-questions",
+          "moduleId": "M12",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical Interview Questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 24 technical interview questions with rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 24 perguntas de entrevista técnica com rubricas"
+            ],
+            "es": [
+              "Preparar respuestas para 24 preguntas de entrevista técnica con rúbricas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m12.mock-junior",
+          "moduleId": "M12",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Mock Interview",
+            "pt-BR": "Simulado de entrevista Junior",
+            "es": "Simulacro de entrevista Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview and self-assess with its rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Junior de 30 minutos e se autoavaliar com a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Junior de 30 minutos y autoevaluarse con su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m12.mock-mid",
+          "moduleId": "M12",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Mock Interview",
+            "pt-BR": "Simulado de entrevista Mid-level",
+            "es": "Simulacro de entrevista Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview and self-assess with its rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Mid-level de 45 minutos e se autoavaliar com a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Mid-level de 45 minutos y autoevaluarse con su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m12.mock-senior",
+          "moduleId": "M12",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Mock Interview",
+            "pt-BR": "Simulado de entrevista Senior",
+            "es": "Simulacro de entrevista Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview and self-assess with its rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Senior de 60 minutos e se autoavaliar com a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Senior de 60 minutos y autoevaluarse con su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}

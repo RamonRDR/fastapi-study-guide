@@ -32,7 +32,8 @@ def required_groups():
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
     for base in ["docs/roadmap", "docs/adr/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
-    ] + ["docs/adr/" + str(i).zfill(4) + "-" + n
+    ] + ["docs/specs/project-foundation/contracts/README"] + [
+        "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
 
@@ -40,7 +41,11 @@ REGULAR_MODES = {"100644", "100755"}
 REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
                   "scripts/fastapi_smoke.py", "requirements/runtime.in",
-                  "requirements/runtime.txt")
+                  "requirements/runtime.txt", "scripts/validate_curriculum.py",
+                  "scripts/inventory_service_smoke.py", "inventory-service/app/main.py",
+                  "inventory-service/data/inventory.json", "curriculum/manifest.json",
+                  "schemas/curriculum-manifest.schema.json",
+                  "tests/fixtures/inventory-service/contract-cases.json")
 # Dependency policy (ADR-0003): exact pins, and every locked package carries hashes.
 PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.+!-]*)$")
 LOCK_ENTRY = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.+!-]*) \\$")
