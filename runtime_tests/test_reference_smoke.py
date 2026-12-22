@@ -22,6 +22,7 @@ class ReferenceSmokeTests(unittest.TestCase):
         entry = {"id": "x.y", "example": ["python -m uvicorn main:app --port 8000"], "options": {"port": "8000"}}
         self.assertEqual(smoke.command_errors(entry), [])
         for change in ({"options": {"port": "80"}}, {"example": ["python -m uvicorn main:app --unknown"]},
+                       {"example": ["python -m uvicorn main:app --app-dir inventory-service/app"]},
                        {"example": ["python -m http.server"]}):
             with self.subTest(change=change):
                 self.assertEqual(len(smoke.command_errors({**entry, **change})), 1)

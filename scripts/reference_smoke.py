@@ -18,9 +18,10 @@ import tempfile
 import traceback
 from pathlib import Path
 
-from scripts.reference_pages import COMMANDS, load
+from scripts.reference_pages import COMMANDS, ROOT, load
 
 TIMEOUT = 120
+LOAD_APP = "import sys; from uvicorn.importer import import_from_string as load; load(sys.argv[1])"
 # Their other options are only **kwargs, so the signature cannot confirm them; the examples use them.
 OPEN_OPTIONS = {"pytest.raises", "sqlalchemy.create_engine"}
 
@@ -97,6 +98,12 @@ def command_errors(entry):
         options = parser.make_context("uvicorn", words[3:]).params
     except Exception as error:
         return ["%s: uvicorn refuses the command: %r" % (entry["id"], error)]
+    if "--app-dir" in words:  # The command names a folder of this repository, so its application must load.
+        loaded = subprocess.run([sys.executable, "-c", LOAD_APP, options["app"]], cwd=ROOT / options["app_dir"],
+                                env=dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", PYTHONPATH="."),
+                                text=True, encoding="utf-8", capture_output=True, timeout=TIMEOUT)
+        if loaded.returncode:
+            return [entry["id"] + ": the application does not load\n" + loaded.stderr[-500:]]
     return ["%s: option %s is %r" % (entry["id"], name, options.get(name))
             for name, value in entry["options"].items() if str(options.get(name)) != value]
 

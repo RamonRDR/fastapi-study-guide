@@ -37,7 +37,7 @@ Firma:
 ```
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/app
+python -m uvicorn main:app --app-dir inventory-service/steps/m00/solution
 ```
 
 Lección: [Tu primera aplicación FastAPI](../../modules/m00/first-application/README.es.md)

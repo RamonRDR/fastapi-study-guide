@@ -2635,7 +2635,7 @@
    "signature": "--app-dir TEXT",
    "lesson": "m00.first-application",
    "options": {
-    "app_dir": "inventory-service/app"
+    "app_dir": "inventory-service/steps/m00/solution"
    },
    "purpose": {
     "en": "The folder where the server looks for the module `main`. This guide uses it to run each step from the root.",
@@ -2643,7 +2643,7 @@
     "es": "La carpeta donde el servidor busca el módulo `main`. Esta guía la usa para ejecutar cada paso desde la raíz."
    },
    "example": [
-    "python -m uvicorn main:app --app-dir inventory-service/app"
+    "python -m uvicorn main:app --app-dir inventory-service/steps/m00/solution"
    ]
   },
   {

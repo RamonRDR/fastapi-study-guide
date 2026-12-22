@@ -37,7 +37,7 @@ Signature:
 ```
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/app
+python -m uvicorn main:app --app-dir inventory-service/steps/m00/solution
 ```
 
 Lesson: [Your First FastAPI Application](../../modules/m00/first-application/README.md)
