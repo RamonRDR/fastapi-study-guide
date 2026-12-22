@@ -1440,7 +1440,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/sqlite-and-sqlalchemy/README.md",
             "pt-BR": "modules/m05/sqlite-and-sqlalchemy/README.pt-BR.md",
@@ -1473,7 +1473,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/orm-models/README.md",
             "pt-BR": "modules/m05/orm-models/README.pt-BR.md",
@@ -1506,7 +1506,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/session-per-request/README.md",
             "pt-BR": "modules/m05/session-per-request/README.pt-BR.md",
@@ -1539,7 +1539,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/crud-statements/README.md",
             "pt-BR": "modules/m05/crud-statements/README.pt-BR.md",
@@ -1572,7 +1572,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/relationships/README.md",
             "pt-BR": "modules/m05/relationships/README.pt-BR.md",
@@ -1605,7 +1605,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/transactions-and-integrity/README.md",
             "pt-BR": "modules/m05/transactions-and-integrity/README.pt-BR.md",
@@ -1638,7 +1638,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/orm-to-response-models/README.md",
             "pt-BR": "modules/m05/orm-to-response-models/README.pt-BR.md",
@@ -1671,7 +1671,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/alembic-migrations/README.md",
             "pt-BR": "modules/m05/alembic-migrations/README.pt-BR.md",
@@ -1704,7 +1704,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/data-evolution/README.md",
             "pt-BR": "modules/m05/data-evolution/README.pt-BR.md",

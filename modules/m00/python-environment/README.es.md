@@ -47,7 +47,7 @@ python -c "import fastapi; print(fastapi.__version__)"
 
 ## Resultados esperados
 
-La instalación termina con una línea que empieza por Successfully installed y enumera 14 paquetes. El último comando imprime 0.168.4. Mientras el entorno está activo, la mayoría de las terminales muestra (.venv) antes del prompt.
+La instalación termina con una línea que empieza por Successfully installed y enumera 18 paquetes. El último comando imprime 0.168.4. Mientras el entorno está activo, la mayoría de las terminales muestra (.venv) antes del prompt.
 
 ## Errores comunes
 

@@ -1,0 +1,324 @@
+{
+  "sqlite-and-sqlalchemy": [
+    {
+      "server": "python -m uvicorn sqlite_and_sqlalchemy:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/database",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"dialect\":\"sqlite\",\"driver\":\"pysqlite\",\"rows\":2}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/stock",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"quantity\":120},{\"sku\":\"LMP-001\",\"quantity\":15}]"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/stock?minimum=100\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"quantity\":120}]"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m05/start --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "orm-models": [
+    {
+      "server": "python -m uvicorn orm_models:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/columns",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"name\":\"id\",\"type\":\"INTEGER\",\"nullable\":false},{\"name\":\"code\",\"type\":\"VARCHAR(10)\",\"nullable\":false},{\"name\":\"capacity\",\"type\":\"INTEGER\",\"nullable\":false},{\"name\":\"note\",\"type\":\"VARCHAR\",\"nullable\":true}]"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/constraints",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"primaryKey\":[\"id\"],\"unique\":[[\"code\"]],\"check\":[\"capacity > 0\"]}"
+        }
+      ]
+    }
+  ],
+  "session-per-request": [
+    {
+      "server": "python -m uvicorn session_per_request:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":1,\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/LMP-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":2,\"sku\":\"LMP-001\",\"name\":\"Desk lamp\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/ZZZ-999",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        }
+      ]
+    }
+  ],
+  "crud-statements": [
+    {
+      "server": "python -m uvicorn crud_statements:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"id\":1,\"name\":\"USB-C cable 1 m\",\"quantity\":120}]"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/product.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"id\":2,\"name\":\"HDMI cable 2 m\",\"quantity\":40}"
+        },
+        {
+          "curl": "curl -X PUT http://127.0.0.1:8000/products/1 -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/product.json\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":1,\"name\":\"HDMI cable 2 m\",\"quantity\":40}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/products/2",
+          "status": 204,
+          "type": "",
+          "body": ""
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/products/2",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"id\":1,\"name\":\"HDMI cable 2 m\",\"quantity\":40}]"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "server": "python -m uvicorn relationships:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/categories",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"queries\":4,\"categories\":{\"cables\":[\"USB-C cable 1 m\",\"HDMI cable 2 m\"],\"lighting\":[\"Desk lamp\"],\"tools\":[]}}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/categories?loading=selectin\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"queries\":2,\"categories\":{\"cables\":[\"USB-C cable 1 m\",\"HDMI cable 2 m\"],\"lighting\":[\"Desk lamp\"],\"tools\":[]}}"
+        }
+      ]
+    }
+  ],
+  "transactions-and-integrity": [
+    {
+      "server": "python -m uvicorn transactions_and_integrity:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/stock -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/place.json\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"This place already exists.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/transfers?source=north&target=south&quantity=10\"",
+          "status": 204,
+          "type": "",
+          "body": ""
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/stock",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"north\":20,\"south\":15}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/transfers?source=north&target=south&quantity=500\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not enough stock.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/transfers?source=west&target=south&quantity=1\"",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Unknown place: west.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/stock",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"north\":20,\"south\":15}"
+        }
+      ]
+    }
+  ],
+  "orm-to-response-models": [
+    {
+      "server": "python -m uvicorn orm_to_response_models:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"category\":{\"name\":\"cables\"}},{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"category\":{\"name\":\"lighting\"}}]"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001/label",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/ZZZ-999/label",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        }
+      ]
+    }
+  ],
+  "alembic-migrations": [
+    {
+      "commands": [
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade 0001",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO [alembic.runtime.migration] Running upgrade  -> 0001, create product"
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini current",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\n0001"
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade head",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO [alembic.runtime.migration] Running upgrade 0001 -> 0002, add price_cents and fill it from price\nINFO [alembic.runtime.migration] Running upgrade 0002 -> 0003, require price_cents and remove price"
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini check",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nNo new upgrade operations detected."
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini history",
+          "output": "0002 -> 0003 (head), require price_cents and remove price\n0001 -> 0002, add price_cents and fill it from price\n<base> -> 0001, create product"
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini downgrade base",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO [alembic.runtime.migration] Running downgrade 0003 -> 0002, require price_cents and remove price\nINFO [alembic.runtime.migration] Running downgrade 0002 -> 0001, add price_cents and fill it from price\nINFO [alembic.runtime.migration] Running downgrade 0001 -> , create product"
+        }
+      ]
+    }
+  ],
+  "data-evolution": [
+    {
+      "commands": [
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade 0002",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO [alembic.runtime.migration] Running upgrade  -> 0001, create product\nINFO [alembic.runtime.migration] Running upgrade 0001 -> 0002, add price_cents and fill it from price"
+        }
+      ],
+      "server": "python -m uvicorn data_evolution:app --app-dir inventory-service/steps/m05/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"id\":1,\"name\":\"USB-C cable 1 m\",\"price\":12.9,\"price_cents\":1290},{\"id\":2,\"name\":\"Desk lamp\",\"price\":89.9,\"price_cents\":8990}]"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/priced-product.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"id\":3,\"name\":\"HDMI cable 2 m\",\"price\":24.9,\"price_cents\":2490}"
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/solution/migrations/alembic.ini upgrade head",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO [alembic.runtime.migration] Running upgrade  -> 0001, create product and movement\nINFO [alembic.runtime.migration] Running upgrade 0001 -> 0002, add min_quantity"
+        },
+        {
+          "run": "python -m alembic -c inventory-service/steps/m05/solution/migrations/alembic.ini check",
+          "output": "INFO [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO [alembic.runtime.migration] Will assume non-transactional DDL.\nNo new upgrade operations detected."
+        }
+      ],
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m05/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/practice-product.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m\",\"quantity\":0,\"min_quantity\":0}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/practice-product.json\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"This SKU already exists.\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products/CBL-002/movements -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/entry.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m\",\"quantity\":30,\"min_quantity\":0,\"movements\":[{\"id\":1,\"change\":30}]}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products/CBL-002/movements -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m05/requests/exit.json\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not enough stock.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-002",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m\",\"quantity\":30,\"min_quantity\":0,\"movements\":[{\"id\":1,\"change\":30}]}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/products/CBL-002",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"This product has movements.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m\",\"quantity\":30,\"min_quantity\":0}]"
+        }
+      ]
+    }
+  ]
+}

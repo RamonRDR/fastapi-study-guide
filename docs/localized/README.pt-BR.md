@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M04 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M05 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -61,6 +61,18 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M04 estão publ
 5. [Headers de resposta e Location](../../modules/m04/response-headers/README.pt-BR.md)
 6. [Paginação, filtros e ordenação](../../modules/m04/pagination/README.pt-BR.md)
 7. [Respostas vazias e condicionais](../../modules/m04/conditional-responses/README.pt-BR.md)
+
+## M05 · Persistência, ORM e migrations
+
+1. [SQLite e SQLAlchemy 2.x](../../modules/m05/sqlite-and-sqlalchemy/README.pt-BR.md)
+2. [Modelos ORM declarativos](../../modules/m05/orm-models/README.pt-BR.md)
+3. [Uma sessão por requisição](../../modules/m05/session-per-request/README.pt-BR.md)
+4. [CRUD com select, insert, update e delete](../../modules/m05/crud-statements/README.pt-BR.md)
+5. [Relacionamentos e estratégias de carregamento](../../modules/m05/relationships/README.pt-BR.md)
+6. [Transações, constraints e erros de integridade](../../modules/m05/transactions-and-integrity/README.pt-BR.md)
+7. [De objetos ORM a modelos de resposta](../../modules/m05/orm-to-response-models/README.pt-BR.md)
+8. [Migrations com Alembic](../../modules/m05/alembic-migrations/README.pt-BR.md)
+9. [Evoluindo dados com segurança](../../modules/m05/data-evolution/README.pt-BR.md)
 
 ## Projeto
 

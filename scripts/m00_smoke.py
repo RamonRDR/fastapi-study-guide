@@ -89,8 +89,9 @@ def server_arguments(command):
 
 
 class Server:
-    def __init__(self, command):
+    def __init__(self, command, extra=None):
         self.command = command
+        self.extra = extra or {}
         self.lines = []
 
     def _collect(self, stream):
@@ -98,7 +99,7 @@ class Server:
             self.lines.append(line.rstrip("\r\n"))
 
     def __enter__(self):
-        environment = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+        environment = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", **self.extra)
         self.process = subprocess.Popen(server_arguments(self.command), cwd=ROOT, env=environment,
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                         text=True, encoding="utf-8")

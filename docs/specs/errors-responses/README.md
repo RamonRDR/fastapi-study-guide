@@ -12,15 +12,19 @@ Not verified: the learner's own answers to the guided activities, except through
 
 ## Acceptance criteria
 
-- [ ] AC-06.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-06.02 · Trilingual specification and evidence scope
-- [ ] AC-06.03 · Exactly seven M04 lessons, 21 localized files
-- [ ] AC-06.04 · Controlled lesson structure and navigation validated
-- [ ] AC-06.05 · 106 IDs, paths and dependencies preserved; 67 entries planned
-- [ ] AC-06.06 · Published commands, code and responses match the fixed cases
-- [ ] AC-06.07 · Examples, start and solution folders separate and consistent with the lessons
-- [ ] AC-06.08 · Loopback-only practice with fictional data and no real credentials
-- [ ] AC-06.09 · Negative tests of the smoke, the parser and publication
-- [ ] AC-06.10 · Six required checks pass with actual logs
-- [ ] AC-06.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-06.12 · Authorized squash and post-merge closure
+- [x] AC-06.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-06.02 · Trilingual specification and evidence scope
+- [x] AC-06.03 · Exactly seven M04 lessons, 21 localized files
+- [x] AC-06.04 · Controlled lesson structure and navigation validated
+- [x] AC-06.05 · 106 IDs, paths and dependencies preserved; 67 entries planned
+- [x] AC-06.06 · Published commands, code and responses match the fixed cases
+- [x] AC-06.07 · Examples, start and solution folders separate and consistent with the lessons
+- [x] AC-06.08 · Loopback-only practice with fictional data and no real credentials
+- [x] AC-06.09 · Negative tests of the smoke, the parser and publication
+- [x] AC-06.10 · Six required checks pass with actual logs
+- [x] AC-06.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-06.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #7 (HEAD `3bf4391`) passed the required checks (run 51126346596, attempt 3), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `c6a541d91ab4999412d45a6385cc341361860063` (tree `351af15cf5b6cfd2ccb63597495b89115124ae88`). Post-merge CI on that commit passed on Ubuntu and Windows (run 51139900512); its last macOS job was still waiting for a GitHub runner when this was recorded. The next commit on `main`, `f687ede`, passed the four required checks (run 51152745350, attempt 1).
