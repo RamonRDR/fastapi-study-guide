@@ -71,6 +71,11 @@ def test_refused_exit_changes_nothing(client, engine):
     assert (response.status_code, response.json()) == (409, {"detail": "There is not enough stock."})
     with Session(engine) as session:
         assert session.get(Product, "CBL-001").quantity == 5
+
+
+def test_negative_exit_is_not_an_entry(client):
+    assert client.post("/products/CBL-001/exits/-2").status_code == 422
+    assert client.get("/products").json() == [{"sku": "CBL-001", "quantity": 5}]
 ```
 
 `inventory-service/steps/m07/examples/stock_app.py`:
@@ -79,7 +84,7 @@ def test_refused_exit_changes_nothing(client, engine):
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Path
 from sqlalchemy import CheckConstraint, create_engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -113,7 +118,7 @@ def list_products(session: Database):
 
 
 @app.post("/products/{sku}/exits/{quantity}")
-def take(sku: str, quantity: int, session: Database):
+def take(sku: str, quantity: Annotated[int, Path(ge=1)], session: Database):
     product = session.get(Product, sku)
     if product is None:
         raise HTTPException(404, "Product not found.")
@@ -133,13 +138,13 @@ python -m pytest -q inventory-service/steps/m07/examples/test_stock.py
 ```
 
 ```text
-... [100%]
-3 passed
+.... [100%]
+4 passed
 ```
 
 ## Resultados esperados
 
-O primeiro teste tirou 2 unidades, e o segundo ainda encontrou 5: cada um recebeu o seu próprio banco. O terceiro confirma que a saída recusada não mudou nada.
+O primeiro teste tirou 2 unidades, e o segundo ainda encontrou 5: cada um recebeu o seu próprio banco. O terceiro confirma que a saída recusada não mudou nada, e o último, que uma saída negativa não é aceita como entrada.
 
 ## Erros comuns
 

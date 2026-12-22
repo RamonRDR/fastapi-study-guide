@@ -42,7 +42,7 @@
       "commands": [
         {
           "run": "python -m pytest -q inventory-service/steps/m07/examples/test_stock.py",
-          "output": "... [100%]\n3 passed"
+          "output": ".... [100%]\n4 passed"
         }
       ]
     }

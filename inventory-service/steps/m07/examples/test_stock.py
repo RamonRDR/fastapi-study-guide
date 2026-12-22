@@ -44,3 +44,8 @@ def test_refused_exit_changes_nothing(client, engine):
     assert (response.status_code, response.json()) == (409, {"detail": "There is not enough stock."})
     with Session(engine) as session:
         assert session.get(Product, "CBL-001").quantity == 5
+
+
+def test_negative_exit_is_not_an_entry(client):
+    assert client.post("/products/CBL-001/exits/-2").status_code == 422
+    assert client.get("/products").json() == [{"sku": "CBL-001", "quantity": 5}]

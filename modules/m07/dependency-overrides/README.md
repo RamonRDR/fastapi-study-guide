@@ -138,7 +138,7 @@ Work in the folder `inventory-service/steps/m07/start`. The application is in `m
 python -m pytest -q inventory-service/steps/m07/start
 ```
 
-Replace `get_role` with a function that returns "viewer" and test that GET /products/XXX-999 answers 404 and that an exit answers 403. Clean the overrides with a fixture.
+Replace `get_role` with a function that returns "viewer" and test that an exit answers 403 and that GET /products/cable now answers 422, because the identity passes and the validation appears. These two requests do not reach the database, which is the subject of the next lesson. Clean the overrides with a fixture.
 
 ## Summary
 

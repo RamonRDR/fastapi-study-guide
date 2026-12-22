@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Path
 from sqlalchemy import CheckConstraint, create_engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -35,7 +35,7 @@ def list_products(session: Database):
 
 
 @app.post("/products/{sku}/exits/{quantity}")
-def take(sku: str, quantity: int, session: Database):
+def take(sku: str, quantity: Annotated[int, Path(ge=1)], session: Database):
     product = session.get(Product, sku)
     if product is None:
         raise HTTPException(404, "Product not found.")

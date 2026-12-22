@@ -138,7 +138,7 @@ Trabalhe na pasta `inventory-service/steps/m07/start`. A aplicação está em `m
 python -m pytest -q inventory-service/steps/m07/start
 ```
 
-Substitua `get_role` por uma função que retorna "viewer" e teste que GET /products/XXX-999 responde 404 e que uma saída responde 403. Limpe os overrides com uma fixture.
+Substitua `get_role` por uma função que retorna "viewer" e teste que uma saída responde 403 e que GET /products/cable agora responde 422, porque a identidade passa e a validação aparece. Essas duas requisições não chegam ao banco, que é o assunto da próxima lição. Limpe os overrides com uma fixture.
 
 ## Resumo
 
