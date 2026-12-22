@@ -12,15 +12,19 @@ Não verificados: o conteúdo técnico das respostas de exemplo, revisado por le
 
 ## Critérios de aceite
 
-- [ ] AC-15.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-15.02 · Especificação trilíngue e escopo da evidência
-- [ ] AC-15.03 · Exatamente uma página de perguntas, 3 arquivos localizados
-- [ ] AC-15.04 · 24 perguntas, 8 por nível
-- [ ] AC-15.05 · Resposta de exemplo, três critérios e uma continuação em cada pergunta
-- [ ] AC-15.06 · 106 IDs, caminhos e dependências preservados; 3 entradas planejadas
-- [ ] AC-15.07 · Perguntas separadas das respostas, para a prática
-- [ ] AC-15.08 · Autoavaliação humana, sem programa ou IA que dê nota
-- [ ] AC-15.09 · Testes negativos do banco
-- [ ] AC-15.10 · Checks obrigatórios aprovados com logs reais
-- [ ] AC-15.11 · Codex Review no HEAD exato e auditoria separada
-- [ ] AC-15.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-15.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-15.02 · Especificação trilíngue e escopo da evidência
+- [x] AC-15.03 · Exatamente uma página de perguntas, 3 arquivos localizados
+- [x] AC-15.04 · 24 perguntas, 8 por nível
+- [x] AC-15.05 · Resposta de exemplo, três critérios e uma continuação em cada pergunta
+- [x] AC-15.06 · 106 IDs, caminhos e dependências preservados; 3 entradas planejadas
+- [x] AC-15.07 · Perguntas separadas das respostas, para a prática
+- [x] AC-15.08 · Autoavaliação humana, sem programa ou IA que dê nota
+- [x] AC-15.09 · Testes negativos do banco
+- [x] AC-15.10 · Checks obrigatórios aprovados com logs reais
+- [x] AC-15.11 · Codex Review no HEAD exato e auditoria separada
+- [x] AC-15.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #17 (HEAD `7a45d7d`) passou nos checks obrigatórios (run 51183907490, tentativa 1), no Codex Review do HEAD exato sem achados e na auditoria separada. Foi mergeado por squash com autorização explícita como `d2702b1f68322549b74f11a9424d613d91553c8a` (tree `3d1e23badb567abfff2bacf93183910da25873eb`). O CI pós-merge passou (run 51184920671, tentativa 1).

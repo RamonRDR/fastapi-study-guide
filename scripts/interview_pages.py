@@ -1,21 +1,27 @@
-"""Interview pages, generated from interviews/questions/bank.json.
+"""Interview pages, generated from interviews/questions/bank.json and interviews/mocks/catalog.json.
 
-The bank is the only source of the questions, sample answers and rubrics. The
-rubric is for people: nothing here grades an answer. Uses only the standard
-library.
+The two files are the only source of the questions, sample answers, mocks and
+rubrics. The rubrics are for people: nothing here grades an answer. Uses only
+the standard library.
 
-    python -m scripts.interview_pages          check that the pages match the bank
+    python -m scripts.interview_pages          check that the pages match the catalogs
     python -m scripts.interview_pages --write  write the pages again
 """
 import re
 import sys
 
-from scripts.assessment_pages import LEVELS, LOCALES, MANIFEST, ROOT, Page, check_common, check_inventory, localized, read
+from scripts.assessment_pages import LEVELS, LOCALES, MANIFEST, ROOT, Page, check_common, check_inventory, fence, localized, read
 
 QUESTIONS = "interviews/questions/bank.json"
+MOCKS = "interviews/mocks/catalog.json"
 QUESTIONS_PER_LEVEL, CRITERIA = 8, 3
+POINTS = 2
+MINUTES = {"junior": 30, "mid-level": 45, "senior": 60}
+PARTS = ("introduction", "questions", "review", "design", "closing")
 QUESTION_ID = re.compile(r"question\.[a-z][a-z0-9-]*")
 QUESTION_FIELDS = {"id", "level", "difficulty", "lesson", "question", "answer", "criteria", "followUp"}
+PART_FIELDS = {"kind", "minutes", "title", "task", "criteria"}
+EXTRA_FIELDS = {"questions": {"questions"}, "review": {"code", "check"}}
 LEVEL_NAMES = {"junior": "Junior", "mid-level": "Mid-level", "senior": "Senior"}
 TEXTS = {
     "en": {
@@ -72,6 +78,57 @@ TEXTS = {
 }
 
 
+MOCK_TEXTS = {
+    "en": {
+        "how": "How to do the interview",
+        "work": "One person is the interviewer and the other is the candidate. The interviewer opens this page and shares only "
+                "the task and the code of each part, never the section for the interviewer. Use a clock and stop each part at "
+                "its time, even if it is not complete. Alone, record yourself and read the last section only at the end.",
+        "plan": "Schedule", "part": "Part", "time": "Minutes", "points": "Points", "total": "Total",
+        "private": "For the interviewer: criteria",
+        "score": "Give each criterion 0 points when it did not appear, 1 when it appeared after help or without a reason, and "
+                 "2 when the candidate explained it alone. For the technical questions, use the three criteria of each one, "
+                 "in the linked page.",
+        "result": "Evaluation",
+        "reading": "Add the points and write one thing that went well and one to practice. With less than half of the points, "
+                   "study the lessons of the weakest part. Between half and 80%%, repeat the interview in some days, with "
+                   "another person. Above 80%%, try the next level or a new topic. The maximum here is %d points. People give "
+                   "the points: no program and no AI evaluates the interview, and the total does not predict the result of a "
+                   "real one."},
+    "pt-BR": {
+        "how": "Como fazer a entrevista",
+        "work": "Uma pessoa entrevista e a outra é candidata. Quem entrevista abre esta página e compartilha só a tarefa e o "
+                "código de cada parte, nunca a seção para quem entrevista. Use um relógio e pare cada parte no seu tempo, mesmo "
+                "que não esteja completa. Se praticar sem outra pessoa, grave a si mesmo e leia a última seção só no fim.",
+        "plan": "Cronograma", "part": "Parte", "time": "Minutos", "points": "Pontos", "total": "Total",
+        "private": "Para quem entrevista: critérios",
+        "score": "Dê a cada critério 0 ponto quando ele não apareceu, 1 quando apareceu com ajuda ou sem um motivo, e 2 quando "
+                 "a pessoa candidata o explicou sem ajuda. Nas perguntas técnicas, use os três critérios de cada uma, na página "
+                 "indicada.",
+        "result": "Avaliação",
+        "reading": "Some os pontos e escreva uma coisa que foi bem e uma para praticar. Com menos da metade dos pontos, estude "
+                   "as lições da parte mais fraca. Entre a metade e 80%%, repita a entrevista em alguns dias, com outra pessoa. "
+                   "Acima de 80%%, tente o próximo nível ou um tema novo. O máximo aqui é de %d pontos. Quem dá os pontos são "
+                   "pessoas: nenhum programa e nenhuma IA avalia a entrevista, e o total não prevê o resultado de uma real."},
+    "es": {
+        "how": "Cómo hacer la entrevista",
+        "work": "Una persona entrevista y la otra es candidata. Quien entrevista abre esta página y comparte solo la tarea y el "
+                "código de cada parte, nunca la sección para quien entrevista. Usa un reloj y detén cada parte en su tiempo, "
+                "aunque no esté completa. Si practicas sin otra persona, grábate y lee la última sección solo al final.",
+        "plan": "Cronograma", "part": "Parte", "time": "Minutos", "points": "Puntos", "total": "Total",
+        "private": "Para quien entrevista: criterios",
+        "score": "Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o sin un motivo, y 2 cuando la "
+                 "persona candidata lo explicó sin ayuda. En las preguntas técnicas, usa los tres criterios de cada una, en la "
+                 "página indicada.",
+        "result": "Evaluación",
+        "reading": "Suma los puntos y escribe una cosa que salió bien y una para practicar. Con menos de la mitad de los puntos, "
+                   "estudia las lecciones de la parte más débil. Entre la mitad y el 80%%, repite la entrevista en unos días, "
+                   "con otra persona. Por encima del 80%%, prueba el siguiente nivel o un tema nuevo. El máximo aquí es de %d "
+                   "puntos. Los puntos los dan personas: ningún programa y ninguna IA evalúa la entrevista, y el total no "
+                   "predice el resultado de una real."},
+}
+
+
 def check_questions(questions, known):
     for record in questions:
         check_common(record, QUESTION_ID, known)
@@ -85,9 +142,38 @@ def check_questions(questions, known):
     return questions
 
 
+def check_mocks(mocks, questions):
+    levels = {record["id"]: record["level"] for record in questions}
+    if [(mock["id"], mock["level"]) for mock in mocks] != [("mock." + short, level) for level, short in LEVELS.items()]:
+        raise ValueError("the mocks are not the approved ones")
+    for mock in mocks:
+        key = mock["id"]
+        if set(mock) != {"id", "level", "minutes", "parts"} or tuple(part["kind"] for part in mock["parts"]) != PARTS:
+            raise ValueError(key + ": unexpected fields or parts")
+        if mock["minutes"] != MINUTES[mock["level"]] or sum(part["minutes"] for part in mock["parts"]) != mock["minutes"] or \
+                any(part["minutes"] < 1 for part in mock["parts"]):
+            raise ValueError(key + ": the time is not the approved one")
+        for part in mock["parts"]:
+            if set(part) - {"setup"} != PART_FIELDS | EXTRA_FIELDS.get(part["kind"], set()):
+                raise ValueError(key + ": unexpected fields in " + part["kind"])
+            if not all(localized(text) for text in (part["title"], part["task"], *part["criteria"])):
+                raise ValueError(key + ": empty text or missing locale")
+            if bool(part["criteria"]) == (part["kind"] == "questions"):
+                raise ValueError(key + ": criteria in the wrong part")
+            chosen = part.get("questions", [])
+            if len(set(chosen)) != len(chosen) or any(levels.get(name) != mock["level"] for name in chosen):
+                raise ValueError(key + ": repeated question or question of another level")
+    return mocks
+
+
+def points(part):
+    return POINTS * (len(part["criteria"]) + CRITERIA * len(part.get("questions", [])))
+
+
 def load(root=ROOT):
     known = {entry["id"]: entry for module in read(root, MANIFEST)["modules"] for entry in module["entries"]}
-    return check_questions(read(root, QUESTIONS)["questions"], known), known
+    questions = check_questions(read(root, QUESTIONS)["questions"], known)
+    return questions, check_mocks(read(root, MOCKS)["mocks"], questions), known
 
 
 def render_questions(locale, questions, known):
@@ -109,10 +195,39 @@ def render_questions(locale, questions, known):
     return page.finish()
 
 
+def render_mock(mock, locale, questions, known):
+    page, texts = Page(known["m12.mock-" + LEVELS[mock["level"]]], locale, known), MOCK_TEXTS[locale]
+    numbers = {record["id"]: number for number, record in enumerate(questions, 1)}
+    wording = {record["id"]: record["question"][locale] for record in questions}
+    rows = [(part["title"][locale], part["minutes"], points(part)) for part in mock["parts"]]
+    rows.append((texts["total"], mock["minutes"], sum(row[2] for row in rows)))
+    page.parts += ["## " + texts["how"], texts["work"], "## " + texts["plan"],
+                   "\n".join(["| %s | %s | %s |" % (texts["part"], texts["time"], texts["points"]), "| --- | --- | --- |",
+                              *("| %s | %d | %d |" % row for row in rows)])]
+    for number, part in enumerate(mock["parts"], 1):
+        page.parts += ["## %d. %s" % (number, part["title"][locale]), part["task"][locale]]
+        if "questions" in part:
+            page.parts.append("\n".join("- %d. %s" % (numbers[name], wording[name]) for name in part["questions"]))
+            page.parts.append(page.link(known["m12.technical-questions"]))
+        if "code" in part:
+            page.parts.append(fence("python", part["code"]))
+    page.parts += ["## " + texts["private"], texts["score"]]
+    for number, part in enumerate(mock["parts"], 1):
+        if part["criteria"]:
+            page.parts += ["### %d. %s" % (number, part["title"][locale]),
+                           "\n".join("- " + text[locale] for text in part["criteria"])]
+    page.parts += ["## " + texts["result"], texts["reading"] % rows[-1][2]]
+    return page.finish()
+
+
 def pages(root=ROOT):
-    questions, known = load(root)
-    paths = known["m12.technical-questions"]["localizedPaths"]
-    return {paths[locale]: render_questions(locale, questions, known) for locale in LOCALES}
+    questions, mocks, known = load(root)
+    result = {known["m12.technical-questions"]["localizedPaths"][locale]: render_questions(locale, questions, known)
+              for locale in LOCALES}
+    for mock in mocks:
+        paths = known["m12.mock-" + LEVELS[mock["level"]]]["localizedPaths"]
+        result.update({paths[locale]: render_mock(mock, locale, questions, known) for locale in LOCALES})
+    return result
 
 
 def outdated(root=ROOT):
@@ -129,6 +244,6 @@ if __name__ == "__main__":
         raise SystemExit("usage: python -m scripts.interview_pages [--write]")
     different = outdated()
     for name in different:
-        print("does not match the bank: " + name, file=sys.stderr)
+        print("does not match the catalog: " + name, file=sys.stderr)
     print("Interview pages: %d files; %d errors." % (len(pages()), len(different)))
     raise SystemExit(bool(different))

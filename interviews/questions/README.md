@@ -395,4 +395,4 @@ Senior · Difficulty: Advanced · Lesson: [Secrets, Rate Limits and Hardening](.
 
 ## Navigation
 
-[Guide](../../README.md) · [Previous: Challenges](../../challenges/README.md)
+[Guide](../../README.md) · [Previous: Challenges](../../challenges/README.md) · [Next: Junior Mock Interview](../mocks/junior/README.md)

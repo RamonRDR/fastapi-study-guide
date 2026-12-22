@@ -1,7 +1,7 @@
-"""Evidence of the quizzes and of the challenges.
+"""Evidence of the quizzes, of the challenges and of the code in the mock interviews.
 
 Requires the hashed lock in requirements/runtime.txt. Executes the code that
-proves the answer of a question, and the fixed cases of every challenge: all
+proves the answer of a question or the defects of a reviewed code, and the fixed cases of every challenge: all
 scenarios must fail with start.py and pass with solution.py.
 
     python -m scripts.assessment_smoke
@@ -11,6 +11,7 @@ import traceback
 
 from scripts.assessment_pages import ROOT, load, slug
 from scripts.challenge import check
+from scripts.interview_pages import load as load_interviews
 
 PRELUDE = """from typing import Annotated
 
@@ -44,14 +45,16 @@ def challenge_errors(record, folder):
 def run():
     questions, challenges, _ = load()
     executed = [record for record in questions if "check" in record]
-    errors = [error for record in executed for error in question_errors(record)]
+    reviews = [{**part, "id": mock["id"]} for mock in load_interviews()[1] for part in mock["parts"] if "code" in part]
+    errors = [error for record in executed + reviews for error in question_errors(record)]
     errors += [error for record in challenges for error in challenge_errors(record, ROOT / "challenges" / slug(record))]
-    return len(executed), sum(len(record["scenarios"]) for record in challenges), errors
+    return len(executed), len(reviews), sum(len(record["scenarios"]) for record in challenges), errors
 
 
 if __name__ == "__main__":
-    answers, scenarios, problems = run()
+    answers, reviews, scenarios, problems = run()
     for problem in problems:
         print(problem, file=sys.stderr)
-    print("Assessments: %d answers executed, %d challenge scenarios; %d errors." % (answers, scenarios, len(problems)))
+    print("Assessments: %d answers executed, %d reviewed codes, %d challenge scenarios; %d errors."
+          % (answers, reviews, scenarios, len(problems)))
     raise SystemExit(bool(problems))

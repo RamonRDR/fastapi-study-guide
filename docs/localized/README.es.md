@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M11 y los quizzes, desafíos y preguntas técnicas del M12 están publicados, y los simulacros de entrevista están planificados.
+Estado: en desarrollo. Aún sin release; los 13 módulos, M00 a M12, están publicados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -149,6 +149,9 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M11 y los quizzes, d
 3. [Quiz Senior](../../quizzes/senior/README.es.md)
 4. [Desafíos](../../challenges/README.es.md)
 5. [Preguntas de entrevista técnica](../../interviews/questions/README.es.md)
+6. [Simulacro de entrevista Junior](../../interviews/mocks/junior/README.es.md)
+7. [Simulacro de entrevista Mid-level](../../interviews/mocks/mid/README.es.md)
+8. [Simulacro de entrevista Senior](../../interviews/mocks/senior/README.es.md)
 
 ## Proyecto
 

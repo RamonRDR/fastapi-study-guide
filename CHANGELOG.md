@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 16 candidate: three mock interviews of 30, 45 and 60 minutes with schedules, code reviews and rubrics, in three languages; the 106 planned entries are published; no new dependency.
+- Sprint 15 merged (`d2702b1`).
 - Sprint 15 candidate: 24 technical interview questions with sample answers, rubrics for self-assessment and follow-up questions, in three languages; no new dependency.
 - Sprint 14 merged (`6d7386b`).
 - Sprint 14 candidate: 36 quiz questions with deterministic grading and 12 challenges checked by fixed cases, in three languages; no new dependency.

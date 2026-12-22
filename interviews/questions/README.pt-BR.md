@@ -395,4 +395,4 @@ Senior · Dificuldade: Avançada · Lição: [Segredos, limites de taxa e harden
 
 ## Navegação
 
-[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Desafios](../../challenges/README.pt-BR.md)
+[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Desafios](../../challenges/README.pt-BR.md) · [Próxima: Simulado de entrevista Junior](../mocks/junior/README.pt-BR.md)
