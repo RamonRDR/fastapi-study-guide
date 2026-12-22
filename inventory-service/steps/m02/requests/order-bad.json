@@ -1,0 +1,15 @@
+{
+  "deliver_to": {
+    "city": "Recife"
+  },
+  "items": [
+    {
+      "sku": "CBL-001",
+      "quantity": 2
+    },
+    {
+      "sku": "LMP-001",
+      "quantity": 0
+    }
+  ]
+}

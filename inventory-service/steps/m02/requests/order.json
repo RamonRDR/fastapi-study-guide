@@ -1,0 +1,19 @@
+{
+  "deliver_to": {
+    "city": "Recife",
+    "street": "Rua das Flores, 10"
+  },
+  "items": [
+    {
+      "sku": "CBL-001",
+      "quantity": 2
+    },
+    {
+      "sku": "LMP-001",
+      "quantity": 1
+    }
+  ],
+  "labels": {
+    "channel": "store"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "sku": "CBL-001",
+      "quantity": "two"
+    },
+    {
+      "sku": "LMP-001",
+      "quantity": 0
+    }
+  ]
+}
