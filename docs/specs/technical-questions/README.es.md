@@ -12,15 +12,19 @@ Sin verificar: el contenido técnico de las respuestas de ejemplo, revisado por 
 
 ## Criterios de aceptación
 
-- [ ] AC-15.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-15.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-15.03 · Exactamente una página de preguntas, 3 archivos localizados
-- [ ] AC-15.04 · 24 preguntas, 8 por nivel
-- [ ] AC-15.05 · Respuesta de ejemplo, tres criterios y un seguimiento en cada pregunta
-- [ ] AC-15.06 · 106 IDs, rutas y dependencias preservados; 3 entradas planificadas
-- [ ] AC-15.07 · Preguntas separadas de las respuestas, para la práctica
-- [ ] AC-15.08 · Autoevaluación humana, sin un programa o IA que dé nota
-- [ ] AC-15.09 · Pruebas negativas del banco
-- [ ] AC-15.10 · Checks obligatorios aprobados con logs reales
-- [ ] AC-15.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-15.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-15.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-15.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-15.03 · Exactamente una página de preguntas, 3 archivos localizados
+- [x] AC-15.04 · 24 preguntas, 8 por nivel
+- [x] AC-15.05 · Respuesta de ejemplo, tres criterios y un seguimiento en cada pregunta
+- [x] AC-15.06 · 106 IDs, rutas y dependencias preservados; 3 entradas planificadas
+- [x] AC-15.07 · Preguntas separadas de las respuestas, para la práctica
+- [x] AC-15.08 · Autoevaluación humana, sin un programa o IA que dé nota
+- [x] AC-15.09 · Pruebas negativas del banco
+- [x] AC-15.10 · Checks obligatorios aprobados con logs reales
+- [x] AC-15.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-15.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #17 (HEAD `7a45d7d`) pasó los checks obligatorios (run 51183907490, intento 1), el Codex Review del HEAD exacto sin hallazgos y la auditoría separada. Se fusionó por squash con autorización explícita como `d2702b1f68322549b74f11a9424d613d91553c8a` (tree `3d1e23badb567abfff2bacf93183910da25873eb`). El CI posterior al merge pasó (run 51184920671, intento 1).
