@@ -1,0 +1,340 @@
+{
+  "http-exception": [
+    {
+      "server": "python -m uvicorn http_exception:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/ZZZ-999",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products/CBL-001/reservations",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":{\"code\":\"out_of_stock\",\"sku\":\"CBL-001\"}}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/reports",
+          "status": 503,
+          "type": "application/json",
+          "headers": {
+            "retry-after": "30"
+          },
+          "body": "{\"detail\":\"The report is being prepared.\"}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m04/start --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "exception-handlers": [
+    {
+      "server": "python -m uvicorn exception_handlers:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -X POST \"http://127.0.0.1:8000/products/CBL-001/take?quantity=2\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"left\":3}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/products/CBL-001/take?quantity=9\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"error\":\"NotEnoughStock\",\"message\":\"Only 5 left.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/products/ZZZ-999/take?quantity=1\"",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"error\":\"ProductNotFound\",\"message\":\"No product has the SKU ZZZ-999.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/products/CBL-001/take?quantity=-2\"",
+          "status": 400,
+          "type": "application/json",
+          "body": "{\"error\":\"InventoryError\",\"message\":\"The quantity must be positive.\"}"
+        }
+      ]
+    }
+  ],
+  "error-contract": [
+    {
+      "server": "python -m uvicorn error_contract:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/1",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":1,\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/2",
+          "status": 404,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Product not found.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/abc",
+          "status": 422,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"detail\":\"The request has invalid data.\",\"errors\":[{\"loc\":[\"path\",\"product_id\"],\"type\":\"int_parsing\"}]}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/products/1",
+          "status": 405,
+          "type": "application/problem+json",
+          "headers": {
+            "allow": "GET"
+          },
+          "body": "{\"type\":\"about:blank\",\"title\":\"Method Not Allowed\",\"status\":405,\"detail\":\"Method Not Allowed\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/99",
+          "status": 500,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"detail\":\"Unexpected error. Try again later.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/nowhere",
+          "status": 404,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\"}"
+        }
+      ]
+    }
+  ],
+  "response-classes": [
+    {
+      "server": "python -m uvicorn response_classes:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/label",
+          "status": 200,
+          "type": "text/plain",
+          "body": "CBL-001 | USB-C cable 1 m"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/panel",
+          "status": 200,
+          "type": "text/html",
+          "body": "<h1>Inventory</h1>"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/manual",
+          "status": 200,
+          "type": "text/plain",
+          "headers": {
+            "content-disposition": "attachment; filename=\"lamp-manual.txt\""
+          },
+          "body": "Desk lamp LMP-001\nUse a bulb of up to 10 W.\n"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/export",
+          "status": 200,
+          "type": "text/csv",
+          "body": "sku,quantity\nCBL-001,120\nLMP-001,15\n"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/manuals/lamp",
+          "status": 308,
+          "type": "",
+          "headers": {
+            "location": "/manual"
+          },
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "response-headers": [
+    {
+      "server": "python -m uvicorn response_headers:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/1",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "cache-control": "private, max-age=60"
+          },
+          "body": "{\"id\":1,\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/products?name=HDMI%20cable\"",
+          "status": 201,
+          "type": "application/json",
+          "headers": {
+            "location": "/products/2"
+          },
+          "body": "{\"id\":2,\"name\":\"HDMI cable\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/2",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":2,\"name\":\"HDMI cable\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/theme",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "set-cookie": "theme=dark; HttpOnly; Max-Age=3600; Path=/; SameSite=lax"
+          },
+          "body": "{\"theme\":\"dark\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/9",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        }
+      ]
+    }
+  ],
+  "pagination": [
+    {
+      "server": "python -m uvicorn pagination:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":[{\"sku\":\"CBL-001\",\"category\":\"cables\",\"price_cents\":1290},{\"sku\":\"CBL-002\",\"category\":\"cables\",\"price_cents\":2490}],\"total\":4,\"limit\":2,\"offset\":0}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?offset=2\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":[{\"sku\":\"CBL-003\",\"category\":\"cables\",\"price_cents\":1290},{\"sku\":\"LMP-001\",\"category\":\"lighting\",\"price_cents\":8990}],\"total\":4,\"limit\":2,\"offset\":2}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?category=cables&sort=-price_cents&limit=3\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":[{\"sku\":\"CBL-002\",\"category\":\"cables\",\"price_cents\":2490},{\"sku\":\"CBL-001\",\"category\":\"cables\",\"price_cents\":1290},{\"sku\":\"CBL-003\",\"category\":\"cables\",\"price_cents\":1290}],\"total\":3,\"limit\":3,\"offset\":0}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?offset=100\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":[],\"total\":4,\"limit\":2,\"offset\":100}"
+        },
+        {
+          "curl": "curl -i \"http://127.0.0.1:8000/products?sort=name\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"query\",\"sort\"],\"msg\":\"Input should be 'sku', 'price_cents' or '-price_cents'\",\"input\":\"name\",\"ctx\":{\"expected\":\"'sku', 'price_cents' or '-price_cents'\"}}]}"
+        }
+      ]
+    }
+  ],
+  "conditional-responses": [
+    {
+      "server": "python -m uvicorn conditional_responses:app --app-dir inventory-service/steps/m04/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/product",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "etag": "\"v1\""
+          },
+          "body": "{\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/product -H \"@inventory-service/steps/m04/requests/if-none-match.txt\"",
+          "status": 304,
+          "type": "",
+          "headers": {
+            "etag": "\"v1\""
+          },
+          "body": ""
+        },
+        {
+          "curl": "curl -i -X PUT \"http://127.0.0.1:8000/product?name=USB-C%20cable\" -H \"@inventory-service/steps/m04/requests/if-match.txt\"",
+          "status": 204,
+          "type": "",
+          "headers": {
+            "etag": "\"v2\""
+          },
+          "body": ""
+        },
+        {
+          "curl": "curl -i -X PUT \"http://127.0.0.1:8000/product?name=Old%20cable\" -H \"@inventory-service/steps/m04/requests/if-match.txt\"",
+          "status": 412,
+          "type": "application/json",
+          "body": "{\"detail\":\"The product changed. Read it again.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/product -H \"@inventory-service/steps/m04/requests/if-none-match.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "etag": "\"v2\""
+          },
+          "body": "{\"name\":\"USB-C cable\"}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m04/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?sort=-quantity&limit=2\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"quantity\":120},{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"quantity\":15}],\"total\":3,\"limit\":2,\"offset\":0}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m04/requests/new-product.json\"",
+          "status": 201,
+          "type": "application/json",
+          "headers": {
+            "location": "/products/CBL-002"
+          },
+          "body": "{\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m\",\"quantity\":40}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m04/requests/new-product.json\"",
+          "status": 409,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"The SKU CBL-002 already exists.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/ZZZ-999",
+          "status": 404,
+          "type": "application/problem+json",
+          "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"No product has the SKU ZZZ-999.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/LMP-001",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "etag": "\"8128efdd129f5d2e\""
+          },
+          "body": "{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"quantity\":15}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/LMP-001/label",
+          "status": 200,
+          "type": "text/plain",
+          "body": "LMP-001 | Desk lamp"
+        }
+      ]
+    }
+  ]
+}

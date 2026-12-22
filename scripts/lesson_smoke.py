@@ -54,6 +54,13 @@ def check_server(module, command):
         raise ValueError("unsupported server command: " + command)
 
 
+def request_file(argument, module, command, root):
+    """Bodies live in files, so that the same command works in every shell."""
+    if not re.fullmatch("@" + re.escape(STEPS + "/" + module) + r"/requests/[a-z0-9-]+\.(?:json|txt)", argument):
+        raise ValueError("request data must come from the requests folder: " + command)
+    return root / argument[1:]
+
+
 def parse_curl(command, module, root=ROOT):
     """Map a published curl command to (method, path, headers, data); reject anything else."""
     words = shlex.split(command)
@@ -69,19 +76,20 @@ def parse_curl(command, module, root=ROOT):
         elif word == "-X":
             method = next(rest, None)
         elif word == "-H":
-            name, separator, value = next(rest, "").partition(": ")
-            if not separator:
+            text = next(rest, "")
+            # Values with double quotes, such as an ETag, also live in files.
+            if text.startswith("@"):
+                text = request_file(text, module, command, root).read_text(encoding="utf-8").rstrip("\n")
+            name, separator, value = text.partition(": ")
+            if not separator or "\n" in value:
                 raise ValueError("invalid header in: " + command)
             headers.append((name, value))
         elif word == "-b":
             headers.append(("Cookie", next(rest, "")))
         elif word == "-d":
-            source = next(rest, "")
-            # Bodies live in files, so that the same command works in every shell.
-            if not re.fullmatch("@" + re.escape(STEPS + "/" + module) + r"/requests/[a-z0-9-]+\.(?:json|txt)", source):
-                raise ValueError("request body must come from the requests folder: " + command)
             # curl -d drops line breaks when it reads a file.
-            data = (root / source[1:]).read_bytes().replace(b"\r", b"").replace(b"\n", b"")
+            source = request_file(next(rest, ""), module, command, root)
+            data = source.read_bytes().replace(b"\r", b"").replace(b"\n", b"")
         elif url is None and word.startswith(BASE + "/"):
             url = word[len(BASE):]
         else:

@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M03 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M04 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -51,6 +51,16 @@ Status: in development. No release yet; modules M00 to M03 are published, the ot
 5. [Settings and Environment Variables](modules/m03/settings/README.md)
 6. [Lifespan: Startup and Shutdown](modules/m03/lifespan/README.md)
 7. [Separating Routes, Services and Repositories](modules/m03/service-layer/README.md)
+
+## M04 · Errors & Responses
+
+1. [Raising HTTPException](modules/m04/http-exception/README.md)
+2. [Custom Exception Handlers](modules/m04/exception-handlers/README.md)
+3. [A Consistent Error Contract](modules/m04/error-contract/README.md)
+4. [Response Classes and Media Types](modules/m04/response-classes/README.md)
+5. [Response Headers and Location](modules/m04/response-headers/README.md)
+6. [Pagination, Filtering and Sorting](modules/m04/pagination/README.md)
+7. [Empty and Conditional Responses](modules/m04/conditional-responses/README.md)
 
 ## Project
 

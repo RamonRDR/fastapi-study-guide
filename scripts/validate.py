@@ -36,7 +36,8 @@ def required_groups():
          "docs/specs/getting-started/README",
          "docs/specs/path-operations/README",
          "docs/specs/pydantic-models/README",
-         "docs/specs/dependencies-structure/README"] + [
+         "docs/specs/dependencies-structure/README",
+         "docs/specs/errors-responses/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]

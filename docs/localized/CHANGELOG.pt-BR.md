@@ -4,6 +4,8 @@
 
 ## Não lançado
 
+- Candidato da Sprint 06: sete lições do M04 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; o smoke de lições também lê valores de headers de arquivos de requisição. Nenhuma dependência muda.
+- Sprint 05 mergeada (`5f7fec3`).
 - Candidato da Sprint 05: sete lições do M03 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência muda.
 - Sprint 04 mergeada (`18a43f3`).
 - Candidato da Sprint 04: nove lições do M02 em três idiomas (27 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência muda.
