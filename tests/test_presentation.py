@@ -43,6 +43,13 @@ class PresentationTests(unittest.TestCase):
                     ["README.md: roadmap titles, links or counts differ"],
                 )
 
+    def test_repeated_presentation_address_detected(self):
+        repeated = self.readmes["en"] + "\n[Hub](https://github.com/RamonRDR/learning-hub/blob/main/README.md)\n"
+        self.assertEqual(
+            presentation.check_readme(self.root, "en", repeated),
+            ["README.md: presentation URL count differs for https://github.com/RamonRDR/learning-hub/blob/main/README.md"],
+        )
+
     def test_unlinked_image_path_still_checked(self):
         source = self.readmes["pt-BR"] + "\n![Imagem](missing.png)\n"
         self.assertEqual(
