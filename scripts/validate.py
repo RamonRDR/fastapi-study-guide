@@ -47,7 +47,9 @@ def required_groups():
          "docs/specs/fastapi-reference/README",
          "docs/specs/quizzes-and-challenges/README",
          "docs/specs/technical-questions/README",
-         "docs/specs/mock-interviews/README"] + [
+         "docs/specs/mock-interviews/README",
+         "docs/specs/learning-hub-foundation/README",
+         "docs/specs/learning-hub-foundation/integration-contract"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
@@ -63,6 +65,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/assessment_pages.py", "scripts/quiz.py", "scripts/challenge.py", "scripts/assessment_smoke.py",
                   "quizzes/bank.json", "challenges/catalog.json",
                   "scripts/interview_pages.py", "interviews/questions/bank.json", "interviews/mocks/catalog.json",
+                  "scripts/learning_hub_consumer.py", "schemas/revision-lock.schema.json",
+                  "tests/fixtures/learning-hub/reference-lock.json",
                   "inventory-service/app/main.py",
                   "inventory-service/data/inventory.json", "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json",

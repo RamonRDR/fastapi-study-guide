@@ -12,15 +12,19 @@ Not verified: the defects that the criteria explain but the code does not execut
 
 ## Acceptance criteria
 
-- [ ] AC-16.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-16.02 · Trilingual specification and evidence scope
-- [ ] AC-16.03 · Exactly three mocks, 9 localized files
-- [ ] AC-16.04 · 30, 45 and 60 minutes, equal to the sum of the parts
-- [ ] AC-16.05 · Questions of the bank with the level of each mock
-- [ ] AC-16.06 · 106 IDs, paths and dependencies preserved; no entry planned
-- [ ] AC-16.07 · Criteria separate from the tasks shared with the candidate
-- [ ] AC-16.08 · Human evaluation, without a program or AI that grades
-- [ ] AC-16.09 · Defects of the reviewed code executed and negative tests
-- [ ] AC-16.10 · The required checks pass with actual logs
-- [ ] AC-16.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-16.12 · Authorized squash and post-merge closure
+- [x] AC-16.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-16.02 · Trilingual specification and evidence scope
+- [x] AC-16.03 · Exactly three mocks, 9 localized files
+- [x] AC-16.04 · 30, 45 and 60 minutes, equal to the sum of the parts
+- [x] AC-16.05 · Questions of the bank with the level of each mock
+- [x] AC-16.06 · 106 IDs, paths and dependencies preserved; no entry planned
+- [x] AC-16.07 · Criteria separate from the tasks shared with the candidate
+- [x] AC-16.08 · Human evaluation, without a program or AI that grades
+- [x] AC-16.09 · Defects of the reviewed code executed and negative tests
+- [x] AC-16.10 · The required checks pass with actual logs
+- [x] AC-16.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-16.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #18 (HEAD `000430e`) passed the required checks (run 51185829544, attempt 1), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `211588b9790a5e4eee51541c0ffa5005cad4b45a` (tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`). Post-merge CI passed (run 51188356204, attempt 1).

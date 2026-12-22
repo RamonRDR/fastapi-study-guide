@@ -49,7 +49,7 @@ Local practice only, with fictional data and example tokens. No third-party APIs
 
 ## 8. Learning Hub integration
 
-An independent trusted consumer with a versioned contract and an exact approved pin and lock. It rejects invalid IDs, duplicate JSON keys, unsafe paths, symlinks and submodules, missing, extra or changed content, unsupported versions and broken references. It never executes snapshot code, keeps the last accepted pin and tests rollback. The contract is finalized in Sprint 17; this sprint changes no registry, other guide, website or release.
+An independent trusted consumer with a versioned contract and an exact approved pin and lock. It rejects invalid IDs, duplicate JSON keys, unsafe paths, symlinks and submodules, missing, extra or changed content, unsupported versions and broken references. It never executes snapshot code, keeps the last accepted pin and tests rollback. Since Sprint 17, the [integration contract 1.0.0](../../learning-hub-foundation/integration-contract.md) defines the lock and the checks; it changes no registry, other guide, website or release.
 
 ## Verification
 

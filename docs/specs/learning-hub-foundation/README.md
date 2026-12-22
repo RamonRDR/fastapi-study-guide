@@ -1,0 +1,30 @@
+# Sprint 17 · Learning Hub Foundation
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Scope: the guide side of the integration with the Learning Hub, and nothing else. This sprint adds `schemas/revision-lock.schema.json` (lock 1.0.0), a reference lock in `tests/fixtures/learning-hub/reference-lock.json`, the read-only consumer `scripts/learning_hub_consumer.py` with its tests, one CI step and the [integration contract](integration-contract.md). The design is the one of the HTTP & API Study Guide, which the Learning Hub already uses. There is no new dependency and no change in the curriculum. The registry of the Learning Hub, the other guides and the website do not change, and nothing is released: the integration after the release needs separate approval.
+
+## Pinned content
+
+The reference lock names `main` after Sprint 16: commit `211588b9790a5e4eee51541c0ffa5005cad4b45a`, tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`, 748 regular files and 3,111,558 bytes, with 13 modules and 106 published entries. It locks the Git blob IDs of eight data files, the manifest 0.1.0 and the Inventory Service contract 0.1.0. It is data for tests and CI, not an active lock of a site, and it does not name the commit that adds it.
+
+## Evidence scope
+
+The tests build disposable repositories with Git commands and prove each rejection: shape and versions of the lock, missing and mixed revisions, symlinks, submodules and executable files, unsafe names and collisions, changed and missing locked files, corrupted bytes, and limits of files, bytes, size, path length and time, a lock with too much nesting and a failure of the temporary folder. With the real pinned guide, they change one file at a time (a lesson, a reference page, a quiz page, a mock page, a question bank, the status of the guide and an entry that is still planned) and require a rejection. They also check that the repository does not change, that no staging folder is left, and a local rollback: a broken candidate keeps the current lock, a valid candidate is chosen only after it passes, and going back gives the same inventory. CI checks out the full history and fails if the pinned commit is missing.
+
+Twenty-two mutations, each one disabling a check, were tried: a test notices 20 of them. The other two are second barriers: another check stops the same case first or right after. Not verified: the signature of the commits, because a Git ID is not a signature; hostile programs that change the staging folder at the same time; the quality of the texts, which people review; and the real integration in the Learning Hub.
+
+## Acceptance criteria
+
+- [ ] AC-17.01 · Previous sprint closure recorded and governance unchanged
+- [ ] AC-17.02 · Trilingual specification and integration contract 1.0.0
+- [ ] AC-17.03 · Lock schema 1.0.0 with a strict shape, exact versions and eight locked files
+- [ ] AC-17.04 · Reference lock with the approved commit after Sprint 16, not active and not self-referential
+- [ ] AC-17.05 · Trusted tooling only; the content of the snapshot is never checked out, imported or executed
+- [ ] AC-17.06 · Git objects by full ID, without replacement objects, lazy fetch or network
+- [ ] AC-17.07 · Only regular files in safe paths, with limits of files, bytes, size and time
+- [ ] AC-17.08 · Private and disposable staging, exact inventory and unchanged repository
+- [ ] AC-17.09 · Curriculum, reference, assessment and interview checks on the staged bytes
+- [ ] AC-17.10 · Real positive case, negative cases and local rollback
+- [ ] AC-17.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
+- [ ] AC-17.12 · Authorized squash and post-merge closure, without a change in the registry, another guide, the website or a release

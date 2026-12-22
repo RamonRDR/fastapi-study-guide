@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 17 candidate: Learning Hub integration contract 1.0.0, revision lock schema, a read-only consumer that checks a pinned commit without running it, and local rollback tests; no change in the curriculum and no new dependency.
+- Sprint 16 merged (`211588b`).
 - Sprint 16 candidate: three mock interviews of 30, 45 and 60 minutes with schedules, code reviews and rubrics, in three languages; the 106 planned entries are published; no new dependency.
 - Sprint 15 merged (`d2702b1`).
 - Sprint 15 candidate: 24 technical interview questions with sample answers, rubrics for self-assessment and follow-up questions, in three languages; no new dependency.

@@ -49,7 +49,7 @@ Só prática local, com dados fictícios e tokens de exemplo. Sem APIs de tercei
 
 ## 8. Integração com o Learning Hub
 
-Um consumidor independente e confiável, com contrato versionado e pin e lock exatos e aprovados. Ele rejeita IDs inválidos, chaves JSON duplicadas, caminhos inseguros, symlinks e submódulos, conteúdo faltando, sobrando ou alterado, versões não suportadas e referências quebradas. Ele nunca executa código do snapshot, mantém o último pin aceito e testa o rollback. O contrato é finalizado na Sprint 17; esta sprint não altera registro, outro guia, site ou release.
+Um consumidor independente e confiável, com contrato versionado e pin e lock exatos e aprovados. Ele rejeita IDs inválidos, chaves JSON duplicadas, caminhos inseguros, symlinks e submódulos, conteúdo faltando, sobrando ou alterado, versões não suportadas e referências quebradas. Ele nunca executa código do snapshot, mantém o último pin aceito e testa o rollback. Desde a Sprint 17, o [contrato de integração 1.0.0](../../learning-hub-foundation/integration-contract.pt-BR.md) define o lock e as verificações; ele não altera registro, outro guia, site ou release.
 
 ## Verificação
 

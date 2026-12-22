@@ -6,4 +6,6 @@ Status: proposed in the bootstrap PR; accepted only after its authorized squash.
 
 An independent trusted consumer validates exact pin, lock and schema versions, fails closed and supports rollback; this guide never edits the registry. The contract and negative tests are finalized in Sprint 17; a preliminary contract arrives in Sprint 01D.
 
+Revision of Sprint 17, accepted only after its authorized squash: the [integration contract 1.0.0](../specs/learning-hub-foundation/integration-contract.md) defines the revision lock, the trusted consumer and the handoff. The integration itself still needs separate approval after the release.
+
 Revisit through a reviewed ADR; preserve prior revisions.
