@@ -143,6 +143,15 @@ LESSON_SECTIONS = {
     "es": ("Objetivo", "Prerrequisitos", "Conceptos", "Ejemplos", "Resultados esperados",
            "Errores comunes", "Seguridad", "Actividad guiada", "Resumen", "Navegación"),
 }
+PROJECT_SECTIONS = {
+    "en": ("Objective", "Prerequisites", "Scenario", "Instructions", "Expected results",
+           "Validation", "Rubric", "Safety", "Navigation"),
+    "pt-BR": ("Objetivo", "Pré-requisitos", "Cenário", "Instruções", "Resultados esperados",
+              "Validação", "Rubrica", "Segurança", "Navegação"),
+    "es": ("Objetivo", "Prerrequisitos", "Escenario", "Instrucciones", "Resultados esperados",
+           "Validación", "Rúbrica", "Seguridad", "Navegación"),
+}
+ENTRY_SECTIONS = {"lesson": LESSON_SECTIONS, "project": PROJECT_SECTIONS}
 GUIDE_READMES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
                  "es": "docs/localized/README.es.md"}
 
@@ -210,7 +219,7 @@ def lesson_errors(entry, locale, content, neighbors):
     lines = content.split("\n")
     if lines[0] != "# " + entry["titles"][locale]:
         errors.append(path + ": lesson title mismatch")
-    expected = LESSON_SECTIONS[locale]
+    expected = ENTRY_SECTIONS[entry["type"]][locale]
     folder = posixpath.dirname(path)
     locale_targets = [posixpath.relpath(entry["localizedPaths"][loc], folder)
                       for loc in LOCALES]
@@ -373,7 +382,7 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
                         errors.append(eid + ": published path missing or wrong case: " + path)
                     elif tracked_by_fold[folded] != {path}:
                         errors.append(eid + ": published path case collision: " + path)
-                    elif entry["type"] == "lesson":
+                    elif entry["type"] in ENTRY_SECTIONS:
                         neighbors = [e for e in module["entries"][max(0, j-1):j+2]
                                      if e is not entry and e["status"] == "published"]
                         errors.extend(lesson_errors(entry, locale, contents.get(path), neighbors))

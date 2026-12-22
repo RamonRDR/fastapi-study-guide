@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 12: ocho proyectos prácticos del M10 en tres idiomas (24 archivos), con carpetas start y solution, pruebas fijas, rúbricas y un smoke de proyectos; ninguna dependencia nueva.
+- Sprint 11 fusionado (`4622ec2`).
 - Candidato del Sprint 11: siete lecciones del M09 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia nueva.
 - Sprint 10 fusionado (`8755314`).
 - Candidato del Sprint 10: siete lecciones del M08 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia nueva.

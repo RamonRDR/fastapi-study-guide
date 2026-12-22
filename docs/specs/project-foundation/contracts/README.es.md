@@ -13,7 +13,7 @@ El inventario planificado canónico es el [manifiesto](../../../../curriculum/ma
 - Los prerrequisitos solo apuntan a módulos y entradas anteriores, así que no pueden existir ciclos.
 - Los títulos y los objetivos existen en en, pt-BR y es, con el mismo número de objetivos en cada idioma.
 - La dificultad (foundational, intermediate, advanced, mixed) y la senioridad recomendada (junior, mid-level, senior, all) son campos separados.
-- El estado de la guía es planned cuando ninguna entrada está publicada, in-progress cuando algunas lo están y published cuando todas lo están. Las rutas planificadas quedan reservadas y todavía no pueden existir. Una entrada publicada necesita sus tres archivos versionados y no vacíos, y una lección publicada también necesita la estructura controlada de lección que el validador exige.
+- El estado de la guía es planned cuando ninguna entrada está publicada, in-progress cuando algunas lo están y published cuando todas lo están. Las rutas planificadas quedan reservadas y todavía no pueden existir. Una entrada publicada necesita sus tres archivos versionados y no vacíos, y una lección o un proyecto publicado también necesita la estructura controlada de su tipo, que el validador exige.
 
 ## 2. Localización
 

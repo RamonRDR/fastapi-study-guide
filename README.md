@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M09 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M10 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -115,6 +115,17 @@ Status: in development. No release yet; modules M00 to M09 are published, the ot
 5. [API Versioning Strategies](modules/m09/versioning-strategies/README.md)
 6. [Deprecation and Sunset](modules/m09/deprecation/README.md)
 7. [GraphQL and WebSockets in Brief](modules/m09/graphql-and-websockets/README.md)
+
+## M10 · Practical Projects
+
+1. [Inventory CRUD API](projects/inventory-crud-api/README.md) · Junior
+2. [Validation & Error Contract](projects/validation-error-contract/README.md) · Junior
+3. [Persistent Catalog with SQLite](projects/persistent-catalog-sqlite/README.md) · Junior
+4. [Authenticated Inventory](projects/authenticated-inventory/README.md) · Mid-level
+5. [Migrations & Data Evolution](projects/migrations-data-evolution/README.md) · Mid-level
+6. [Tested Service Layer](projects/tested-service-layer/README.md) · Mid-level
+7. [Versioned Public Contract](projects/versioned-public-contract/README.md) · Senior
+8. [Production Readiness Review](projects/production-readiness-review/README.md) · Senior
 
 ## Project
 

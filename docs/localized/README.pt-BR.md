@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M09 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M10 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -115,6 +115,17 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M09 estão publ
 5. [Estratégias de versionamento de API](../../modules/m09/versioning-strategies/README.pt-BR.md)
 6. [Depreciação e sunset](../../modules/m09/deprecation/README.pt-BR.md)
 7. [GraphQL e WebSockets em resumo](../../modules/m09/graphql-and-websockets/README.pt-BR.md)
+
+## M10 · Projetos práticos
+
+1. [Inventory CRUD API](../../projects/inventory-crud-api/README.pt-BR.md) · Júnior
+2. [Validation & Error Contract](../../projects/validation-error-contract/README.pt-BR.md) · Júnior
+3. [Persistent Catalog with SQLite](../../projects/persistent-catalog-sqlite/README.pt-BR.md) · Júnior
+4. [Authenticated Inventory](../../projects/authenticated-inventory/README.pt-BR.md) · Pleno
+5. [Migrations & Data Evolution](../../projects/migrations-data-evolution/README.pt-BR.md) · Pleno
+6. [Tested Service Layer](../../projects/tested-service-layer/README.pt-BR.md) · Pleno
+7. [Versioned Public Contract](../../projects/versioned-public-contract/README.pt-BR.md) · Sênior
+8. [Production Readiness Review](../../projects/production-readiness-review/README.pt-BR.md) · Sênior
 
 ## Projeto
 

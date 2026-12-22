@@ -13,7 +13,7 @@ The canonical planned inventory is the [manifest](../../../../curriculum/manifes
 - Prerequisites only point to earlier modules and earlier entries, so cycles are impossible.
 - Titles and objectives exist in en, pt-BR and es, with the same number of objectives in each.
 - Difficulty (foundational, intermediate, advanced, mixed) and recommended seniority (junior, mid-level, senior, all) are separate fields.
-- The guide status is planned when no entry is published, in-progress when some are, and published when all are. Planned paths are reserved and must not exist yet. A published entry needs its three tracked, nonempty files, and a published lesson also needs the controlled lesson structure that the validator enforces.
+- The guide status is planned when no entry is published, in-progress when some are, and published when all are. Planned paths are reserved and must not exist yet. A published entry needs its three tracked, nonempty files, and a published lesson or project also needs the controlled structure of its type, which the validator enforces.
 
 ## 2. Localization
 
