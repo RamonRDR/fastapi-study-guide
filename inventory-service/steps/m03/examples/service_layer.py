@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 
 app = FastAPI(title="Service layer")
 
@@ -29,6 +29,8 @@ class StockService:
         self.repository = repository
 
     def take(self, sku: str, quantity: int) -> int:
+        if quantity < 1:
+            raise ValueError("The quantity must be positive.")
         current = self.repository.get(sku) or 0
         if quantity > current:
             raise NotEnoughStock(f"Only {current} left.")
@@ -44,7 +46,11 @@ def get_service() -> StockService:
 
 
 @app.post("/stock/{sku}/take")
-def take_stock(sku: str, quantity: int, service: Annotated[StockService, Depends(get_service)]):
+def take_stock(
+    sku: str,
+    quantity: Annotated[int, Query(ge=1)],
+    service: Annotated[StockService, Depends(get_service)],
+):
     try:
         return {"sku": sku, "left": service.take(sku, quantity)}
     except NotEnoughStock as error:

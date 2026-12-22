@@ -100,10 +100,10 @@ Never commit a real key, not even in an example or in a default. A `.env` file w
 
 ## Guided activity
 
-Work in the file `inventory-service/steps/m03/start/main.py`. Run it with this command, and restart it after each change:
+Work in the folder `inventory-service/steps/m03/start/inventory`, which you created in the activity of the routers lesson. Run the application with this command, and restart it after each change:
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
+python -m uvicorn inventory.main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
 ```
 
 Create `settings.py` with `service_name` and `page_size`, use the name in the title of the application and `page_size` as the default of `limit`. In this example, a bad value appears only on the first request; by calling `get_settings()` in `main.py`, it prevents the service from starting, which is better.

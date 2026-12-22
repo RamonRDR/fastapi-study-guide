@@ -157,6 +157,12 @@
           "status": 409,
           "type": "application/json",
           "body": "{\"detail\":\"Only 2 left.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/stock/CBL-001/take?quantity=-3\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"query\",\"quantity\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":\"-3\",\"ctx\":{\"ge\":1}}]}"
         }
       ]
     },

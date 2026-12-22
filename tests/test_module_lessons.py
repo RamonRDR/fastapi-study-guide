@@ -52,6 +52,8 @@ class ModuleLessonTests(unittest.TestCase):
             shown = {line for language, body in fences if language == "bash"
                      for line in body.splitlines() if "uvicorn" in line}
             checked = {g["server"] for groups in self.cases[module].values() for g in groups}
+            # A learner may create a package in start/ that has the same layout as the checked solution.
+            checked |= {command.replace("/solution ", "/start ") for command in checked if "/solution " in command}
             with self.subTest(module=module, slug=slug, suffix=suffix):
                 self.assertLessEqual({g["server"] for g in self.groups(module, slug)}, shown)
                 self.assertLessEqual(shown, checked)
