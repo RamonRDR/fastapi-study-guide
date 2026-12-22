@@ -87,6 +87,43 @@ class VisualIdentityTests(unittest.TestCase):
         self.assertEqual(assets.validate(folder),
                          [f"{assets.HUB / 'study-guide-card.svg'}: card counts differ from the curriculum"])
 
+    def test_each_rule_is_applied_to_the_files(self):
+        folder = Path(tempfile.mkdtemp(prefix="assets-"))
+        self.addCleanup(shutil.rmtree, folder, True)
+        for path in (assets.ASSETS, assets.PROVENANCE.parent, Path("curriculum"), Path("quizzes")):
+            shutil.copytree(assets.ROOT / path, folder / path)
+        record = folder / assets.PROVENANCE
+        original = assets.json.loads(record.read_text(encoding="utf-8"))
+
+        def errors(name, data):
+            """Change one file and its recorded hash, so only the other rules can refuse it."""
+            path = folder / assets.HUB / name
+            before = path.read_bytes()
+            changed = assets.json.loads(assets.json.dumps(original))
+            changed["ownExports"][(assets.HUB / name).as_posix()] = assets.hashlib.sha256(data).hexdigest()
+            path.write_bytes(data)
+            record.write_text(assets.json.dumps(changed), encoding="utf-8")
+            found = assets.validate(folder)
+            path.write_bytes(before)
+            record.write_text(assets.json.dumps(original), encoding="utf-8")
+            return found
+
+        hub = folder / assets.HUB
+        self.assertEqual(errors("logo.png", (hub / "banner.png").read_bytes()),
+                         [f"{assets.HUB / 'logo.png'}: PNG dimensions differ"])
+        self.assertEqual(errors("study-fastapi-es.svg", (hub / "study-fastapi-en.svg").read_bytes()),
+                         [f"{assets.HUB / 'study-fastapi-es.svg'}: study badge title differs from the locale"])
+        for name in ("README.md", "README.pt-BR.md", "README.es.md"):
+            page = hub / name
+            page.write_text(page.read_text(encoding="utf-8").replace("(logo.svg)", "(logo.png)"), encoding="utf-8")
+            expected = ("asset README does not link every original export" if name == "README.es.md"
+                        else "asset README links differ across locales")
+            self.assertIn(expected, assets.validate(folder))
+        changed = assets.json.loads(assets.json.dumps(original))
+        changed["sharedCopies"]["docs/assets/other.svg"] = "0" * 64
+        record.write_text(assets.json.dumps(changed), encoding="utf-8")
+        self.assertIn("sharedCopies: provenance inventory differs", assets.validate(folder))
+
 
 if __name__ == "__main__":
     unittest.main()
