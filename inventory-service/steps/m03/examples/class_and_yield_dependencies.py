@@ -12,7 +12,8 @@ class ProductFilter:
         self.in_stock = in_stock
 
 
-def stock_file():
+# With async, the closing runs right after the response is sent, before the next request.
+async def stock_file():
     events.append("open")
     try:
         yield {"CBL-001": 120}
