@@ -12,15 +12,19 @@ Sin verificar: las respuestas de quien estudia a las actividades guiadas, salvo 
 
 ## Criterios de aceptación
 
-- [ ] AC-10.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-10.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-10.03 · Exactamente siete lecciones del M08, 21 archivos localizados
-- [ ] AC-10.04 · Estructura controlada de lección y navegación validadas
-- [ ] AC-10.05 · 106 IDs, rutas y dependencias preservados; 35 entradas planificadas
-- [ ] AC-10.06 · Los comandos, el código y las respuestas publicados coinciden con los casos fijos
-- [ ] AC-10.07 · Carpetas examples, start y solution separadas y coherentes con las lecciones
-- [ ] AC-10.08 · Práctica solo en loopback, con datos ficticios y sin credenciales reales
-- [ ] AC-10.09 · Pruebas negativas del smoke, del parser y de la publicación
-- [ ] AC-10.10 · Checks obligatorios aprobados con logs reales
-- [ ] AC-10.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-10.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-10.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-10.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-10.03 · Exactamente siete lecciones del M08, 21 archivos localizados
+- [x] AC-10.04 · Estructura controlada de lección y navegación validadas
+- [x] AC-10.05 · 106 IDs, rutas y dependencias preservados; 35 entradas planificadas
+- [x] AC-10.06 · Los comandos, el código y las respuestas publicados coinciden con los casos fijos
+- [x] AC-10.07 · Carpetas examples, start y solution separadas y coherentes con las lecciones
+- [x] AC-10.08 · Práctica solo en loopback, con datos ficticios y sin credenciales reales
+- [x] AC-10.09 · Pruebas negativas del smoke, del parser y de la publicación
+- [x] AC-10.10 · Checks obligatorios aprobados con logs reales
+- [x] AC-10.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-10.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #12 (HEAD `fb1f8f4`) pasó los checks obligatorios (run 51167827867, intento 1), el Codex Review del HEAD exacto sin hallazgos y la auditoría separada. Se fusionó por squash con autorización explícita como `87553146daee9847009f48c3dc5ea2843caec3d7` (tree `d19c4b4bd1f791db8b334a81a4797f9898c8f299`). El CI posterior al merge pasó (run 51170005187, intento 1).

@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Sprint 11 candidate: seven M09 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.
+- Sprint 10 merged (`8755314`).
 - Sprint 10 candidate: seven M08 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.
 - Sprint 09 merged (`0dc1dd4`).
 - Sprint 09 candidate: seven M07 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; httpx2 2.18.1 and pytest 9.2.0 enter the hashed lock, and the lesson smoke runs the fixed test commands.

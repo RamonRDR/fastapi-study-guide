@@ -5,6 +5,7 @@
 ## Sin publicar
 
 - Candidato del Sprint 11: siete lecciones del M09 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia nueva.
+- Sprint 10 fusionado (`8755314`).
 - Candidato del Sprint 10: siete lecciones del M08 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia nueva.
 - Sprint 09 fusionado (`0dc1dd4`).
 - Candidato del Sprint 09: siete lecciones del M07 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; httpx2 2.18.1 y pytest 9.2.0 entran en el lock con hashes, y el smoke de lecciones ejecuta los comandos de prueba fijos.

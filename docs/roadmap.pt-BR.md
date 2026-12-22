@@ -12,7 +12,7 @@
 - 07 · Persistência, ORM e migrations: concluída ([especificação](specs/persistence-migrations/README.pt-BR.md))
 - 08 · Autenticação, autorização e segurança: concluída ([especificação](specs/authentication-security/README.pt-BR.md))
 - 09 · Testes de aplicações FastAPI: concluída ([especificação](specs/testing-applications/README.pt-BR.md))
-- 10 · Async, tarefas em segundo plano e desempenho: em andamento ([especificação](specs/async-performance/README.pt-BR.md))
+- 10 · Async, tarefas em segundo plano e desempenho: concluída ([especificação](specs/async-performance/README.pt-BR.md))
 - 11 · OpenAPI, contratos e versionamento: em andamento ([especificação](specs/openapi-versioning/README.pt-BR.md))
 - 12 · Projetos práticos: planejada
 - 13 · Referência do FastAPI: planejada
