@@ -7,6 +7,8 @@ down_revision = "0002"
 
 
 def upgrade() -> None:
+    # Servers of the previous version may have written rows after migration 0002.
+    op.execute("UPDATE product SET price_cents = CAST(ROUND(price * 100) AS INTEGER) WHERE price_cents IS NULL")
     with op.batch_alter_table("product") as table:
         table.alter_column("price_cents", existing_type=sa.Integer(), nullable=False)
         table.drop_column("price")

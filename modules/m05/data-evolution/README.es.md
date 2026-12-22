@@ -115,6 +115,8 @@ down_revision = "0002"
 
 
 def upgrade() -> None:
+    # Servers of the previous version may have written rows after migration 0002.
+    op.execute("UPDATE product SET price_cents = CAST(ROUND(price * 100) AS INTEGER) WHERE price_cents IS NULL")
     with op.batch_alter_table("product") as table:
         table.alter_column("price_cents", existing_type=sa.Integer(), nullable=False)
         table.drop_column("price")
@@ -175,7 +177,7 @@ Estos son el estado, el media type y el cuerpo de cada respuesta, en el mismo or
 {"id":3,"name":"HDMI cable 2 m","price":24.9,"price_cents":2490}
 ```
 
-Las filas antiguas recibieron su precio en centavos, y el producto nuevo escribió las dos columnas. Un cliente que solo conoce `price` sigue funcionando. La migración 0003 no se aplicó: es el último paso, y esta versión del servicio dejaría de funcionar después de ella, porque todavía usa `price`.
+Las filas antiguas recibieron su precio en centavos, y el producto nuevo escribió las dos columnas. Un cliente que solo conoce `price` sigue funcionando. La migración 0003 no se aplicó: es el último paso, y esta versión del servicio dejaría de funcionar después de ella, porque todavía usa `price`. Rellena la columna una vez más antes de hacerla obligatoria, ya que un servidor antiguo puede haber escrito filas después de la 0002.
 
 ## Errores comunes
 

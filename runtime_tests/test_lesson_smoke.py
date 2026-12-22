@@ -1,6 +1,10 @@
 """Runs only in the FastAPI Smoke job, after the hashed lock is installed."""
 import copy
+import sqlite3
+import tempfile
 import unittest
+from contextlib import closing
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts import lesson_smoke as smoke
@@ -24,6 +28,19 @@ class LessonSmokeTests(unittest.TestCase):
             checks, errors = smoke.run(["m05"], require_curl=False)
         self.assertEqual((checks, len(errors)), (1, 1))
         self.assertIn("unexpected output", errors[0])
+
+    def test_contracting_fills_rows_written_by_an_old_server(self):
+        run = "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade "
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            extra = smoke.database_environment(folder)
+            smoke.run_command(run + "0002", extra)
+            with closing(sqlite3.connect(Path(folder) / "lesson.db")) as database:
+                database.execute("INSERT INTO product (name, price) VALUES ('Old server', 24.9)")
+                database.commit()
+            self.assertNotIn("exit code", smoke.run_command(run + "0003", extra))
+            with closing(sqlite3.connect(Path(folder) / "lesson.db")) as database:
+                rows = database.execute("SELECT name, price_cents FROM product ORDER BY id").fetchall()
+        self.assertEqual(rows, [("USB-C cable 1 m", 1290), ("Desk lamp", 8990), ("Old server", 2490)])
 
     def test_required_curl_and_empty_selection_fail_closed(self):
         with patch.object(smoke, "curl_path", return_value=None):
