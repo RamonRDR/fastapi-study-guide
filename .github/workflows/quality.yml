@@ -43,6 +43,8 @@ jobs:
         run: python -m scripts.validate_curriculum
       - name: Reference pages match the catalog (standard library only)
         run: python -m scripts.reference_pages
+      - name: Assessment pages match the catalogs (standard library only)
+        run: python -m scripts.assessment_pages
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 
@@ -99,3 +101,6 @@ jobs:
       - name: FastAPI reference examples
         shell: bash
         run: '"$PY" -m scripts.reference_smoke'
+      - name: Quiz evidence and challenges (fixed cases on start and solution)
+        shell: bash
+        run: '"$PY" -m scripts.assessment_smoke'

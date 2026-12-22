@@ -25,7 +25,7 @@ One semantic entry has three reserved paths; locales and platform variants do no
 
 ## 4. Assessment
 
-The Standard inventory has quizzes 12/12/12, challenges 4/4/4, technical questions 8/8/8, projects 3/3/2 and mocks 1/1/1 of 30/45/60 minutes, ordered Junior/Mid-level/Senior. That is 75 assessment records plus eight projects, separate from the eight assessment navigation entries. Challenges will be checked by fixed tests that compare status, selected headers and JSON bodies against the Inventory Service. Banks and rubrics come in later sprints.
+The Standard inventory has quizzes 12/12/12, challenges 4/4/4, technical questions 8/8/8, projects 3/3/2 and mocks 1/1/1 of 30/45/60 minutes, ordered Junior/Mid-level/Senior. That is 75 assessment records plus eight projects, separate from the eight assessment navigation entries. Since Sprint 14, `quizzes/bank.json` and `challenges/catalog.json` are the canonical sources and the pages are generated from them. The IDs are `quiz.semantic-slug` and `challenge.semantic-slug`; the level, the difficulty and the related lesson are separate fields. A question has four options, one answer and, when the answer can be executed, its evidence in `check`. A challenge has fixed scenarios that compare status, selected headers and JSON bodies of an application that extends the Inventory Service. Rubrics come in later sprints.
 
 ## 5. Inventory Service
 

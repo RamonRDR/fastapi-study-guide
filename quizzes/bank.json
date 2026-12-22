@@ -1,0 +1,1827 @@
+{
+ "questions": [
+  {
+   "id": "quiz.invalid-path-parameter",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.path-parameters",
+   "question": {
+    "en": "What does this application answer to `GET /shelves/abc`?",
+    "pt-BR": "O que esta aplicação responde a `GET /shelves/abc`?",
+    "es": "¿Qué responde esta aplicación a `GET /shelves/abc`?"
+   },
+   "code": [
+    "@app.get(\"/shelves/{number}\")",
+    "def read_shelf(number: int):",
+    "    return {\"number\": number}"
+   ],
+   "options": [
+    {
+     "en": "200",
+     "pt-BR": "200",
+     "es": "200"
+    },
+    {
+     "en": "400",
+     "pt-BR": "400",
+     "es": "400"
+    },
+    {
+     "en": "404",
+     "pt-BR": "404",
+     "es": "404"
+    },
+    {
+     "en": "422",
+     "pt-BR": "422",
+     "es": "422"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "The address matches the route, but \"abc\" is not an integer. The conversion fails, and the function is not called.",
+    "pt-BR": "O endereço combina com a rota, mas \"abc\" não é um inteiro. A conversão falha, e a função não é chamada.",
+    "es": "La dirección coincide con la ruta, pero \"abc\" no es un entero. La conversión falla, y la función no se llama."
+   },
+   "check": [
+    "assert client.get(\"/shelves/abc\").status_code == 422"
+   ]
+  },
+  {
+   "id": "quiz.query-parameter-default",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.query-parameters",
+   "question": {
+    "en": "In this route, what is `limit`?",
+    "pt-BR": "Nesta rota, o que é `limit`?",
+    "es": "En esta ruta, ¿qué es `limit`?"
+   },
+   "code": [
+    "@app.get(\"/products\")",
+    "def list_products(limit: int = 20):",
+    "    return limit"
+   ],
+   "options": [
+    {
+     "en": "An optional query parameter",
+     "pt-BR": "Um query parameter opcional",
+     "es": "Un query parameter opcional"
+    },
+    {
+     "en": "A required query parameter",
+     "pt-BR": "Um query parameter obrigatório",
+     "es": "Un query parameter obligatorio"
+    },
+    {
+     "en": "A field of the JSON body",
+     "pt-BR": "Um campo do corpo JSON",
+     "es": "Un campo del cuerpo JSON"
+    },
+    {
+     "en": "A path parameter",
+     "pt-BR": "Um path parameter",
+     "es": "Un path parameter"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "A simple type that is not in the path comes from the query string. The default value makes it optional.",
+    "pt-BR": "Um tipo simples que não está no caminho vem da query string. O valor padrão o torna opcional.",
+    "es": "Un tipo simple que no está en la ruta viene de la query string. El valor predeterminado lo hace opcional."
+   },
+   "check": [
+    "assert client.get(\"/products\").json() == 20",
+    "assert client.get(\"/products?limit=5\").json() == 5"
+   ]
+  },
+  {
+   "id": "quiz.route-order",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m01.route-order-and-methods",
+   "question": {
+    "en": "What does `GET /products/latest` return?",
+    "pt-BR": "O que `GET /products/latest` devolve?",
+    "es": "¿Qué devuelve `GET /products/latest`?"
+   },
+   "code": [
+    "@app.get(\"/products/{sku}\")",
+    "def read_product(sku: str):",
+    "    return \"one: \" + sku",
+    "",
+    "",
+    "@app.get(\"/products/latest\")",
+    "def read_latest():",
+    "    return \"latest\""
+   ],
+   "options": [
+    {
+     "en": "\"latest\"",
+     "pt-BR": "\"latest\"",
+     "es": "\"latest\""
+    },
+    {
+     "en": "\"one: latest\"",
+     "pt-BR": "\"one: latest\"",
+     "es": "\"one: latest\""
+    },
+    {
+     "en": "404",
+     "pt-BR": "404",
+     "es": "404"
+    },
+    {
+     "en": "405",
+     "pt-BR": "405",
+     "es": "405"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "The first route that matches answers. Declare the fixed address before the one with a parameter.",
+    "pt-BR": "Responde a primeira rota que combina. Declare o endereço fixo antes daquele com um parâmetro.",
+    "es": "Responde la primera ruta que coincide. Declara la dirección fija antes de la que tiene un parámetro."
+   },
+   "check": [
+    "assert client.get(\"/products/latest\").json() == \"one: latest\""
+   ]
+  },
+  {
+   "id": "quiz.model-parameter",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.request-body-basics",
+   "question": {
+    "en": "Where does FastAPI look for `product` in this route?",
+    "pt-BR": "Onde o FastAPI procura `product` nesta rota?",
+    "es": "¿Dónde busca FastAPI `product` en esta ruta?"
+   },
+   "code": [
+    "class Product(BaseModel):",
+    "    sku: str",
+    "",
+    "",
+    "@app.post(\"/products\")",
+    "def create_product(product: Product):",
+    "    return product"
+   ],
+   "options": [
+    {
+     "en": "In the query string",
+     "pt-BR": "Na query string",
+     "es": "En la query string"
+    },
+    {
+     "en": "In a form",
+     "pt-BR": "Em um formulário",
+     "es": "En un formulario"
+    },
+    {
+     "en": "In the JSON body",
+     "pt-BR": "No corpo JSON",
+     "es": "En el cuerpo JSON"
+    },
+    {
+     "en": "In the headers",
+     "pt-BR": "Nos headers",
+     "es": "En los headers"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "A parameter whose type is a Pydantic model comes from the JSON body.",
+    "pt-BR": "Um parâmetro cujo tipo é um modelo do Pydantic vem do corpo JSON.",
+    "es": "Un parámetro cuyo tipo es un modelo de Pydantic viene del cuerpo JSON."
+   },
+   "check": [
+    "assert client.post(\"/products\", json={\"sku\": \"CBL-001\"}).json() == {\"sku\": \"CBL-001\"}",
+    "assert client.post(\"/products?sku=CBL-001\").status_code == 422"
+   ]
+  },
+  {
+   "id": "quiz.default-status",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.status-codes",
+   "question": {
+    "en": "Which status does this route send when it creates the product?",
+    "pt-BR": "Qual status esta rota envia quando cria o produto?",
+    "es": "¿Qué estado envía esta ruta cuando crea el producto?"
+   },
+   "code": [
+    "@app.post(\"/products\")",
+    "def create_product():",
+    "    return {\"sku\": \"CBL-001\"}"
+   ],
+   "options": [
+    {
+     "en": "200",
+     "pt-BR": "200",
+     "es": "200"
+    },
+    {
+     "en": "201",
+     "pt-BR": "201",
+     "es": "201"
+    },
+    {
+     "en": "202",
+     "pt-BR": "202",
+     "es": "202"
+    },
+    {
+     "en": "204",
+     "pt-BR": "204",
+     "es": "204"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "The default is 200 for every method. For a creation, write `status_code=201` in the decorator.",
+    "pt-BR": "O padrão é 200 para todos os métodos. Para uma criação, escreva `status_code=201` no decorator.",
+    "es": "El valor predeterminado es 200 para todos los métodos. Para una creación, escribe `status_code=201` en el decorador."
+   },
+   "check": [
+    "assert client.post(\"/products\").status_code == 200"
+   ]
+  },
+  {
+   "id": "quiz.invalid-body",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m02.field-types-and-constraints",
+   "question": {
+    "en": "The client sends `{\"quantity\": 0}`. What happens?",
+    "pt-BR": "O cliente envia `{\"quantity\": 0}`. O que acontece?",
+    "es": "El cliente envía `{\"quantity\": 0}`. ¿Qué ocurre?"
+   },
+   "code": [
+    "class Movement(BaseModel):",
+    "    quantity: int = Field(ge=1)",
+    "",
+    "",
+    "@app.post(\"/movements\")",
+    "def create_movement(movement: Movement):",
+    "    calls.append(movement)",
+    "    return movement"
+   ],
+   "options": [
+    {
+     "en": "The function runs and receives 0",
+     "pt-BR": "A função roda e recebe 0",
+     "es": "La función se ejecuta y recibe 0"
+    },
+    {
+     "en": "The function runs and receives 1",
+     "pt-BR": "A função roda e recebe 1",
+     "es": "La función se ejecuta y recibe 1"
+    },
+    {
+     "en": "The answer is 500",
+     "pt-BR": "A resposta é 500",
+     "es": "La respuesta es 500"
+    },
+    {
+     "en": "The answer is 422 and the function does not run",
+     "pt-BR": "A resposta é 422 e a função não roda",
+     "es": "La respuesta es 422 y la función no se ejecuta"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "The body is validated before the function. An invalid value is refused, never corrected.",
+    "pt-BR": "O corpo é validado antes da função. Um valor inválido é recusado, nunca corrigido.",
+    "es": "El cuerpo se valida antes de la función. Un valor inválido se rechaza, nunca se corrige."
+   },
+   "check": [
+    "assert client.post(\"/movements\", json={\"quantity\": 0}).status_code == 422",
+    "assert calls == []"
+   ]
+  },
+  {
+   "id": "quiz.output-model",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m02.response-model",
+   "question": {
+    "en": "What does the client receive?",
+    "pt-BR": "O que o cliente recebe?",
+    "es": "¿Qué recibe el cliente?"
+   },
+   "code": [
+    "class ProductOut(BaseModel):",
+    "    sku: str",
+    "",
+    "",
+    "@app.get(\"/product\")",
+    "def read_product() -> ProductOut:",
+    "    return ProductWithCost(sku=\"CBL-001\", cost_cents=700)"
+   ],
+   "options": [
+    {
+     "en": "`{\"sku\": \"CBL-001\", \"cost_cents\": 700}`",
+     "pt-BR": "`{\"sku\": \"CBL-001\", \"cost_cents\": 700}`",
+     "es": "`{\"sku\": \"CBL-001\", \"cost_cents\": 700}`"
+    },
+    {
+     "en": "`{\"sku\": \"CBL-001\"}`",
+     "pt-BR": "`{\"sku\": \"CBL-001\"}`",
+     "es": "`{\"sku\": \"CBL-001\"}`"
+    },
+    {
+     "en": "`{\"cost_cents\": 700}`",
+     "pt-BR": "`{\"cost_cents\": 700}`",
+     "es": "`{\"cost_cents\": 700}`"
+    },
+    {
+     "en": "An error 500",
+     "pt-BR": "Um erro 500",
+     "es": "Un error 500"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "`ProductWithCost` inherits from `ProductOut`. The return type filters the answer, so the extra field stays on the server.",
+    "pt-BR": "`ProductWithCost` herda de `ProductOut`. O tipo de retorno filtra a resposta, então o campo a mais fica no servidor.",
+    "es": "`ProductWithCost` hereda de `ProductOut`. El tipo de retorno filtra la respuesta, así que el campo extra se queda en el servidor."
+   },
+   "check": [
+    "class ProductWithCost(ProductOut):",
+    "    cost_cents: int",
+    "",
+    "",
+    "assert client.get(\"/product\").json() == {\"sku\": \"CBL-001\"}"
+   ]
+  },
+  {
+   "id": "quiz.exclude-unset",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m02.partial-updates",
+   "question": {
+    "en": "The client sends `{\"name\": \"Lamp\"}`. What is the value of `sent`?",
+    "pt-BR": "O cliente envia `{\"name\": \"Lamp\"}`. Qual é o valor de `sent`?",
+    "es": "El cliente envía `{\"name\": \"Lamp\"}`. ¿Cuál es el valor de `sent`?"
+   },
+   "code": [
+    "class Changes(BaseModel):",
+    "    name: str | None = None",
+    "    note: str | None = None",
+    "",
+    "",
+    "changes = Changes.model_validate({\"name\": \"Lamp\"})",
+    "sent = changes.model_dump(exclude_unset=True)"
+   ],
+   "options": [
+    {
+     "en": "`{\"name\": \"Lamp\", \"note\": None}`",
+     "pt-BR": "`{\"name\": \"Lamp\", \"note\": None}`",
+     "es": "`{\"name\": \"Lamp\", \"note\": None}`"
+    },
+    {
+     "en": "`{\"note\": None}`",
+     "pt-BR": "`{\"note\": None}`",
+     "es": "`{\"note\": None}`"
+    },
+    {
+     "en": "`{\"name\": \"Lamp\"}`",
+     "pt-BR": "`{\"name\": \"Lamp\"}`",
+     "es": "`{\"name\": \"Lamp\"}`"
+    },
+    {
+     "en": "`{}`",
+     "pt-BR": "`{}`",
+     "es": "`{}`"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "`exclude_unset` keeps only the fields that the client sent. That is how PATCH leaves the others unchanged.",
+    "pt-BR": "`exclude_unset` mantém só os campos que o cliente enviou. É assim que o PATCH deixa os outros sem mudança.",
+    "es": "`exclude_unset` conserva solo los campos que envió el cliente. Así PATCH deja los demás sin cambios."
+   },
+   "check": [
+    "assert sent == {\"name\": \"Lamp\"}"
+   ]
+  },
+  {
+   "id": "quiz.http-exception-body",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m04.http-exception",
+   "question": {
+    "en": "What is the body of the answer to `GET /products/1`?",
+    "pt-BR": "Qual é o corpo da resposta a `GET /products/1`?",
+    "es": "¿Cuál es el cuerpo de la respuesta a `GET /products/1`?"
+   },
+   "code": [
+    "@app.get(\"/products/{sku}\")",
+    "def read_product(sku: str):",
+    "    raise HTTPException(404, \"Product not found.\")"
+   ],
+   "options": [
+    {
+     "en": "`\"Product not found.\"`",
+     "pt-BR": "`\"Product not found.\"`",
+     "es": "`\"Product not found.\"`"
+    },
+    {
+     "en": "`{\"error\": \"Product not found.\"}`",
+     "pt-BR": "`{\"error\": \"Product not found.\"}`",
+     "es": "`{\"error\": \"Product not found.\"}`"
+    },
+    {
+     "en": "`{\"message\": \"Product not found.\"}`",
+     "pt-BR": "`{\"message\": \"Product not found.\"}`",
+     "es": "`{\"message\": \"Product not found.\"}`"
+    },
+    {
+     "en": "`{\"detail\": \"Product not found.\"}`",
+     "pt-BR": "`{\"detail\": \"Product not found.\"}`",
+     "es": "`{\"detail\": \"Product not found.\"}`"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "FastAPI puts the text in the field `detail`, with the status 404.",
+    "pt-BR": "O FastAPI coloca o texto no campo `detail`, com o status 404.",
+    "es": "FastAPI pone el texto en el campo `detail`, con el estado 404."
+   },
+   "check": [
+    "response = client.get(\"/products/1\")",
+    "assert (response.status_code, response.json()) == (404, {\"detail\": \"Product not found.\"})"
+   ]
+  },
+  {
+   "id": "quiz.openapi-address",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m00.interactive-docs",
+   "question": {
+    "en": "Which address has the JSON document that `/docs` reads by default?",
+    "pt-BR": "Qual endereço tem o documento JSON que o `/docs` lê por padrão?",
+    "es": "¿Qué dirección tiene el documento JSON que `/docs` lee de forma predeterminada?"
+   },
+   "options": [
+    {
+     "en": "`/openapi.json`",
+     "pt-BR": "`/openapi.json`",
+     "es": "`/openapi.json`"
+    },
+    {
+     "en": "`/docs.json`",
+     "pt-BR": "`/docs.json`",
+     "es": "`/docs.json`"
+    },
+    {
+     "en": "`/redoc`",
+     "pt-BR": "`/redoc`",
+     "es": "`/redoc`"
+    },
+    {
+     "en": "`/schema`",
+     "pt-BR": "`/schema`",
+     "es": "`/schema`"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "The page of `/docs` is generated from the OpenAPI document. ReDoc and other tools can read the same document.",
+    "pt-BR": "A página do `/docs` é gerada do documento OpenAPI. O ReDoc e outras ferramentas podem ler o mesmo documento.",
+    "es": "La página de `/docs` se genera a partir del documento OpenAPI. ReDoc y otras herramientas pueden leer el mismo documento."
+   },
+   "check": [
+    "assert \"/openapi.json\" in client.get(\"/docs\").text"
+   ]
+  },
+  {
+   "id": "quiz.declare-dependency",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m03.dependency-injection",
+   "question": {
+    "en": "`get_page` is a function. Which form declares it as a dependency?",
+    "pt-BR": "`get_page` é uma função. Qual forma a declara como dependência?",
+    "es": "`get_page` es una función. ¿Qué forma la declara como dependencia?"
+   },
+   "options": [
+    {
+     "en": "`Depends(get_page())`",
+     "pt-BR": "`Depends(get_page())`",
+     "es": "`Depends(get_page())`"
+    },
+    {
+     "en": "`Depends(get_page)`",
+     "pt-BR": "`Depends(get_page)`",
+     "es": "`Depends(get_page)`"
+    },
+    {
+     "en": "`Depends(\"get_page\")`",
+     "pt-BR": "`Depends(\"get_page\")`",
+     "es": "`Depends(\"get_page\")`"
+    },
+    {
+     "en": "`get_page(Depends)`",
+     "pt-BR": "`get_page(Depends)`",
+     "es": "`get_page(Depends)`"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "Pass the function, without calling it. FastAPI calls it in each request and reads its parameters.",
+    "pt-BR": "Passe a função, sem chamá-la. O FastAPI a chama em cada requisição e lê os parâmetros dela.",
+    "es": "Pasa la función, sin llamarla. FastAPI la llama en cada solicitud y lee sus parámetros."
+   },
+   "check": [
+    "def get_page(limit: int = 20):",
+    "    return limit",
+    "",
+    "",
+    "@app.get(\"/page\")",
+    "def read_page(page: Annotated[int, Depends(get_page)]):",
+    "    return page",
+    "",
+    "",
+    "assert client.get(\"/page?limit=7\").json() == 7"
+   ]
+  },
+  {
+   "id": "quiz.header-name",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.headers-and-cookies",
+   "question": {
+    "en": "Which header does this route read?",
+    "pt-BR": "Qual header esta rota lê?",
+    "es": "¿Qué header lee esta ruta?"
+   },
+   "code": [
+    "@app.get(\"/echo\")",
+    "def echo(x_request_id: Annotated[str | None, Header()] = None):",
+    "    return x_request_id"
+   ],
+   "options": [
+    {
+     "en": "`x_request_id`",
+     "pt-BR": "`x_request_id`",
+     "es": "`x_request_id`"
+    },
+    {
+     "en": "`XRequestId`",
+     "pt-BR": "`XRequestId`",
+     "es": "`XRequestId`"
+    },
+    {
+     "en": "`X-Request-ID`",
+     "pt-BR": "`X-Request-ID`",
+     "es": "`X-Request-ID`"
+    },
+    {
+     "en": "`Request-ID`",
+     "pt-BR": "`Request-ID`",
+     "es": "`Request-ID`"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "The underscores become hyphens, and header names do not distinguish uppercase from lowercase.",
+    "pt-BR": "Os sublinhados viram hífens, e nomes de headers não diferenciam maiúsculas de minúsculas.",
+    "es": "Los guiones bajos se convierten en guiones, y los nombres de headers no distinguen mayúsculas de minúsculas."
+   },
+   "check": [
+    "assert client.get(\"/echo\", headers={\"X-Request-ID\": \"abc\"}).json() == \"abc\""
+   ]
+  },
+  {
+   "id": "quiz.yield-and-errors",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m03.class-and-yield-dependencies",
+   "question": {
+    "en": "The route raises an exception. What happens to the connection?",
+    "pt-BR": "A rota lança uma exceção. O que acontece com a conexão?",
+    "es": "La ruta lanza una excepción. ¿Qué ocurre con la conexión?"
+   },
+   "code": [
+    "def get_connection():",
+    "    events.append(\"open\")",
+    "    try:",
+    "        yield \"connection\"",
+    "    finally:",
+    "        events.append(\"close\")"
+   ],
+   "options": [
+    {
+     "en": "It stays open until the server stops",
+     "pt-BR": "Fica aberta até o servidor parar",
+     "es": "Queda abierta hasta que el servidor se detiene"
+    },
+    {
+     "en": "It is closed, because `finally` always runs",
+     "pt-BR": "É fechada, porque `finally` sempre roda",
+     "es": "Se cierra, porque `finally` siempre se ejecuta"
+    },
+    {
+     "en": "It is closed only when the route succeeds",
+     "pt-BR": "Só é fechada quando a rota dá certo",
+     "es": "Solo se cierra cuando la ruta tiene éxito"
+    },
+    {
+     "en": "FastAPI opens another one",
+     "pt-BR": "O FastAPI abre outra",
+     "es": "FastAPI abre otra"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "The exception of the route enters the dependency at `yield`. Without `finally`, the last line would not run.",
+    "pt-BR": "A exceção da rota entra na dependência no `yield`. Sem `finally`, a última linha não rodaria.",
+    "es": "La excepción de la ruta entra en la dependencia en `yield`. Sin `finally`, la última línea no se ejecutaría."
+   },
+   "check": [
+    "@app.get(\"/fail\")",
+    "def fail(connection: Annotated[str, Depends(get_connection)]):",
+    "    raise RuntimeError(\"broken\")",
+    "",
+    "",
+    "assert client.get(\"/fail\").status_code == 500",
+    "assert events == [\"open\", \"close\"]"
+   ]
+  },
+  {
+   "id": "quiz.dependency-cache",
+   "level": "mid-level",
+   "difficulty": "foundational",
+   "lesson": "m03.sub-dependencies",
+   "question": {
+    "en": "Two dependencies of the same request use `Depends(get_user)`. How many times does `get_user` run by default?",
+    "pt-BR": "Duas dependências da mesma requisição usam `Depends(get_user)`. Quantas vezes `get_user` roda por padrão?",
+    "es": "Dos dependencias de la misma solicitud usan `Depends(get_user)`. ¿Cuántas veces se ejecuta `get_user` de forma predeterminada?"
+   },
+   "options": [
+    {
+     "en": "Once in the request",
+     "pt-BR": "Uma vez na requisição",
+     "es": "Una vez en la solicitud"
+    },
+    {
+     "en": "Twice in the request",
+     "pt-BR": "Duas vezes na requisição",
+     "es": "Dos veces en la solicitud"
+    },
+    {
+     "en": "Once for the whole application",
+     "pt-BR": "Uma vez para a aplicação inteira",
+     "es": "Una vez para toda la aplicación"
+    },
+    {
+     "en": "Once for each worker",
+     "pt-BR": "Uma vez para cada worker",
+     "es": "Una vez para cada worker"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "The result is kept only during the request. `use_cache=False` asks for a new call.",
+    "pt-BR": "O resultado é guardado só durante a requisição. `use_cache=False` pede uma chamada nova.",
+    "es": "El resultado se guarda solo durante la solicitud. `use_cache=False` pide una llamada nueva."
+   },
+   "check": [
+    "def get_user():",
+    "    calls.append(1)",
+    "    return \"ana\"",
+    "",
+    "",
+    "def first(user: Annotated[str, Depends(get_user)]):",
+    "    return user",
+    "",
+    "",
+    "def second(user: Annotated[str, Depends(get_user)]):",
+    "    return user",
+    "",
+    "",
+    "@app.get(\"/both\")",
+    "def both(a: Annotated[str, Depends(first)], b: Annotated[str, Depends(second)]):",
+    "    return len(calls)",
+    "",
+    "",
+    "assert client.get(\"/both\").json() == 1",
+    "assert client.get(\"/both\").json() == 2"
+   ]
+  },
+  {
+   "id": "quiz.n-plus-one",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m05.relationships",
+   "question": {
+    "en": "A list has 10 products, and the code reads `product.tags` of each one with the default loading. How many queries run?",
+    "pt-BR": "Uma lista tem 10 produtos, e o código lê `product.tags` de cada um com o carregamento padrão. Quantas consultas rodam?",
+    "es": "Una lista tiene 10 productos, y el código lee `product.tags` de cada uno con la carga predeterminada. ¿Cuántas consultas se ejecutan?"
+   },
+   "options": [
+    {
+     "en": "1",
+     "pt-BR": "1",
+     "es": "1"
+    },
+    {
+     "en": "2",
+     "pt-BR": "2",
+     "es": "2"
+    },
+    {
+     "en": "10",
+     "pt-BR": "10",
+     "es": "10"
+    },
+    {
+     "en": "11",
+     "pt-BR": "11",
+     "es": "11"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "One query for the list and one for each product. With `selectinload`, there would be 2.",
+    "pt-BR": "Uma consulta para a lista e uma para cada produto. Com `selectinload`, seriam 2.",
+    "es": "Una consulta para la lista y una para cada producto. Con `selectinload`, serían 2."
+   },
+   "check": [
+    "from sqlalchemy import ForeignKey, create_engine, event, select",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    id: Mapped[int] = mapped_column(primary_key=True)",
+    "    tags: Mapped[list[\"Tag\"]] = relationship()",
+    "",
+    "",
+    "class Tag(Base):",
+    "    __tablename__ = \"tag\"",
+    "    id: Mapped[int] = mapped_column(primary_key=True)",
+    "    product_id: Mapped[int] = mapped_column(ForeignKey(\"product.id\"))",
+    "",
+    "",
+    "def count(statement):",
+    "    queries = []",
+    "    event.listen(engine, \"before_cursor_execute\", lambda *args: queries.append(args[2]))",
+    "    with Session(engine) as session:",
+    "        assert sum(len(product.tags) for product in session.scalars(statement).all()) == 10",
+    "    return len(queries)",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.add_all([Product(tags=[Tag()]) for _ in range(10)])",
+    "    session.commit()",
+    "assert count(select(Product)) == 11",
+    "assert count(select(Product).options(selectinload(Product.tags))) == 2",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "quiz.after-integrity-error",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m05.transactions-and-integrity",
+   "question": {
+    "en": "`session.commit()` raises IntegrityError because the SKU exists. What must come before using the same session again?",
+    "pt-BR": "`session.commit()` lança IntegrityError porque o SKU já existe. O que precisa vir antes de usar a mesma sessão de novo?",
+    "es": "`session.commit()` lanza IntegrityError porque el SKU ya existe. ¿Qué debe venir antes de usar la misma sesión otra vez?"
+   },
+   "options": [
+    {
+     "en": "`session.commit()`",
+     "pt-BR": "`session.commit()`",
+     "es": "`session.commit()`"
+    },
+    {
+     "en": "`session.refresh(product)`",
+     "pt-BR": "`session.refresh(product)`",
+     "es": "`session.refresh(product)`"
+    },
+    {
+     "en": "`session.rollback()`",
+     "pt-BR": "`session.rollback()`",
+     "es": "`session.rollback()`"
+    },
+    {
+     "en": "`session.flush()`",
+     "pt-BR": "`session.flush()`",
+     "es": "`session.flush()`"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "The failed transaction must be undone. Until then, the session refuses new work with PendingRollbackError.",
+    "pt-BR": "A transação que falhou precisa ser desfeita. Até lá, a sessão recusa trabalho novo com PendingRollbackError.",
+    "es": "La transacción fallida debe deshacerse. Hasta entonces, la sesión rechaza trabajo nuevo con PendingRollbackError."
+   },
+   "check": [
+    "from sqlalchemy import create_engine, text",
+    "from sqlalchemy.exc import IntegrityError, PendingRollbackError",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(primary_key=True)",
+    "    name: Mapped[str]",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.add(Product(sku=\"CBL-001\", name=None))",
+    "    with pytest.raises(IntegrityError):",
+    "        session.commit()",
+    "    with pytest.raises(PendingRollbackError):",
+    "        session.execute(text(\"SELECT 1\"))",
+    "    session.rollback()",
+    "    assert session.scalar(text(\"SELECT 1\")) == 1",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "quiz.required-column",
+   "level": "mid-level",
+   "difficulty": "advanced",
+   "lesson": "m05.alembic-migrations",
+   "question": {
+    "en": "A table with rows needs a new required column. Which order is safe?",
+    "pt-BR": "Uma tabela com linhas precisa de uma coluna nova obrigatória. Qual ordem é segura?",
+    "es": "Una tabla con filas necesita una columna nueva obligatoria. ¿Qué orden es seguro?"
+   },
+   "options": [
+    {
+     "en": "Add it optional, fill the rows, make it required",
+     "pt-BR": "Criar opcional, preencher as linhas, tornar obrigatória",
+     "es": "Crearla opcional, rellenar las filas, hacerla obligatoria"
+    },
+    {
+     "en": "Add it required, then fill the rows",
+     "pt-BR": "Criar obrigatória e depois preencher as linhas",
+     "es": "Crearla obligatoria y después rellenar las filas"
+    },
+    {
+     "en": "Delete the rows, then add it required",
+     "pt-BR": "Apagar as linhas e depois criar obrigatória",
+     "es": "Borrar las filas y después crearla obligatoria"
+    },
+    {
+     "en": "Create the table again with `create_all`",
+     "pt-BR": "Criar a tabela de novo com `create_all`",
+     "es": "Crear la tabla otra vez con `create_all`"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "Without a default, the database refuses a required column when there are rows. `create_all` does not change a table that exists.",
+    "pt-BR": "Sem um valor padrão, o banco recusa uma coluna obrigatória quando há linhas. `create_all` não muda uma tabela que existe.",
+    "es": "Sin un valor predeterminado, la base de datos rechaza una columna obligatoria cuando hay filas. `create_all` no cambia una tabla que existe."
+   },
+   "check": [
+    "import sqlite3",
+    "",
+    "database = sqlite3.connect(\":memory:\")",
+    "database.execute(\"CREATE TABLE product (sku TEXT)\")",
+    "database.execute(\"INSERT INTO product VALUES ('CBL-001')\")",
+    "with pytest.raises(sqlite3.OperationalError):",
+    "    database.execute(\"ALTER TABLE product ADD COLUMN price INTEGER NOT NULL\")",
+    "database.execute(\"ALTER TABLE product ADD COLUMN price INTEGER\")",
+    "database.close()"
+   ]
+  },
+  {
+   "id": "quiz.token-payload",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m06.tokens",
+   "question": {
+    "en": "Who can read the claims of a signed JWT?",
+    "pt-BR": "Quem consegue ler as claims de um JWT assinado?",
+    "es": "¿Quién puede leer las claims de un JWT firmado?"
+   },
+   "options": [
+    {
+     "en": "Only the server that has the key",
+     "pt-BR": "Só o servidor que tem a chave",
+     "es": "Solo el servidor que tiene la clave"
+    },
+    {
+     "en": "Only the user that logged in",
+     "pt-BR": "Só o usuário que fez login",
+     "es": "Solo el usuario que inició sesión"
+    },
+    {
+     "en": "Nobody, because they are encrypted",
+     "pt-BR": "Ninguém, porque são cifradas",
+     "es": "Nadie, porque están cifradas"
+    },
+    {
+     "en": "Anyone who has the token",
+     "pt-BR": "Qualquer pessoa que tenha o token",
+     "es": "Cualquier persona que tenga el token"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "The signature stops changes, not reading. Never put a password or private data in the token.",
+    "pt-BR": "A assinatura impede mudanças, não a leitura. Nunca coloque uma senha ou dados privados no token.",
+    "es": "La firma impide cambios, no la lectura. Nunca pongas una contraseña o datos privados en el token."
+   },
+   "check": [
+    "import base64",
+    "import json",
+    "import secrets",
+    "",
+    "import jwt",
+    "",
+    "part = jwt.encode({\"sub\": \"ana\"}, secrets.token_urlsafe(32), algorithm=\"HS256\").split(\".\")[1]",
+    "assert json.loads(base64.urlsafe_b64decode(part + \"=\" * (-len(part) % 4))) == {\"sub\": \"ana\"}"
+   ]
+  },
+  {
+   "id": "quiz.forbidden",
+   "level": "mid-level",
+   "difficulty": "foundational",
+   "lesson": "m06.scopes-and-roles",
+   "question": {
+    "en": "The token is valid, but the user does not have the permission of the route. Which status is right?",
+    "pt-BR": "O token é válido, mas o usuário não tem a permissão da rota. Qual status é o certo?",
+    "es": "El token es válido, pero el usuario no tiene el permiso de la ruta. ¿Qué estado es el correcto?"
+   },
+   "options": [
+    {
+     "en": "401",
+     "pt-BR": "401",
+     "es": "401"
+    },
+    {
+     "en": "403",
+     "pt-BR": "403",
+     "es": "403"
+    },
+    {
+     "en": "404",
+     "pt-BR": "404",
+     "es": "404"
+    },
+    {
+     "en": "422",
+     "pt-BR": "422",
+     "es": "422"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "401 asks for a valid identity. With 403, the identity is known, and logging in again with the same permissions does not help.",
+    "pt-BR": "401 pede uma identidade válida. Com 403, a identidade é conhecida, e fazer login de novo com as mesmas permissões não ajuda.",
+    "es": "401 pide una identidad válida. Con 403, la identidad es conocida, y volver a iniciar sesión con los mismos permisos no ayuda."
+   },
+   "check": [
+    "from http import HTTPStatus",
+    "",
+    "assert HTTPStatus(403).phrase == \"Forbidden\""
+   ]
+  },
+  {
+   "id": "quiz.cors-role",
+   "level": "mid-level",
+   "difficulty": "foundational",
+   "lesson": "m06.cors",
+   "question": {
+    "en": "The API allows only the origin `https://shop.example`. A program that is not a browser calls it. What happens?",
+    "pt-BR": "A API permite só a origem `https://shop.example`. Um programa que não é um navegador a chama. O que acontece?",
+    "es": "La API permite solo el origen `https://shop.example`. Un programa que no es un navegador la llama. ¿Qué ocurre?"
+   },
+   "options": [
+    {
+     "en": "The API answers 401",
+     "pt-BR": "A API responde 401",
+     "es": "La API responde 401"
+    },
+    {
+     "en": "The API answers 403",
+     "pt-BR": "A API responde 403",
+     "es": "La API responde 403"
+    },
+    {
+     "en": "The program receives the normal answer",
+     "pt-BR": "O programa recebe a resposta normal",
+     "es": "El programa recibe la respuesta normal"
+    },
+    {
+     "en": "The connection is refused",
+     "pt-BR": "A conexão é recusada",
+     "es": "La conexión se rechaza"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "CORS is applied by the browser. It does not protect the API from other clients: for that, use authentication.",
+    "pt-BR": "O CORS é aplicado pelo navegador. Ele não protege a API de outros clientes: para isso, use autenticação.",
+    "es": "El navegador es quien aplica CORS. No protege la API de otros clientes: para eso, usa autenticación."
+   },
+   "check": [
+    "from fastapi.middleware.cors import CORSMiddleware",
+    "",
+    "app.add_middleware(CORSMiddleware, allow_origins=[\"https://shop.example\"])",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products():",
+    "    return [\"CBL-001\"]",
+    "",
+    "",
+    "response = client.get(\"/products\", headers={\"Origin\": \"https://other.example\"})",
+    "assert (response.status_code, response.json()) == (200, [\"CBL-001\"])"
+   ]
+  },
+  {
+   "id": "quiz.override-key",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m07.dependency-overrides",
+   "question": {
+    "en": "In `app.dependency_overrides[key] = fake`, what is `key`?",
+    "pt-BR": "Em `app.dependency_overrides[key] = fake`, o que é `key`?",
+    "es": "En `app.dependency_overrides[key] = fake`, ¿qué es `key`?"
+   },
+   "options": [
+    {
+     "en": "The name of the function, as text",
+     "pt-BR": "O nome da função, como texto",
+     "es": "El nombre de la función, como texto"
+    },
+    {
+     "en": "The original function",
+     "pt-BR": "A função original",
+     "es": "La función original"
+    },
+    {
+     "en": "The address of the route",
+     "pt-BR": "O endereço da rota",
+     "es": "La dirección de la ruta"
+    },
+    {
+     "en": "The type of the parameter",
+     "pt-BR": "O tipo do parâmetro",
+     "es": "El tipo del parámetro"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "It is the same object given to `Depends`. A name as text is ignored without an error, and the real dependency runs.",
+    "pt-BR": "É o mesmo objeto dado ao `Depends`. Um nome como texto é ignorado sem erro, e a dependência real roda.",
+    "es": "Es el mismo objeto dado a `Depends`. Un nombre como texto se ignora sin error, y se ejecuta la dependencia real."
+   },
+   "check": [
+    "def get_user():",
+    "    return \"real\"",
+    "",
+    "",
+    "@app.get(\"/me\")",
+    "def me(user: Annotated[str, Depends(get_user)]):",
+    "    return user",
+    "",
+    "",
+    "app.dependency_overrides[\"get_user\"] = lambda: \"fake\"",
+    "assert client.get(\"/me\").json() == \"real\"",
+    "app.dependency_overrides[get_user] = lambda: \"fake\"",
+    "assert client.get(\"/me\").json() == \"fake\""
+   ]
+  },
+  {
+   "id": "quiz.test-lifespan",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m07.test-client",
+   "question": {
+    "en": "The lifespan creates the tables. In which case does it run in a test?",
+    "pt-BR": "O lifespan cria as tabelas. Em que caso ele roda em um teste?",
+    "es": "El lifespan crea las tablas. ¿En qué caso se ejecuta en una prueba?"
+   },
+   "options": [
+    {
+     "en": "When `TestClient(app)` is created",
+     "pt-BR": "Quando `TestClient(app)` é criado",
+     "es": "Cuando se crea `TestClient(app)`"
+    },
+    {
+     "en": "In the first request of the client",
+     "pt-BR": "Na primeira requisição do cliente",
+     "es": "En la primera solicitud del cliente"
+    },
+    {
+     "en": "Before each request",
+     "pt-BR": "Antes de cada requisição",
+     "es": "Antes de cada solicitud"
+    },
+    {
+     "en": "Inside `with TestClient(app) as client:`",
+     "pt-BR": "Dentro de `with TestClient(app) as client:`",
+     "es": "Dentro de `with TestClient(app) as client:`"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "Only the `with` block starts and stops the application. Without it, the requests work, but the lifespan does not run.",
+    "pt-BR": "Só o bloco `with` inicia e encerra a aplicação. Sem ele, as requisições funcionam, mas o lifespan não roda.",
+    "es": "Solo el bloque `with` inicia y cierra la aplicación. Sin él, las solicitudes funcionan, pero el lifespan no se ejecuta."
+   },
+   "check": [
+    "from contextlib import asynccontextmanager",
+    "",
+    "",
+    "@asynccontextmanager",
+    "async def lifespan(app):",
+    "    events.append(\"start\")",
+    "    yield",
+    "",
+    "",
+    "other = FastAPI(lifespan=lifespan)",
+    "TestClient(other).get(\"/docs\")",
+    "assert events == []",
+    "with TestClient(other):",
+    "    assert events == [\"start\"]"
+   ]
+  },
+  {
+   "id": "quiz.blocking-call",
+   "level": "mid-level",
+   "difficulty": "advanced",
+   "lesson": "m08.sync-vs-async",
+   "question": {
+    "en": "Which route stops the other requests of the same process while it waits?",
+    "pt-BR": "Qual rota para as outras requisições do mesmo processo enquanto espera?",
+    "es": "¿Qué ruta detiene las otras solicitudes del mismo proceso mientras espera?"
+   },
+   "options": [
+    {
+     "en": "`async def` with `time.sleep(1)`",
+     "pt-BR": "`async def` com `time.sleep(1)`",
+     "es": "`async def` con `time.sleep(1)`"
+    },
+    {
+     "en": "`async def` with `await asyncio.sleep(1)`",
+     "pt-BR": "`async def` com `await asyncio.sleep(1)`",
+     "es": "`async def` con `await asyncio.sleep(1)`"
+    },
+    {
+     "en": "`def` with `time.sleep(1)`",
+     "pt-BR": "`def` com `time.sleep(1)`",
+     "es": "`def` con `time.sleep(1)`"
+    },
+    {
+     "en": "None of them",
+     "pt-BR": "Nenhuma delas",
+     "es": "Ninguna de ellas"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "An `async def` route runs in the event loop, so a blocking call stops it. A `def` route runs in a thread of the pool.",
+    "pt-BR": "Uma rota `async def` roda no event loop, então uma chamada bloqueante o para. Uma rota `def` roda em uma thread do pool.",
+    "es": "Una ruta `async def` se ejecuta en el event loop, así que una llamada bloqueante lo detiene. Una ruta `def` se ejecuta en un hilo del pool."
+   },
+   "check": [
+    "import asyncio",
+    "",
+    "",
+    "def in_event_loop():",
+    "    try:",
+    "        asyncio.get_running_loop()",
+    "    except RuntimeError:",
+    "        return False",
+    "    return True",
+    "",
+    "",
+    "@app.get(\"/async\")",
+    "async def async_route():",
+    "    return in_event_loop()",
+    "",
+    "",
+    "@app.get(\"/sync\")",
+    "def sync_route():",
+    "    return in_event_loop()",
+    "",
+    "",
+    "assert client.get(\"/async\").json() is True",
+    "assert client.get(\"/sync\").json() is False"
+   ]
+  },
+  {
+   "id": "quiz.pagination-order",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m04.pagination",
+   "question": {
+    "en": "A paginated list uses LIMIT and OFFSET without ORDER BY. What is the risk?",
+    "pt-BR": "Uma lista paginada usa LIMIT e OFFSET sem ORDER BY. Qual é o risco?",
+    "es": "Una lista paginada usa LIMIT y OFFSET sin ORDER BY. ¿Cuál es el riesgo?"
+   },
+   "options": [
+    {
+     "en": "The database refuses the query",
+     "pt-BR": "O banco recusa a consulta",
+     "es": "La base de datos rechaza la consulta"
+    },
+    {
+     "en": "The total of items is wrong",
+     "pt-BR": "O total de itens fica errado",
+     "es": "El total de elementos es incorrecto"
+    },
+    {
+     "en": "An item can repeat or be missing between pages",
+     "pt-BR": "Um item pode se repetir ou faltar entre as páginas",
+     "es": "Un elemento puede repetirse o faltar entre páginas"
+    },
+    {
+     "en": "The pages come in the order of creation, always",
+     "pt-BR": "As páginas vêm sempre na ordem de criação",
+     "es": "Las páginas vienen siempre en el orden de creación"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "Without ORDER BY, the database does not promise an order. Sort by something unique, such as the name and then the ID.",
+    "pt-BR": "Sem ORDER BY, o banco não promete uma ordem. Ordene por algo único, como o nome e depois o ID.",
+    "es": "Sin ORDER BY, la base de datos no promete un orden. Ordena por algo único, como el nombre y después el ID."
+   }
+  },
+  {
+   "id": "quiz.worker-memory",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m08.workers-and-concurrency",
+   "question": {
+    "en": "A counter lives in a Python variable, and the server runs with 4 workers. What does the client see?",
+    "pt-BR": "Um contador fica em uma variável do Python, e o servidor roda com 4 workers. O que o cliente vê?",
+    "es": "Un contador vive en una variable de Python, y el servidor se ejecuta con 4 workers. ¿Qué ve el cliente?"
+   },
+   "options": [
+    {
+     "en": "One counter shared by the workers",
+     "pt-BR": "Um contador compartilhado pelos workers",
+     "es": "Un contador compartido por los workers"
+    },
+    {
+     "en": "An error on the second request",
+     "pt-BR": "Um erro na segunda requisição",
+     "es": "Un error en la segunda solicitud"
+    },
+    {
+     "en": "Different values, one for each process",
+     "pt-BR": "Valores diferentes, um para cada processo",
+     "es": "Valores diferentes, uno para cada proceso"
+    },
+    {
+     "en": "A counter that is always zero",
+     "pt-BR": "Um contador que é sempre zero",
+     "es": "Un contador que siempre es cero"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "Each worker is a process with its own memory. Shared state belongs in a database or in another shared service.",
+    "pt-BR": "Cada worker é um processo com a sua própria memória. Estado compartilhado fica em um banco ou em outro serviço compartilhado.",
+    "es": "Cada worker es un proceso con su propia memoria. El estado compartido va en una base de datos o en otro servicio compartido."
+   },
+   "check": [
+    "import subprocess",
+    "import sys",
+    "",
+    "code = \"counter = 0\\ncounter += 1\\nprint(counter)\"",
+    "values = [subprocess.run([sys.executable, \"-c\", code], capture_output=True, text=True).stdout.strip() for _ in range(2)]",
+    "assert values == [\"1\", \"1\"]"
+   ]
+  },
+  {
+   "id": "quiz.lost-update",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.transactions-and-integrity",
+   "question": {
+    "en": "Two requests take stock of the same product at the same time. Which approach does not lose an update or allow a negative stock?",
+    "pt-BR": "Duas requisições tiram estoque do mesmo produto ao mesmo tempo. Qual abordagem não perde uma atualização nem permite estoque negativo?",
+    "es": "Dos solicitudes toman stock del mismo producto al mismo tiempo. ¿Qué enfoque no pierde una actualización ni permite un stock negativo?"
+   },
+   "options": [
+    {
+     "en": "Read the quantity, calculate in Python and save",
+     "pt-BR": "Ler a quantidade, calcular em Python e salvar",
+     "es": "Leer la cantidad, calcular en Python y guardar"
+    },
+    {
+     "en": "One UPDATE that subtracts, with the condition `quantity >= amount`",
+     "pt-BR": "Um UPDATE que subtrai, com a condição `quantity >= amount`",
+     "es": "Un UPDATE que resta, con la condición `quantity >= amount`"
+    },
+    {
+     "en": "A variable that says that the product is busy",
+     "pt-BR": "Uma variável que diz que o produto está ocupado",
+     "es": "Una variable que dice que el producto está ocupado"
+    },
+    {
+     "en": "Repeat the request when the quantity is negative",
+     "pt-BR": "Repetir a requisição quando a quantidade for negativa",
+     "es": "Repetir la solicitud cuando la cantidad sea negativa"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "The database checks and changes in one step. When `rowcount` is 0, there was not enough stock: answer 409.",
+    "pt-BR": "O banco confere e muda em um só passo. Quando `rowcount` é 0, não havia estoque suficiente: responda 409.",
+    "es": "La base de datos comprueba y cambia en un solo paso. Cuando `rowcount` es 0, no había stock suficiente: responde 409."
+   },
+   "check": [
+    "import sqlite3",
+    "",
+    "database = sqlite3.connect(\":memory:\")",
+    "database.execute(\"CREATE TABLE product (quantity INTEGER)\")",
+    "database.execute(\"INSERT INTO product VALUES (5)\")",
+    "take = \"UPDATE product SET quantity = quantity - 3 WHERE quantity >= 3\"",
+    "assert [database.execute(take).rowcount, database.execute(take).rowcount] == [1, 0]",
+    "database.close()"
+   ]
+  },
+  {
+   "id": "quiz.breaking-change",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m09.contract-review",
+   "question": {
+    "en": "Which change breaks existing clients?",
+    "pt-BR": "Qual mudança quebra os clientes existentes?",
+    "es": "¿Qué cambio rompe a los clientes existentes?"
+   },
+   "options": [
+    {
+     "en": "A new optional query parameter",
+     "pt-BR": "Um query parameter opcional novo",
+     "es": "Un query parameter opcional nuevo"
+    },
+    {
+     "en": "A new operation",
+     "pt-BR": "Uma operação nova",
+     "es": "Una operación nueva"
+    },
+    {
+     "en": "A new example in the documentation",
+     "pt-BR": "Um exemplo novo na documentação",
+     "es": "Un ejemplo nuevo en la documentación"
+    },
+    {
+     "en": "An optional parameter that becomes required",
+     "pt-BR": "Um parâmetro opcional que vira obrigatório",
+     "es": "Un parámetro opcional que pasa a ser obligatorio"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "Requests that worked without the parameter start to receive 422. The other changes do not affect what clients already send.",
+    "pt-BR": "Requisições que funcionavam sem o parâmetro passam a receber 422. As outras mudanças não afetam o que os clientes já enviam.",
+    "es": "Las solicitudes que funcionaban sin el parámetro empiezan a recibir 422. Los otros cambios no afectan a lo que los clientes ya envían."
+   },
+   "check": [
+    "@app.get(\"/v1\")",
+    "def before(warehouse: str | None = None):",
+    "    return \"ok\"",
+    "",
+    "",
+    "@app.get(\"/v2\")",
+    "def after(warehouse: str):",
+    "    return \"ok\"",
+    "",
+    "",
+    "assert (client.get(\"/v1\").status_code, client.get(\"/v2\").status_code) == (200, 422)"
+   ]
+  },
+  {
+   "id": "quiz.sunset-header",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m09.deprecation",
+   "question": {
+    "en": "What does the header `Sunset` tell the client?",
+    "pt-BR": "O que o header `Sunset` diz ao cliente?",
+    "es": "¿Qué le dice el header `Sunset` al cliente?"
+   },
+   "options": [
+    {
+     "en": "The date after which the resource may stop working",
+     "pt-BR": "A data a partir da qual o recurso pode parar de funcionar",
+     "es": "La fecha a partir de la cual el recurso puede dejar de funcionar"
+    },
+    {
+     "en": "The date when the resource was deprecated",
+     "pt-BR": "A data em que o recurso ficou obsoleto",
+     "es": "La fecha en que el recurso quedó obsoleto"
+    },
+    {
+     "en": "The date when the cache expires",
+     "pt-BR": "A data em que o cache expira",
+     "es": "La fecha en que caduca la caché"
+    },
+    {
+     "en": "The address of the new version",
+     "pt-BR": "O endereço da versão nova",
+     "es": "La dirección de la versión nueva"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "`Deprecation` gives the start, `Sunset` the end, and `Link` with `successor-version` the new address.",
+    "pt-BR": "`Deprecation` dá o começo, `Sunset` o fim, e `Link` com `successor-version` o endereço novo.",
+    "es": "`Deprecation` da el comienzo, `Sunset` el fin, y `Link` con `successor-version` la dirección nueva."
+   }
+  },
+  {
+   "id": "quiz.unknown-user-time",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m06.password-hashing",
+   "question": {
+    "en": "The login answers the same 401 for a wrong password and an unknown user, but the second is much faster. What is the best correction?",
+    "pt-BR": "O login responde o mesmo 401 para senha errada e usuário desconhecido, mas o segundo é muito mais rápido. Qual é a melhor correção?",
+    "es": "El login responde el mismo 401 para una contraseña incorrecta y un usuario desconocido, pero el segundo es mucho más rápido. ¿Cuál es la mejor corrección?"
+   },
+   "options": [
+    {
+     "en": "Answer 404 for the unknown user",
+     "pt-BR": "Responder 404 para o usuário desconhecido",
+     "es": "Responder 404 para el usuario desconocido"
+    },
+    {
+     "en": "Use a faster hash",
+     "pt-BR": "Usar um hash mais rápido",
+     "es": "Usar un hash más rápido"
+    },
+    {
+     "en": "Verify a dummy hash when the user does not exist",
+     "pt-BR": "Verificar um hash falso quando o usuário não existe",
+     "es": "Verificar un hash falso cuando el usuario no existe"
+    },
+    {
+     "en": "Remove the message from the answer",
+     "pt-BR": "Tirar a mensagem da resposta",
+     "es": "Quitar el mensaje de la respuesta"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "The time tells which users exist. With a dummy hash, the two paths do the same expensive work.",
+    "pt-BR": "O tempo diz quais usuários existem. Com um hash falso, os dois caminhos fazem o mesmo trabalho caro.",
+    "es": "El tiempo dice qué usuarios existen. Con un hash falso, los dos caminos hacen el mismo trabajo costoso."
+   },
+   "check": [
+    "from pwdlib import PasswordHash",
+    "",
+    "passwords = PasswordHash.recommended()",
+    "assert passwords.verify(\"any\", passwords.hash(\"nobody has this password\")) is False"
+   ]
+  },
+  {
+   "id": "quiz.fixed-algorithm",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m06.tokens",
+   "question": {
+    "en": "Why does `jwt.decode` receive the list `algorithms`, instead of trusting the header of the token?",
+    "pt-BR": "Por que `jwt.decode` recebe a lista `algorithms`, em vez de confiar no header do token?",
+    "es": "¿Por qué `jwt.decode` recibe la lista `algorithms`, en lugar de confiar en el header del token?"
+   },
+   "options": [
+    {
+     "en": "To make the verification faster",
+     "pt-BR": "Para deixar a verificação mais rápida",
+     "es": "Para hacer la verificación más rápida"
+    },
+    {
+     "en": "Because the attacker controls the header of the token",
+     "pt-BR": "Porque quem ataca controla o header do token",
+     "es": "Porque quien ataca controla el header del token"
+    },
+    {
+     "en": "Because the header is encrypted",
+     "pt-BR": "Porque o header é cifrado",
+     "es": "Porque el header está cifrado"
+    },
+    {
+     "en": "To choose the expiration",
+     "pt-BR": "Para escolher a expiração",
+     "es": "Para elegir la expiración"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "A forged token could ask for the algorithm `none` or for another one. The server decides what it accepts.",
+    "pt-BR": "Um token forjado poderia pedir o algoritmo `none` ou outro. Quem decide o que é aceito é o servidor.",
+    "es": "Un token falsificado podría pedir el algoritmo `none` u otro. El servidor decide lo que acepta."
+   },
+   "check": [
+    "import secrets",
+    "",
+    "import jwt",
+    "",
+    "forged = jwt.encode({\"sub\": \"ana\"}, None, algorithm=\"none\")",
+    "with pytest.raises(jwt.InvalidTokenError):",
+    "    jwt.decode(forged, secrets.token_urlsafe(32), algorithms=[\"HS256\"])"
+   ]
+  },
+  {
+   "id": "quiz.background-task-loss",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m08.background-tasks",
+   "question": {
+    "en": "A BackgroundTask sends an invoice after the answer. The process stops before it ends. What happens to the invoice?",
+    "pt-BR": "Uma BackgroundTask envia uma fatura depois da resposta. O processo para antes do fim. O que acontece com a fatura?",
+    "es": "Una BackgroundTask envía una factura después de la respuesta. El proceso se detiene antes del final. ¿Qué ocurre con la factura?"
+   },
+   "options": [
+    {
+     "en": "FastAPI sends it when it starts again",
+     "pt-BR": "O FastAPI a envia quando iniciar de novo",
+     "es": "FastAPI la envía cuando vuelve a iniciar"
+    },
+    {
+     "en": "Another worker continues the task",
+     "pt-BR": "Outro worker continua a tarefa",
+     "es": "Otro worker continúa la tarea"
+    },
+    {
+     "en": "The client receives an error",
+     "pt-BR": "O cliente recebe um erro",
+     "es": "El cliente recibe un error"
+    },
+    {
+     "en": "It is lost, and nobody is told",
+     "pt-BR": "Ela se perde, e ninguém é avisado",
+     "es": "Se pierde, y no se avisa a nadie"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "The task lives in the memory of the process. Work that cannot be lost needs a durable queue or a table of pending items.",
+    "pt-BR": "A tarefa vive na memória do processo. Um trabalho que não pode se perder precisa de uma fila durável ou de uma tabela de pendências.",
+    "es": "La tarea vive en la memoria del proceso. Un trabajo que no puede perderse necesita una cola duradera o una tabla de pendientes."
+   }
+  },
+  {
+   "id": "quiz.error-while-streaming",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m08.streaming-responses",
+   "question": {
+    "en": "A StreamingResponse has already sent the first part when the generator fails. Which status did the client receive?",
+    "pt-BR": "Uma StreamingResponse já enviou a primeira parte quando o gerador falha. Qual status o cliente recebeu?",
+    "es": "Una StreamingResponse ya envió la primera parte cuando falla el generador. ¿Qué estado recibió el cliente?"
+   },
+   "options": [
+    {
+     "en": "200",
+     "pt-BR": "200",
+     "es": "200"
+    },
+    {
+     "en": "206",
+     "pt-BR": "206",
+     "es": "206"
+    },
+    {
+     "en": "500",
+     "pt-BR": "500",
+     "es": "500"
+    },
+    {
+     "en": "503",
+     "pt-BR": "503",
+     "es": "503"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "The status goes before the first part. Validate and open the resources before starting, and let the client notice an incomplete download.",
+    "pt-BR": "O status vai antes da primeira parte. Valide e abra os recursos antes de começar, e permita que o cliente perceba um download incompleto.",
+    "es": "El estado va antes de la primera parte. Valida y abre los recursos antes de empezar, y permite que el cliente note una descarga incompleta."
+   },
+   "check": [
+    "from fastapi.responses import StreamingResponse",
+    "",
+    "",
+    "def broken():",
+    "    yield \"first\\n\"",
+    "    raise RuntimeError(\"broken\")",
+    "",
+    "",
+    "@app.get(\"/export\")",
+    "def export():",
+    "    return StreamingResponse(broken())",
+    "",
+    "",
+    "assert client.get(\"/export\").status_code == 200"
+   ]
+  },
+  {
+   "id": "quiz.middleware-order",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m08.middleware",
+   "question": {
+    "en": "Which middleware receives the request first?",
+    "pt-BR": "Qual middleware recebe a requisição primeiro?",
+    "es": "¿Qué middleware recibe la solicitud primero?"
+   },
+   "code": [
+    "app.add_middleware(Note, name=\"A\")",
+    "app.add_middleware(Note, name=\"B\")",
+    "app.add_middleware(Note, name=\"C\")"
+   ],
+   "options": [
+    {
+     "en": "A",
+     "pt-BR": "A",
+     "es": "A"
+    },
+    {
+     "en": "B",
+     "pt-BR": "B",
+     "es": "B"
+    },
+    {
+     "en": "C",
+     "pt-BR": "C",
+     "es": "C"
+    },
+    {
+     "en": "The order is not defined",
+     "pt-BR": "A ordem não é definida",
+     "es": "El orden no está definido"
+    }
+   ],
+   "answer": "C",
+   "explanation": {
+    "en": "Each one wraps what was added before, so the last one is on the outside.",
+    "pt-BR": "Cada um envolve o que foi acrescentado antes, então o último fica do lado de fora.",
+    "es": "Cada uno envuelve lo que se añadió antes, así que el último queda por fuera."
+   },
+   "setup": [
+    "class Note:",
+    "    def __init__(self, app, name):",
+    "        self.app, self.name = app, name",
+    "",
+    "    async def __call__(self, scope, receive, send):",
+    "        if scope[\"type\"] == \"http\":",
+    "            events.append(self.name)",
+    "        await self.app(scope, receive, send)"
+   ],
+   "check": [
+    "client.get(\"/\")",
+    "assert events == [\"C\", \"B\", \"A\"]"
+   ]
+  },
+  {
+   "id": "quiz.rename-column",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.data-evolution",
+   "question": {
+    "en": "A column must change its name, and the service cannot stop. Two versions of the code run together during the deployment. Which plan works?",
+    "pt-BR": "Uma coluna precisa mudar de nome, e o serviço não pode parar. Duas versões do código rodam juntas durante o deploy. Qual plano funciona?",
+    "es": "Una columna debe cambiar de nombre, y el servicio no puede parar. Dos versiones del código se ejecutan juntas durante el despliegue. ¿Qué plan funciona?"
+   },
+   "options": [
+    {
+     "en": "Rename it in a migration just before the deployment",
+     "pt-BR": "Renomeá-la em uma migration logo antes do deploy",
+     "es": "Renombrarla en una migración justo antes del despliegue"
+    },
+    {
+     "en": "Create the new one, write to both, copy, switch the reading, remove the old one",
+     "pt-BR": "Criar a nova, gravar nas duas, copiar, trocar a leitura, remover a antiga",
+     "es": "Crear la nueva, escribir en las dos, copiar, cambiar la lectura, eliminar la antigua"
+    },
+    {
+     "en": "Deploy the new code, then rename it",
+     "pt-BR": "Publicar o código novo e depois renomeá-la",
+     "es": "Desplegar el código nuevo y después renombrarla"
+    },
+    {
+     "en": "Rename it and use the downgrade when something fails",
+     "pt-BR": "Renomeá-la e usar o downgrade quando algo falhar",
+     "es": "Renombrarla y usar el downgrade cuando algo falle"
+    }
+   ],
+   "answer": "B",
+   "explanation": {
+    "en": "In each step, the previous code still works. A direct rename breaks one of the two versions.",
+    "pt-BR": "Em cada passo, o código anterior ainda funciona. Renomear direto quebra uma das duas versões.",
+    "es": "En cada paso, el código anterior sigue funcionando. Renombrarla directamente rompe una de las dos versiones."
+   }
+  },
+  {
+   "id": "quiz.contract-test",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m07.contract-regression-tests",
+   "question": {
+    "en": "A model loses a field by accident, and the tests of the routes still pass. Which test would notice?",
+    "pt-BR": "Um modelo perde um campo por acidente, e os testes das rotas ainda passam. Qual teste perceberia?",
+    "es": "Un modelo pierde un campo por accidente, y las pruebas de las rutas siguen pasando. ¿Qué prueba lo notaría?"
+   },
+   "options": [
+    {
+     "en": "One more test of the status",
+     "pt-BR": "Mais um teste do status",
+     "es": "Una prueba más del estado"
+    },
+    {
+     "en": "A load test",
+     "pt-BR": "Um teste de carga",
+     "es": "Una prueba de carga"
+    },
+    {
+     "en": "A test with a fake database",
+     "pt-BR": "Um teste com um banco falso",
+     "es": "Una prueba con una base de datos falsa"
+    },
+    {
+     "en": "A comparison of the OpenAPI document with a reviewed copy",
+     "pt-BR": "Uma comparação do documento OpenAPI com uma cópia revisada",
+     "es": "Una comparación del documento OpenAPI con una copia revisada"
+    }
+   ],
+   "answer": "D",
+   "explanation": {
+    "en": "The document has all the fields, so any difference appears. Someone then decides whether the change is intended.",
+    "pt-BR": "O documento tem todos os campos, então qualquer diferença aparece. Alguém então decide se a mudança é intencional.",
+    "es": "El documento tiene todos los campos, así que cualquier diferencia aparece. Alguien decide entonces si el cambio es intencional."
+   },
+   "check": [
+    "class Before(BaseModel):",
+    "    sku: str",
+    "    price: int",
+    "",
+    "",
+    "class After(BaseModel):",
+    "    sku: str",
+    "",
+    "",
+    "assert Before.model_json_schema()[\"properties\"] != After.model_json_schema()[\"properties\"]"
+   ]
+  },
+  {
+   "id": "quiz.leaked-secret",
+   "level": "senior",
+   "difficulty": "foundational",
+   "lesson": "m06.secrets-and-hardening",
+   "question": {
+    "en": "A production key was pushed to a public repository. What comes first?",
+    "pt-BR": "Uma chave de produção foi enviada para um repositório público. O que vem primeiro?",
+    "es": "Una clave de producción se subió a un repositorio público. ¿Qué va primero?"
+   },
+   "options": [
+    {
+     "en": "Revoke the key and create another one",
+     "pt-BR": "Revogar a chave e criar outra",
+     "es": "Revocar la clave y crear otra"
+    },
+    {
+     "en": "Delete the file in a new commit",
+     "pt-BR": "Apagar o arquivo em um commit novo",
+     "es": "Borrar el archivo en un commit nuevo"
+    },
+    {
+     "en": "Make the repository private",
+     "pt-BR": "Tornar o repositório privado",
+     "es": "Hacer privado el repositorio"
+    },
+    {
+     "en": "Rewrite the history of the repository",
+     "pt-BR": "Reescrever o histórico do repositório",
+     "es": "Reescribir el historial del repositorio"
+    }
+   ],
+   "answer": "A",
+   "explanation": {
+    "en": "Someone may already have copied it. After the exchange, check how the key was used and why it could be committed.",
+    "pt-BR": "Alguém pode já tê-la copiado. Depois da troca, confira como a chave foi usada e por que ela pôde entrar em um commit.",
+    "es": "Alguien puede haberla copiado ya. Después del cambio, comprueba cómo se usó la clave y por qué pudo entrar en un commit."
+   }
+  }
+ ]
+}

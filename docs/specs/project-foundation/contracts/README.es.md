@@ -25,7 +25,7 @@ Una entrada semántica tiene tres rutas reservadas; los idiomas y las variantes 
 
 ## 4. Evaluación
 
-El inventario Standard tiene quizzes 12/12/12, desafíos 4/4/4, preguntas técnicas 8/8/8, proyectos 3/3/2 y mocks 1/1/1 de 30/45/60 minutos, en el orden Junior/Mid-level/Senior. Son 75 registros de evaluación más ocho proyectos, separados de las ocho entradas de navegación de la evaluación. Los desafíos se comprobarán con pruebas fijas que comparan estado, headers seleccionados y cuerpos JSON contra el Inventory Service. Los bancos de preguntas y las rúbricas llegan en sprints futuros.
+El inventario Standard tiene quizzes 12/12/12, desafíos 4/4/4, preguntas técnicas 8/8/8, proyectos 3/3/2 y mocks 1/1/1 de 30/45/60 minutos, en el orden Junior/Mid-level/Senior. Son 75 registros de evaluación más ocho proyectos, separados de las ocho entradas de navegación de la evaluación. Desde el Sprint 14, `quizzes/bank.json` y `challenges/catalog.json` son las fuentes canónicas, y las páginas se generan a partir de ellos. Los IDs son `quiz.semantic-slug` y `challenge.semantic-slug`; el nivel, la dificultad y la lección relacionada son campos separados. Una pregunta tiene cuatro opciones, una respuesta y, cuando la respuesta se puede ejecutar, su evidencia en `check`. Un desafío tiene escenarios fijos que comparan estado, headers seleccionados y cuerpos JSON de una aplicación que extiende el Inventory Service. Las rúbricas llegan en sprints futuros.
 
 ## 5. Inventory Service
 

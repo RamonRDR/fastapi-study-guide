@@ -15,8 +15,8 @@
 - 10 · Async, tareas en segundo plano y rendimiento: completado ([especificación](specs/async-performance/README.es.md))
 - 11 · OpenAPI, contratos y versionado: completado ([especificación](specs/openapi-versioning/README.es.md))
 - 12 · Proyectos prácticos: completado ([especificación](specs/practical-projects/README.es.md))
-- 13 · Referencia de FastAPI: en curso ([especificación](specs/fastapi-reference/README.es.md))
-- 14 · Quizzes y desafíos: planificado
+- 13 · Referencia de FastAPI: completado ([especificación](specs/fastapi-reference/README.es.md))
+- 14 · Quizzes y desafíos: en curso ([especificación](specs/quizzes-and-challenges/README.es.md))
 - 15 · Entrevistas técnicas: planificado
 - 16 · Simulacros de entrevista: planificado
 - 17 · Fundación del Learning Hub: planificado

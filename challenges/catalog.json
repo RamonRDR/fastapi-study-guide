@@ -1,0 +1,2445 @@
+{
+ "challenges": [
+  {
+   "id": "challenge.low-stock-report",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.query-parameters",
+   "titles": {
+    "en": "Low stock report",
+    "pt-BR": "Relatório de estoque baixo",
+    "es": "Informe de stock bajo"
+   },
+   "task": {
+    "en": "The store wants to know which products are about to end.",
+    "pt-BR": "A loja quer saber quais produtos estão para acabar.",
+    "es": "La tienda quiere saber qué productos están por agotarse."
+   },
+   "requirements": [
+    {
+     "en": "`GET /reports/low-stock` returns a list of objects with only `sku` and `quantity`.",
+     "pt-BR": "`GET /reports/low-stock` devolve uma lista de objetos só com `sku` e `quantity`.",
+     "es": "`GET /reports/low-stock` devuelve una lista de objetos solo con `sku` y `quantity`."
+    },
+    {
+     "en": "The optional query parameter `maximum`, from 0 to 100, is the largest quantity in the report. The default is 20.",
+     "pt-BR": "O query parameter opcional `maximum`, de 0 a 100, é a maior quantidade do relatório. O padrão é 20.",
+     "es": "El query parameter opcional `maximum`, de 0 a 100, es la mayor cantidad del informe. El valor predeterminado es 20."
+    },
+    {
+     "en": "The smallest quantity comes first. With the same quantity, use the order of the SKU.",
+     "pt-BR": "A menor quantidade vem primeiro. Com a mesma quantidade, use a ordem do SKU.",
+     "es": "La menor cantidad va primero. Con la misma cantidad, usa el orden del SKU."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "default maximum",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock"
+       },
+       "expected": {
+        "status": 200,
+        "json": [
+         {
+          "sku": "STO-002",
+          "quantity": 0
+         },
+         {
+          "sku": "TOL-002",
+          "quantity": 7
+         },
+         {
+          "sku": "TOL-001",
+          "quantity": 18
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "the limit is included",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock?maximum=7"
+       },
+       "expected": {
+        "status": 200,
+        "json": [
+         {
+          "sku": "STO-002",
+          "quantity": 0
+         },
+         {
+          "sku": "TOL-002",
+          "quantity": 7
+         }
+        ]
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock?maximum=0"
+       },
+       "expected": {
+        "status": 200,
+        "json": [
+         {
+          "sku": "STO-002",
+          "quantity": 0
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "invalid maximum",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock?maximum=101"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock?maximum=-1"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/reports/low-stock?maximum=many"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.products-by-category",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m04.http-exception",
+   "titles": {
+    "en": "Products of a category",
+    "pt-BR": "Produtos de uma categoria",
+    "es": "Productos de una categoría"
+   },
+   "task": {
+    "en": "A page of the store shows one category at a time.",
+    "pt-BR": "Uma página da loja mostra uma categoria por vez.",
+    "es": "Una página de la tienda muestra una categoría a la vez."
+   },
+   "requirements": [
+    {
+     "en": "`GET /categories/{category}/products` returns `category`, `total` and `skus`, a list in alphabetical order.",
+     "pt-BR": "`GET /categories/{category}/products` devolve `category`, `total` e `skus`, uma lista em ordem alfabética.",
+     "es": "`GET /categories/{category}/products` devuelve `category`, `total` y `skus`, una lista en orden alfabético."
+    },
+    {
+     "en": "A category without products is answered with 404.",
+     "pt-BR": "Uma categoria sem produtos é respondida com 404.",
+     "es": "Una categoría sin productos se responde con 404."
+    },
+    {
+     "en": "The names are compared exactly: `Tools` is not `tools`.",
+     "pt-BR": "Os nomes são comparados exatamente: `Tools` não é `tools`.",
+     "es": "Los nombres se comparan exactamente: `Tools` no es `tools`."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "known categories",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/categories/tools/products"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "category": "tools",
+         "total": 2,
+         "skus": [
+          "TOL-001",
+          "TOL-002"
+         ]
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/categories/cables/products"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "category": "cables",
+         "total": 2,
+         "skus": [
+          "CBL-001",
+          "CBL-002"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "unknown category",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/categories/storage/products"
+       },
+       "expected": {
+        "status": 200
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/categories/garden/products"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/categories/Tools/products"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.create-supplier",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m01.request-body-basics",
+   "titles": {
+    "en": "Create a supplier",
+    "pt-BR": "Cadastrar um fornecedor",
+    "es": "Registrar un proveedor"
+   },
+   "task": {
+    "en": "The store needs to register its suppliers. Keep them in memory.",
+    "pt-BR": "A loja precisa cadastrar os seus fornecedores. Guarde-os na memória.",
+    "es": "La tienda necesita registrar a sus proveedores. Guárdalos en memoria."
+   },
+   "requirements": [
+    {
+     "en": "`POST /suppliers` receives `code`, with exactly three uppercase letters, and `name`, with 1 to 80 characters. Another field is refused with 422.",
+     "pt-BR": "`POST /suppliers` recebe `code`, com exatamente três letras maiúsculas, e `name`, com 1 a 80 caracteres. Outro campo é recusado com 422.",
+     "es": "`POST /suppliers` recibe `code`, con exactamente tres letras mayúsculas, y `name`, con 1 a 80 caracteres. Otro campo se rechaza con 422."
+    },
+    {
+     "en": "The answer is 201 with the supplier and the header `Location: /suppliers/{code}`.",
+     "pt-BR": "A resposta é 201 com o fornecedor e o header `Location: /suppliers/{code}`.",
+     "es": "La respuesta es 201 con el proveedor y el header `Location: /suppliers/{code}`."
+    },
+    {
+     "en": "A code that exists is answered with 409, and the saved supplier does not change.",
+     "pt-BR": "Um código que já existe é respondido com 409, e o fornecedor salvo não muda.",
+     "es": "Un código que ya existe se responde con 409, y el proveedor guardado no cambia."
+    },
+    {
+     "en": "`GET /suppliers/{code}` returns the supplier, or 404.",
+     "pt-BR": "`GET /suppliers/{code}` devolve o fornecedor, ou 404.",
+     "es": "`GET /suppliers/{code}` devuelve el proveedor, o 404."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "create and read",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": "Acme"
+        }
+       },
+       "expected": {
+        "status": 201,
+        "headers": {
+         "location": "/suppliers/ACM"
+        },
+        "json": {
+         "code": "ACM",
+         "name": "Acme"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/suppliers/ACM"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "code": "ACM",
+         "name": "Acme"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/suppliers/XYZ"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "duplicate code",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": "Acme"
+        }
+       },
+       "expected": {
+        "status": 201
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": "Other"
+        }
+       },
+       "expected": {
+        "status": 409,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/suppliers/ACM"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "code": "ACM",
+         "name": "Acme"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "invalid data",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "acm",
+         "name": "Acme"
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACME",
+         "name": "Acme"
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": ""
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/suppliers",
+        "json": {
+         "code": "ACM",
+         "name": "Acme",
+         "note": "x"
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/suppliers/ACM"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.price-list",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m02.response-model",
+   "titles": {
+    "en": "Public price list",
+    "pt-BR": "Lista de preços pública",
+    "es": "Lista de precios pública"
+   },
+   "task": {
+    "en": "Partners receive the prices, but they must not see the stock.",
+    "pt-BR": "Os parceiros recebem os preços, mas não podem ver o estoque.",
+    "es": "Los socios reciben los precios, pero no deben ver el stock."
+   },
+   "requirements": [
+    {
+     "en": "`GET /price-list` returns objects with only `sku` and `price`, in the order of the SKU.",
+     "pt-BR": "`GET /price-list` devolve objetos só com `sku` e `price`, na ordem do SKU.",
+     "es": "`GET /price-list` devuelve objetos solo con `sku` y `price`, en el orden del SKU."
+    },
+    {
+     "en": "`price` is a text in units, with two decimal places: 1290 cents become `\"12.90\"`.",
+     "pt-BR": "`price` é um texto em unidades, com duas casas decimais: 1290 centavos viram `\"12.90\"`.",
+     "es": "`price` es un texto en unidades, con dos decimales: 1290 centavos se convierten en `\"12.90\"`."
+    },
+    {
+     "en": "The answer has the header `Cache-Control: max-age=300`.",
+     "pt-BR": "A resposta tem o header `Cache-Control: max-age=300`.",
+     "es": "La respuesta tiene el header `Cache-Control: max-age=300`."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "prices without stock",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/price-list"
+       },
+       "expected": {
+        "status": 200,
+        "json": [
+         {
+          "sku": "CBL-001",
+          "price": "12.90"
+         },
+         {
+          "sku": "CBL-002",
+          "price": "24.50"
+         },
+         {
+          "sku": "STO-001",
+          "price": "8.90"
+         },
+         {
+          "sku": "STO-002",
+          "price": "15.90"
+         },
+         {
+          "sku": "TOL-001",
+          "price": "39.90"
+         },
+         {
+          "sku": "TOL-002",
+          "price": "54.90"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "cache header",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/price-list"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "cache-control": "max-age=300"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.paginated-catalog",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m04.pagination",
+   "titles": {
+    "en": "Catalog with pages",
+    "pt-BR": "Catálogo com páginas",
+    "es": "Catálogo con páginas"
+   },
+   "task": {
+    "en": "The catalog will grow, so it needs pages and a link to the next one.",
+    "pt-BR": "O catálogo vai crescer, então precisa de páginas e de um link para a próxima.",
+    "es": "El catálogo va a crecer, así que necesita páginas y un enlace a la siguiente."
+   },
+   "requirements": [
+    {
+     "en": "`GET /catalog` returns `items`, the SKUs of the page in alphabetical order, and `total`, the number of all the products.",
+     "pt-BR": "`GET /catalog` devolve `items`, os SKUs da página em ordem alfabética, e `total`, o número de todos os produtos.",
+     "es": "`GET /catalog` devuelve `items`, los SKU de la página en orden alfabético, y `total`, el número de todos los productos."
+    },
+    {
+     "en": "`offset` starts at 0, which is the default. `limit` goes from 1 to 5, and the default is 2.",
+     "pt-BR": "`offset` começa em 0, que é o padrão. `limit` vai de 1 a 5, e o padrão é 2.",
+     "es": "`offset` empieza en 0, que es el valor predeterminado. `limit` va de 1 a 5, y el valor predeterminado es 2."
+    },
+    {
+     "en": "When there is a next page, the header `Link` has the form `</catalog?offset=2&limit=2>; rel=\"next\"`. The last page does not have the header.",
+     "pt-BR": "Quando há uma próxima página, o header `Link` tem a forma `</catalog?offset=2&limit=2>; rel=\"next\"`. A última página não tem o header.",
+     "es": "Cuando hay una página siguiente, el header `Link` tiene la forma `</catalog?offset=2&limit=2>; rel=\"next\"`. La última página no tiene el header."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "follow the links",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": "</catalog?offset=2&limit=2>; rel=\"next\""
+        },
+        "json": {
+         "items": [
+          "CBL-001",
+          "CBL-002"
+         ],
+         "total": 6
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?offset=2&limit=2"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": "</catalog?offset=4&limit=2>; rel=\"next\""
+        },
+        "json": {
+         "items": [
+          "STO-001",
+          "STO-002"
+         ],
+         "total": 6
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?offset=4&limit=2"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": null
+        },
+        "json": {
+         "items": [
+          "TOL-001",
+          "TOL-002"
+         ],
+         "total": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "incomplete and empty pages",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?limit=5"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": "</catalog?offset=5&limit=5>; rel=\"next\""
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?offset=5&limit=5"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": null
+        },
+        "json": {
+         "items": [
+          "TOL-002"
+         ],
+         "total": 6
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?offset=50"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "link": null
+        },
+        "json": {
+         "items": [],
+         "total": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "invalid pages",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?limit=0"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?limit=6"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog?offset=-1"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.conditional-product",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m04.conditional-responses",
+   "titles": {
+    "en": "Conditional reading",
+    "pt-BR": "Leitura condicional",
+    "es": "Lectura condicional"
+   },
+   "task": {
+    "en": "Clients read the same product many times. Do not send again what they already have.",
+    "pt-BR": "Os clientes leem o mesmo produto muitas vezes. Não envie de novo o que eles já têm.",
+    "es": "Los clientes leen el mismo producto muchas veces. No envíes otra vez lo que ya tienen."
+   },
+   "requirements": [
+    {
+     "en": "`GET /catalog/{sku}` returns the complete product, or 404.",
+     "pt-BR": "`GET /catalog/{sku}` devolve o produto completo, ou 404.",
+     "es": "`GET /catalog/{sku}` devuelve el producto completo, o 404."
+    },
+    {
+     "en": "The header `ETag` is `\"{sku}-{priceCents}-{quantity}\"`, with the double quotes.",
+     "pt-BR": "O header `ETag` é `\"{sku}-{priceCents}-{quantity}\"`, com as aspas duplas.",
+     "es": "El header `ETag` es `\"{sku}-{priceCents}-{quantity}\"`, con las comillas dobles."
+    },
+    {
+     "en": "When `If-None-Match` has this value, the answer is 304, without a body and with the same `ETag`. The header can also have a list separated by commas, the prefix `W/`, or `*`.",
+     "pt-BR": "Quando `If-None-Match` tem esse valor, a resposta é 304, sem corpo e com o mesmo `ETag`. O header também pode ter uma lista separada por vírgulas, o prefixo `W/`, ou `*`.",
+     "es": "Cuando `If-None-Match` tiene ese valor, la respuesta es 304, sin cuerpo y con el mismo `ETag`. El header también puede tener una lista separada por comas, el prefijo `W/`, o `*`."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "product with ETag",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 1290,
+         "quantity": 120
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/XXX-999"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "the client has the current version",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001",
+        "headers": {
+         "If-None-Match": "\"CBL-001-1290-120\""
+        }
+       },
+       "expected": {
+        "status": 304,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "text": ""
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001",
+        "headers": {
+         "If-None-Match": "\"old\", \"CBL-001-1290-120\""
+        }
+       },
+       "expected": {
+        "status": 304,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "text": ""
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001",
+        "headers": {
+         "If-None-Match": "W/\"CBL-001-1290-120\""
+        }
+       },
+       "expected": {
+        "status": 304,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "text": ""
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001",
+        "headers": {
+         "If-None-Match": "*"
+        }
+       },
+       "expected": {
+        "status": 304,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "the client has another version",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/CBL-001",
+        "headers": {
+         "If-None-Match": "\"CBL-001-1290-119\""
+        }
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"CBL-001-1290-120\""
+        },
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 1290,
+         "quantity": 120
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/catalog/XXX-999",
+        "headers": {
+         "If-None-Match": "*"
+        }
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.protected-stock",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m06.api-keys-and-security-headers",
+   "titles": {
+    "en": "Protected change of stock",
+    "pt-BR": "Mudança de estoque protegida",
+    "es": "Cambio de stock protegido"
+   },
+   "task": {
+    "en": "Everyone can read the stock, but only the warehouse system can change it.",
+    "pt-BR": "Todos podem ler o estoque, mas só o sistema do depósito pode mudá-lo.",
+    "es": "Todos pueden leer el stock, pero solo el sistema del almacén puede cambiarlo."
+   },
+   "requirements": [
+    {
+     "en": "`GET /stock/{sku}` returns `sku` and `quantity`, or 404.",
+     "pt-BR": "`GET /stock/{sku}` devolve `sku` e `quantity`, ou 404.",
+     "es": "`GET /stock/{sku}` devuelve `sku` y `quantity`, o 404."
+    },
+    {
+     "en": "`PUT /stock/{sku}` receives `quantity`, zero or more, and returns the new stock, or 404.",
+     "pt-BR": "`PUT /stock/{sku}` recebe `quantity`, zero ou mais, e devolve o estoque novo, ou 404.",
+     "es": "`PUT /stock/{sku}` recibe `quantity`, cero o más, y devuelve el stock nuevo, o 404."
+    },
+    {
+     "en": "The change requires the header `X-API-Key` with the value of the environment variable `INVENTORY_API_KEY`, which the checker defines. Without the right key, the answer is 401 with `WWW-Authenticate: APIKey`.",
+     "pt-BR": "A mudança exige o header `X-API-Key` com o valor da variável de ambiente `INVENTORY_API_KEY`, que o verificador define. Sem a chave certa, a resposta é 401 com `WWW-Authenticate: APIKey`.",
+     "es": "El cambio exige el header `X-API-Key` con el valor de la variable de entorno `INVENTORY_API_KEY`, que el verificador define. Sin la clave correcta, la respuesta es 401 con `WWW-Authenticate: APIKey`."
+    },
+    {
+     "en": "The key is checked first: a client without it does not learn whether the product exists or the body is valid.",
+     "pt-BR": "A chave é conferida primeiro: um cliente sem ela não descobre se o produto existe ou se o corpo é válido.",
+     "es": "La clave se comprueba primero: un cliente sin ella no descubre si el producto existe o si el cuerpo es válido."
+    }
+   ],
+   "environment": {
+    "INVENTORY_API_KEY": "practice-only"
+   },
+   "scenarios": [
+    {
+     "name": "change with the key",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "headers": {
+         "X-API-Key": "practice-only"
+        },
+        "json": {
+         "quantity": 0
+        }
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 0
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "without the right key",
+     "steps": [
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "APIKey",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "headers": {
+         "X-API-Key": "other"
+        },
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "APIKey",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "headers": {
+         "X-API-Key": "chave-é"
+        },
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "APIKey",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "the key comes first",
+     "steps": [
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/XXX-999",
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "APIKey",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "json": {
+         "quantity": -1
+        }
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "APIKey",
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "errors with the key",
+     "steps": [
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/XXX-999",
+        "headers": {
+         "X-API-Key": "practice-only"
+        },
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/TOL-002",
+        "headers": {
+         "X-API-Key": "practice-only"
+        },
+        "json": {
+         "quantity": -1
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.partial-update",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m02.partial-updates",
+   "titles": {
+    "en": "Partial update",
+    "pt-BR": "Atualização parcial",
+    "es": "Actualización parcial"
+   },
+   "task": {
+    "en": "An editor changes the name or the price of a product without sending everything.",
+    "pt-BR": "Um editor muda o nome ou o preço de um produto sem enviar tudo.",
+    "es": "Un editor cambia el nombre o el precio de un producto sin enviar todo."
+   },
+   "requirements": [
+    {
+     "en": "`PATCH /drafts/{sku}` receives `name`, not empty, and `priceCents`, zero or more. Both are optional.",
+     "pt-BR": "`PATCH /drafts/{sku}` recebe `name`, não vazio, e `priceCents`, zero ou mais. Os dois são opcionais.",
+     "es": "`PATCH /drafts/{sku}` recibe `name`, no vacío, y `priceCents`, cero o más. Los dos son opcionales."
+    },
+    {
+     "en": "Only the fields that were sent change. The answer is the complete product, or 404.",
+     "pt-BR": "Só mudam os campos que foram enviados. A resposta é o produto completo, ou 404.",
+     "es": "Solo cambian los campos enviados. La respuesta es el producto completo, o 404."
+    },
+    {
+     "en": "`null` and any other field, such as `quantity`, are refused with 422, and nothing changes.",
+     "pt-BR": "`null` e qualquer outro campo, como `quantity`, são recusados com 422, e nada muda.",
+     "es": "`null` y cualquier otro campo, como `quantity`, se rechazan con 422, y nada cambia."
+    },
+    {
+     "en": "`GET /drafts/{sku}` returns the current product. `GET /products/{sku}` does not change.",
+     "pt-BR": "`GET /drafts/{sku}` devolve o produto atual. `GET /products/{sku}` não muda.",
+     "es": "`GET /drafts/{sku}` devuelve el producto actual. `GET /products/{sku}` no cambia."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "change one field at a time",
+     "steps": [
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "priceCents": 0
+        }
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 0,
+         "quantity": 120
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "name": "Cable"
+        }
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "Cable",
+         "category": "cables",
+         "priceCents": 0,
+         "quantity": 120
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/drafts/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "Cable",
+         "category": "cables",
+         "priceCents": 0,
+         "quantity": 120
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/products/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 1290,
+         "quantity": 120
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "empty change",
+     "steps": [
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {}
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 1290,
+         "quantity": 120
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "invalid changes",
+     "steps": [
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "name": null
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "name": ""
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "priceCents": -1
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "quantity": 5
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/CBL-001",
+        "json": {
+         "name": "Cable",
+         "quantity": 5
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/drafts/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": {
+         "id": 1,
+         "sku": "CBL-001",
+         "name": "USB-C cable 1 m",
+         "category": "cables",
+         "priceCents": 1290,
+         "quantity": 120
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "unknown product",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/drafts/CBL-002"
+       },
+       "expected": {
+        "status": 200
+       }
+      },
+      {
+       "request": {
+        "method": "PATCH",
+        "path": "/drafts/XXX-999",
+        "json": {
+         "name": "Cable"
+        }
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/drafts/XXX-999"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.idempotent-orders",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.transactions-and-integrity",
+   "titles": {
+    "en": "Orders without duplicates",
+    "pt-BR": "Pedidos sem duplicação",
+    "es": "Pedidos sin duplicados"
+   },
+   "task": {
+    "en": "A client that receives no answer sends the order again. The second attempt must not take the stock twice.",
+    "pt-BR": "Um cliente que não recebe resposta envia o pedido de novo. A segunda tentativa não pode tirar o estoque duas vezes.",
+    "es": "Un cliente que no recibe respuesta envía el pedido otra vez. El segundo intento no debe descontar el stock dos veces."
+   },
+   "requirements": [
+    {
+     "en": "`POST /orders` receives `sku` and `quantity`, one or more, and requires the header `Idempotency-Key`. The answer is 201 with `id`, `sku` and `quantity`. The first `id` is 1.",
+     "pt-BR": "`POST /orders` recebe `sku` e `quantity`, um ou mais, e exige o header `Idempotency-Key`. A resposta é 201 com `id`, `sku` e `quantity`. O primeiro `id` é 1.",
+     "es": "`POST /orders` recibe `sku` y `quantity`, uno o más, y exige el header `Idempotency-Key`. La respuesta es 201 con `id`, `sku` y `quantity`. El primer `id` es 1."
+    },
+    {
+     "en": "The same key with the same order returns the first answer again, with the header `Idempotent-Replayed: true`, and the stock does not change.",
+     "pt-BR": "A mesma chave com o mesmo pedido devolve a primeira resposta de novo, com o header `Idempotent-Replayed: true`, e o estoque não muda.",
+     "es": "La misma clave con el mismo pedido devuelve otra vez la primera respuesta, con el header `Idempotent-Replayed: true`, y el stock no cambia."
+    },
+    {
+     "en": "The same key with another order is answered with 409. A product that does not exist gives 404, and an order larger than the stock gives 409.",
+     "pt-BR": "A mesma chave com outro pedido é respondida com 409. Um produto que não existe dá 404, e um pedido maior que o estoque dá 409.",
+     "es": "La misma clave con otro pedido se responde con 409. Un producto que no existe da 404, y un pedido mayor que el stock da 409."
+    },
+    {
+     "en": "A refused order does not use the key. `GET /stock/{sku}` returns only the number of units.",
+     "pt-BR": "Um pedido recusado não usa a chave. `GET /stock/{sku}` devolve só o número de unidades.",
+     "es": "Un pedido rechazado no usa la clave. `GET /stock/{sku}` devuelve solo el número de unidades."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "repeated order",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 201,
+        "headers": {
+         "idempotent-replayed": null
+        },
+        "json": {
+         "id": 1,
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 201,
+        "headers": {
+         "idempotent-replayed": "true"
+        },
+        "json": {
+         "id": 1,
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "other key, other order",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 201
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "b"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 201,
+        "json": {
+         "id": 2,
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "same key, different order",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 201
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 409,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "refused orders",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 3
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 0
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 8
+        }
+       },
+       "expected": {
+        "status": 409,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "XXX-999",
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       },
+       "expected": {
+        "status": 201,
+        "json": {
+         "id": 1,
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-002"
+       },
+       "expected": {
+        "status": 200,
+        "json": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "repeated order after the stock ends",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       },
+       "expected": {
+        "status": 201
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+         "Idempotency-Key": "a"
+        },
+        "json": {
+         "sku": "TOL-002",
+         "quantity": 7
+        }
+       },
+       "expected": {
+        "status": 201,
+        "headers": {
+         "idempotent-replayed": "true"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.optimistic-locking",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.transactions-and-integrity",
+   "titles": {
+    "en": "Two people, one product",
+    "pt-BR": "Duas pessoas, um produto",
+    "es": "Dos personas, un producto"
+   },
+   "task": {
+    "en": "Two employees open the same product and save different counts. The second one must know that the stock changed.",
+    "pt-BR": "Dois funcionários abrem o mesmo produto e salvam contagens diferentes. O segundo precisa saber que o estoque mudou.",
+    "es": "Dos empleados abren el mismo producto y guardan conteos diferentes. El segundo debe saber que el stock cambió."
+   },
+   "requirements": [
+    {
+     "en": "`GET /stock/{sku}` returns `quantity` and an `ETag` with the version of the product. The first version is `\"1\"`, with the double quotes.",
+     "pt-BR": "`GET /stock/{sku}` devolve `quantity` e um `ETag` com a versão do produto. A primeira versão é `\"1\"`, com as aspas duplas.",
+     "es": "`GET /stock/{sku}` devuelve `quantity` y un `ETag` con la versión del producto. La primera versión es `\"1\"`, con las comillas dobles."
+    },
+    {
+     "en": "`PUT /stock/{sku}` receives `quantity`, zero or more, and the header `If-Match` with the version that was read. The answer has the new `quantity` and the new `ETag`.",
+     "pt-BR": "`PUT /stock/{sku}` recebe `quantity`, zero ou mais, e o header `If-Match` com a versão que foi lida. A resposta tem a nova `quantity` e o novo `ETag`.",
+     "es": "`PUT /stock/{sku}` recibe `quantity`, cero o más, y el header `If-Match` con la versión que se leyó. La respuesta tiene la nueva `quantity` y el nuevo `ETag`."
+    },
+    {
+     "en": "Without `If-Match`, the answer is 428. With another version, it is 412. In both cases, nothing changes.",
+     "pt-BR": "Sem `If-Match`, a resposta é 428. Com outra versão, é 412. Nos dois casos, nada muda.",
+     "es": "Sin `If-Match`, la respuesta es 428. Con otra versión, es 412. En los dos casos, nada cambia."
+    },
+    {
+     "en": "Each product has its own version. An unknown product gives 404.",
+     "pt-BR": "Cada produto tem a sua própria versão. Um produto desconhecido dá 404.",
+     "es": "Cada producto tiene su propia versión. Un producto desconocido da 404."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "two people save",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/STO-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"1\""
+        },
+        "json": {
+         "quantity": 300
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-001",
+        "headers": {
+         "If-Match": "\"1\""
+        },
+        "json": {
+         "quantity": 290
+        }
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"2\""
+        },
+        "json": {
+         "quantity": 290
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-001",
+        "headers": {
+         "If-Match": "\"1\""
+        },
+        "json": {
+         "quantity": 310
+        }
+       },
+       "expected": {
+        "status": 412,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/STO-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"2\""
+        },
+        "json": {
+         "quantity": 290
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-001",
+        "headers": {
+         "If-Match": "\"2\""
+        },
+        "json": {
+         "quantity": 310
+        }
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"3\""
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "without the version",
+     "steps": [
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-001",
+        "json": {
+         "quantity": 0
+        }
+       },
+       "expected": {
+        "status": 428,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/STO-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"1\""
+        },
+        "json": {
+         "quantity": 300
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "each product has its version",
+     "steps": [
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-001",
+        "headers": {
+         "If-Match": "\"1\""
+        },
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 200
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-002",
+        "headers": {
+         "If-Match": "\"1\""
+        },
+        "json": {
+         "quantity": 2
+        }
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "etag": "\"2\""
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/STO-002",
+        "headers": {
+         "If-Match": "\"2\""
+        },
+        "json": {
+         "quantity": -1
+        }
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "PUT",
+        "path": "/stock/XXX-999",
+        "headers": {
+         "If-Match": "\"1\""
+        },
+        "json": {
+         "quantity": 1
+        }
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.deprecated-price",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m09.deprecation",
+   "titles": {
+    "en": "Retire an old operation",
+    "pt-BR": "Aposentar uma operação antiga",
+    "es": "Retirar una operación antigua"
+   },
+   "task": {
+    "en": "Version 1 returns the price as a decimal number. Create version 2 and announce the end of the first one, without breaking its clients.",
+    "pt-BR": "A versão 1 devolve o preço como um número decimal. Crie a versão 2 e anuncie o fim da primeira, sem quebrar os seus clientes.",
+    "es": "La versión 1 devuelve el precio como un número decimal. Crea la versión 2 y anuncia el fin de la primera, sin romper a sus clientes."
+   },
+   "requirements": [
+    {
+     "en": "`GET /v1/prices/{sku}` returns `sku` and `price`, a number in units, such as 12.9.",
+     "pt-BR": "`GET /v1/prices/{sku}` devolve `sku` e `price`, um número em unidades, como 12.9.",
+     "es": "`GET /v1/prices/{sku}` devuelve `sku` y `price`, un número en unidades, como 12.9."
+    },
+    {
+     "en": "`GET /v2/prices/{sku}` returns `sku`, `priceCents` and `currency`, always `EUR`. In both versions, an unknown product gives 404.",
+     "pt-BR": "`GET /v2/prices/{sku}` devolve `sku`, `priceCents` e `currency`, sempre `EUR`. Nas duas versões, um produto desconhecido dá 404.",
+     "es": "`GET /v2/prices/{sku}` devuelve `sku`, `priceCents` y `currency`, siempre `EUR`. En las dos versiones, un producto desconocido da 404."
+    },
+    {
+     "en": "The 200 answers of version 1 have `Deprecation: @1767225600` (1 January 2026), `Sunset: Fri, 01 Jan 2027 00:00:00 GMT` and `Link: </v2/prices/{sku}>; rel=\"successor-version\"`, with the SKU of the request. Version 2 does not have these headers.",
+     "pt-BR": "As respostas 200 da versão 1 têm `Deprecation: @1767225600` (1º de janeiro de 2026), `Sunset: Fri, 01 Jan 2027 00:00:00 GMT` e `Link: </v2/prices/{sku}>; rel=\"successor-version\"`, com o SKU da requisição. A versão 2 não tem esses headers.",
+     "es": "Las respuestas 200 de la versión 1 tienen `Deprecation: @1767225600` (1 de enero de 2026), `Sunset: Fri, 01 Jan 2027 00:00:00 GMT` y `Link: </v2/prices/{sku}>; rel=\"successor-version\"`, con el SKU de la solicitud. La versión 2 no tiene estos headers."
+    },
+    {
+     "en": "In the OpenAPI document, only version 1 is marked as `deprecated`.",
+     "pt-BR": "No documento OpenAPI, só a versão 1 está marcada como `deprecated`.",
+     "es": "En el documento OpenAPI, solo la versión 1 está marcada como `deprecated`."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "version 1 still works",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/v1/prices/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "deprecation": "@1767225600",
+         "sunset": "Fri, 01 Jan 2027 00:00:00 GMT",
+         "link": "</v2/prices/CBL-001>; rel=\"successor-version\""
+        },
+        "json": {
+         "sku": "CBL-001",
+         "price": 12.9
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/v1/prices/XXX-999"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "version 2",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/v2/prices/CBL-001"
+       },
+       "expected": {
+        "status": 200,
+        "headers": {
+         "deprecation": null,
+         "sunset": null,
+         "link": null
+        },
+        "json": {
+         "sku": "CBL-001",
+         "priceCents": 1290,
+         "currency": "EUR"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/v2/prices/XXX-999"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "documentation",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/openapi.json"
+       },
+       "expected": {
+        "status": 200,
+        "jsonAt": {
+         "/paths/~1v1~1prices~1{sku}/get/deprecated": true,
+         "/paths/~1v2~1prices~1{sku}/get/deprecated": null
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "challenge.signed-webhook",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m06.security-fundamentals",
+   "titles": {
+    "en": "Signed webhook",
+    "pt-BR": "Webhook assinado",
+    "es": "Webhook firmado"
+   },
+   "task": {
+    "en": "The warehouse system sends a message when it counts the stock. Accept only messages that it signed.",
+    "pt-BR": "O sistema do depósito envia uma mensagem quando conta o estoque. Aceite só mensagens assinadas por ele.",
+    "es": "El sistema del almacén envía un mensaje cuando cuenta el stock. Acepta solo mensajes firmados por él."
+   },
+   "requirements": [
+    {
+     "en": "`POST /webhooks/stock` receives a JSON body with `sku` and `quantity`, zero or more, and changes the stock. The answer is 204, without a body.",
+     "pt-BR": "`POST /webhooks/stock` recebe um corpo JSON com `sku` e `quantity`, zero ou mais, e muda o estoque. A resposta é 204, sem corpo.",
+     "es": "`POST /webhooks/stock` recibe un cuerpo JSON con `sku` y `quantity`, cero o más, y cambia el stock. La respuesta es 204, sin cuerpo."
+    },
+    {
+     "en": "The header `X-Signature` is `sha256=` and the HMAC-SHA256 of the exact bytes of the body, in hexadecimal. The key is the environment variable `WEBHOOK_SECRET`, which the checker defines.",
+     "pt-BR": "O header `X-Signature` é `sha256=` e o HMAC-SHA256 dos bytes exatos do corpo, em hexadecimal. A chave é a variável de ambiente `WEBHOOK_SECRET`, que o verificador define.",
+     "es": "El header `X-Signature` es `sha256=` y el HMAC-SHA256 de los bytes exactos del cuerpo, en hexadecimal. La clave es la variable de entorno `WEBHOOK_SECRET`, que el verificador define."
+    },
+    {
+     "en": "A missing or wrong signature gives 401 with `WWW-Authenticate: Signature`, even when the body is not valid.",
+     "pt-BR": "Uma assinatura ausente ou errada dá 401 com `WWW-Authenticate: Signature`, mesmo quando o corpo não é válido.",
+     "es": "Una firma ausente o incorrecta da 401 con `WWW-Authenticate: Signature`, incluso cuando el cuerpo no es válido."
+    },
+    {
+     "en": "With the right signature, an invalid body gives 422 and an unknown product gives 404. `GET /stock/{sku}` returns only the number of units.",
+     "pt-BR": "Com a assinatura certa, um corpo inválido dá 422 e um produto desconhecido dá 404. `GET /stock/{sku}` devolve só o número de unidades.",
+     "es": "Con la firma correcta, un cuerpo inválido da 422 y un producto desconocido da 404. `GET /stock/{sku}` devuelve solo el número de unidades."
+    }
+   ],
+   "environment": {
+    "WEBHOOK_SECRET": "practice-only"
+   },
+   "scenarios": [
+    {
+     "name": "signed message",
+     "steps": [
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": 18
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=00603c54e26c1d7ffb815a412e17221e7543073f40c80ad433da73b9da254ae3"
+        },
+        "content": "{\"sku\": \"TOL-001\",  \"quantity\": 25}"
+       },
+       "expected": {
+        "status": 204,
+        "text": ""
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": 25
+       }
+      }
+     ]
+    },
+    {
+     "name": "without the right signature",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "content": "{\"sku\": \"TOL-001\",  \"quantity\": 25}"
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "Signature",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "00603c54e26c1d7ffb815a412e17221e7543073f40c80ad433da73b9da254ae3"
+        },
+        "content": "{\"sku\": \"TOL-001\",  \"quantity\": 25}"
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "Signature",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=00603c54e26c1d7ffb815a412e17221e7543073f40c80ad433da73b9da254ae3"
+        },
+        "content": "{\"sku\": \"TOL-001\",  \"quantity\": 99}"
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "Signature",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "content": "not JSON"
+       },
+       "expected": {
+        "status": 401,
+        "headers": {
+         "www-authenticate": "Signature",
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": 18
+       }
+      }
+     ]
+    },
+    {
+     "name": "signed, but invalid",
+     "steps": [
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=e5a0afebf7d3edbd67c1726c56f4bf3e6a0368a1ac30661507677223b491945d"
+        },
+        "content": "not JSON"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=fd410bfa49d52845816d25323a8ac5bb3adc58911b8f537cc368f3bc19d0705a"
+        },
+        "content": "{\"sku\": \"TOL-001\"}"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=8d69d63ca9b47b6cabf6c6bfdc3a7eedc329aeb5daff094a87f4cb730e18a002"
+        },
+        "content": "{\"sku\": \"TOL-001\", \"quantity\": -1}"
+       },
+       "expected": {
+        "status": 422,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "POST",
+        "path": "/webhooks/stock",
+        "headers": {
+         "X-Signature": "sha256=d76d50c1a97f727b7d2847cb63962a95397c0921762428c6e4d708f9facb2898"
+        },
+        "content": "{\"sku\": \"XXX-999\", \"quantity\": 1}"
+       },
+       "expected": {
+        "status": 404,
+        "headers": {
+         "content-type": "application/problem+json"
+        }
+       }
+      },
+      {
+       "request": {
+        "method": "GET",
+        "path": "/stock/TOL-001"
+       },
+       "expected": {
+        "status": 200,
+        "json": 18
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

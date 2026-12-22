@@ -12,15 +12,19 @@ Sin verificar: las opciones de `pytest.raises` y `create_engine`, que aceptan cu
 
 ## Criterios de aceptación
 
-- [ ] AC-13.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-13.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-13.03 · Exactamente 12 categorías del M11, 36 archivos localizados
-- [ ] AC-13.04 · 100 entradas, con el número aprobado en cada categoría
-- [ ] AC-13.05 · Páginas idénticas al resultado del catálogo
-- [ ] AC-13.06 · 106 IDs, rutas y dependencias preservados; 8 entradas planificadas
-- [ ] AC-13.07 · Todo ejemplo en Python ejecutado y todo comando de uvicorn leído
-- [ ] AC-13.08 · Los objetos y las opciones documentados existen en las versiones bloqueadas
-- [ ] AC-13.09 · Pruebas negativas del catálogo y del smoke
-- [ ] AC-13.10 · Checks obligatorios aprobados con logs reales
-- [ ] AC-13.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-13.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-13.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-13.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-13.03 · Exactamente 12 categorías del M11, 36 archivos localizados
+- [x] AC-13.04 · 100 entradas, con el número aprobado en cada categoría
+- [x] AC-13.05 · Páginas idénticas al resultado del catálogo
+- [x] AC-13.06 · 106 IDs, rutas y dependencias preservados; 8 entradas planificadas
+- [x] AC-13.07 · Todo ejemplo en Python ejecutado y todo comando de uvicorn leído
+- [x] AC-13.08 · Los objetos y las opciones documentados existen en las versiones bloqueadas
+- [x] AC-13.09 · Pruebas negativas del catálogo y del smoke
+- [x] AC-13.10 · Checks obligatorios aprobados con logs reales
+- [x] AC-13.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-13.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #15 (HEAD `36d780b`) pasó los checks obligatorios (run 51177978592, intento 1), el Codex Review del HEAD exacto tras un hallazgo corregido y la auditoría separada. Se fusionó por squash con autorización explícita como `9b31dafaea6c253cfc767c99befd5f6c29441bfa` (tree `f7066c81848923cfb5278604dcbcc0281337e4f1`). El CI posterior al merge pasó (run 51178841551, intento 1).

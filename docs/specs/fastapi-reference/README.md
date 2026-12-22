@@ -12,15 +12,19 @@ Not verified: the options of `pytest.raises` and `create_engine`, which accept a
 
 ## Acceptance criteria
 
-- [ ] AC-13.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-13.02 · Trilingual specification and evidence scope
-- [ ] AC-13.03 · Exactly 12 M11 categories, 36 localized files
-- [ ] AC-13.04 · 100 entries, with the approved number in each category
-- [ ] AC-13.05 · Pages identical to the output of the catalog
-- [ ] AC-13.06 · 106 IDs, paths and dependencies preserved; 8 entries planned
-- [ ] AC-13.07 · Every Python example executed and every uvicorn command read
-- [ ] AC-13.08 · Documented objects and options exist in the locked versions
-- [ ] AC-13.09 · Negative tests of the catalog and of the smoke
-- [ ] AC-13.10 · The required checks pass with actual logs
-- [ ] AC-13.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-13.12 · Authorized squash and post-merge closure
+- [x] AC-13.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-13.02 · Trilingual specification and evidence scope
+- [x] AC-13.03 · Exactly 12 M11 categories, 36 localized files
+- [x] AC-13.04 · 100 entries, with the approved number in each category
+- [x] AC-13.05 · Pages identical to the output of the catalog
+- [x] AC-13.06 · 106 IDs, paths and dependencies preserved; 8 entries planned
+- [x] AC-13.07 · Every Python example executed and every uvicorn command read
+- [x] AC-13.08 · Documented objects and options exist in the locked versions
+- [x] AC-13.09 · Negative tests of the catalog and of the smoke
+- [x] AC-13.10 · The required checks pass with actual logs
+- [x] AC-13.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-13.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #15 (HEAD `36d780b`) passed the required checks (run 51177978592, attempt 1), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `9b31dafaea6c253cfc767c99befd5f6c29441bfa` (tree `f7066c81848923cfb5278604dcbcc0281337e4f1`). Post-merge CI passed (run 51178841551, attempt 1).

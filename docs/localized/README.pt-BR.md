@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M11 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M11 e os quizzes e desafios do M12 estão publicados, e as entrevistas estão planejadas.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -141,6 +141,13 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M11 estão publ
 10. [Utilitários de teste](../../reference/testing-utilities/README.pt-BR.md)
 11. [Padrões do SQLAlchemy](../../reference/sqlalchemy-patterns/README.pt-BR.md)
 12. [Opções do uvicorn](../../reference/uvicorn-options/README.pt-BR.md)
+
+## M12 · Prática e entrevistas técnicas
+
+1. [Quiz Junior](../../quizzes/junior/README.pt-BR.md)
+2. [Quiz Mid-level](../../quizzes/mid/README.pt-BR.md)
+3. [Quiz Senior](../../quizzes/senior/README.pt-BR.md)
+4. [Desafios](../../challenges/README.pt-BR.md)
 
 ## Projeto
 

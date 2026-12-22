@@ -25,7 +25,7 @@ Uma entrada semântica tem três caminhos reservados; idiomas e variantes de pla
 
 ## 4. Avaliação
 
-O inventário Standard tem quizzes 12/12/12, desafios 4/4/4, perguntas técnicas 8/8/8, projetos 3/3/2 e mocks 1/1/1 de 30/45/60 minutos, na ordem Junior/Mid-level/Senior. São 75 registros de avaliação mais oito projetos, separados das oito entradas de navegação da avaliação. Os desafios serão conferidos por testes fixos que comparam status, headers selecionados e corpos JSON contra o Inventory Service. Os bancos de questões e as rubricas chegam em sprints futuras.
+O inventário Standard tem quizzes 12/12/12, desafios 4/4/4, perguntas técnicas 8/8/8, projetos 3/3/2 e mocks 1/1/1 de 30/45/60 minutos, na ordem Junior/Mid-level/Senior. São 75 registros de avaliação mais oito projetos, separados das oito entradas de navegação da avaliação. Desde a Sprint 14, `quizzes/bank.json` e `challenges/catalog.json` são as fontes canônicas, e as páginas são geradas deles. Os IDs são `quiz.semantic-slug` e `challenge.semantic-slug`; o nível, a dificuldade e a lição relacionada são campos separados. Uma questão tem quatro opções, uma resposta e, quando a resposta pode ser executada, a sua evidência em `check`. Um desafio tem cenários fixos que comparam status, headers selecionados e corpos JSON de uma aplicação que estende o Inventory Service. As rubricas chegam em sprints futuras.
 
 ## 5. Inventory Service
 
