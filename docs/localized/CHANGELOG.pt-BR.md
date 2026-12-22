@@ -4,6 +4,7 @@
 
 ## Não lançado
 
+- Candidato da Sprint 05: sete lições do M03 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência muda.
 - Candidato da Sprint 04: nove lições do M02 em três idiomas (27 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência muda.
 - Candidato da Sprint 03: oito lições do M01 em três idiomas (24 arquivos), com pastas de exemplos, start e solution e casos fixos; um smoke de lições único para todos os módulos a partir do M01.
 - Sprint 02 mergeada (`421aa35`).

@@ -7,7 +7,7 @@
 - 02 · Getting Started & Environment: completed ([spec](specs/getting-started/README.md))
 - 03 · Path Operations & Routing: in progress ([spec](specs/path-operations/README.md))
 - 04 · Pydantic Models & Validation: in progress ([spec](specs/pydantic-models/README.md))
-- 05 · Dependencies & App Structure: planned
+- 05 · Dependencies & App Structure: in progress ([spec](specs/dependencies-structure/README.md))
 - 06 · Errors & Responses: planned
 - 07 · Persistence, ORM & Migrations: planned
 - 08 · Authentication, Authorization & Security: planned
