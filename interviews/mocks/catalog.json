@@ -496,8 +496,9 @@
       "    asyncio.get_running_loop()  # It fails when the call is not in the event loop.",
       "    calls.append(order)",
       "    if len(calls) == 1:  # Another customer buys 4 units during the first payment.",
-      "        with engine.connect() as connection:",
+      "        with engine.begin() as connection:",
       "            connection.execute(text(\"UPDATE product SET quantity = quantity - 4\"))",
+      "        events.append(stock())",
       "    return len(calls)",
       "",
       "",
@@ -512,9 +513,10 @@
      "check": [
       "order = {\"sku\": \"CBL-001\", \"quantity\": 1}",
       "assert client.post(\"/orders\", json=order).status_code == 201",
-      "assert stock() == 9  # The right number is 5.",
+      "assert events == [6, 1]  # The other sale was saved, and then the invoice was sent.",
+      "assert stock() == 9  # The right number is 5: the other sale was lost.",
       "assert client.post(\"/orders\", json=order).status_code == 201  # The client repeats the request.",
-      "assert (len(calls), events) == (2, [1, 2])",
+      "assert (len(calls), events) == (2, [6, 1, 2])",
       "assert client.post(\"/orders\", json={**order, \"sku\": \"XXX-999\"}).status_code == 500",
       "engine.dispose()"
      ]

@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts import assessment_smoke as smoke
 from scripts import challenge
 from scripts.assessment_pages import ROOT, load, slug
+from scripts.interview_pages import load as load_interviews
 
 
 class ChallengeTests(unittest.TestCase):
@@ -56,6 +57,23 @@ class ChallengeTests(unittest.TestCase):
         record = next(record for record in self.questions if "check" in record)
         self.assertEqual(smoke.question_errors(record), [])
         self.assertEqual(len(smoke.question_errors({**record, "check": ["assert False"]})), 1)
+
+    def test_evidence_of_a_review_depends_on_the_defect(self):
+        repairs = {
+            "mock.junior": [('return {"error": "not found"}', "raise HTTPException(404)")],
+            "mock.mid": [("LIKE '%{q}%'\"))", 'LIKE :q"), {"q": f"%{q}%"})')],
+            "mock.senior": [("quantity = :quantity", "quantity = quantity - :quantity"),
+                            ("quantity - order.quantity", "order.quantity")],
+        }
+        for mock in load_interviews()[1]:
+            review = {**next(part for part in mock["parts"] if "code" in part), "id": mock["id"]}
+            code = "\n".join(review["code"])
+            for defect, repair in repairs.pop(mock["id"]):
+                self.assertIn(defect, code)
+                code = code.replace(defect, repair)
+            with self.subTest(mock=mock["id"]):
+                self.assertEqual(smoke.question_errors(review), [])
+                self.assertEqual(len(smoke.question_errors({**review, "code": code.split("\n")})), 1)
 
     def test_start_that_passes_is_an_error(self):
         name = "price-list"
