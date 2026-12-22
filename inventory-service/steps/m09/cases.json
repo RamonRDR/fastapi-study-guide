@@ -1,0 +1,219 @@
+{
+  "openapi-generation": [
+    {
+      "server": "python -m uvicorn generation:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl \"http://127.0.0.1:8000/stock/CBL-001?reserve=20\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":100}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/explained",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"openapi\":\"3.1.0\",\"paths\":[\"/stock/{sku}\"],\"operationId\":\"read_stock_stock__sku__get\",\"description\":\"Units available after the reserve.\",\"parameters\":[{\"name\":\"sku\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\",\"pattern\":\"^[A-Z]{3}-[0-9]{3}$\",\"title\":\"Sku\"}},{\"name\":\"reserve\",\"in\":\"query\",\"required\":false,\"schema\":{\"type\":\"integer\",\"minimum\":0,\"default\":0,\"title\":\"Reserve\"}}],\"responses\":[\"200\",\"422\"],\"response_model\":{\"$ref\":\"#/components/schemas/StockOut\"},\"StockOut\":{\"properties\":{\"sku\":{\"type\":\"string\",\"title\":\"Sku\"},\"quantity\":{\"type\":\"integer\",\"minimum\":0.0,\"title\":\"Quantity\",\"description\":\"Units on the shelf.\"}},\"type\":\"object\",\"required\":[\"sku\",\"quantity\"],\"title\":\"StockOut\"}}"
+        }
+      ]
+    }
+  ],
+  "documenting-operations": [
+    {
+      "server": "python -m uvicorn documenting:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/XXX-999",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/documented",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"tags\":[\"products\"],\"summary\":\"Read one product\",\"description\":\"Read the public data of a product.\\n\\nThe supplier cost is **not** part of the answer.\",\"responses\":{\"200\":\"The product.\",\"404\":\"There is no product with this SKU.\",\"422\":\"Validation Error\"}}"
+        }
+      ]
+    }
+  ],
+  "customizing-openapi": [
+    {
+      "server": "python -m uvicorn customizing:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/openapi.json",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Inventory API\",\"summary\":\"Stock of a fictional store.\",\"license\":{\"name\":\"MIT\",\"identifier\":\"MIT\"},\"version\":\"2.1.0\",\"x-audience\":\"internal\"},\"servers\":[{\"url\":\"http://127.0.0.1:8000\",\"description\":\"Local practice\"}],\"paths\":{\"/stock\":{\"get\":{\"summary\":\"Read Stock\",\"operationId\":\"read_stock\",\"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"application/json\":{\"schema\":{\"additionalProperties\":{\"type\":\"integer\"},\"type\":\"object\",\"title\":\"Response Read Stock\"}}}}}}}}}"
+        }
+      ]
+    }
+  ],
+  "contract-review": [
+    {
+      "server": "python -m uvicorn contract_review:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/review",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"breaking\":[\"DELETE /products: operation removed\",\"GET /products: field price removed\",\"GET /products: parameter warehouse is now required\"],\"compatible\":[\"GET /products: field currency added\",\"GET /products: field price_cents added\",\"GET /products: optional parameter offset added\",\"GET /warehouses: operation added\"]}"
+        }
+      ]
+    }
+  ],
+  "versioning-strategies": [
+    {
+      "server": "python -m uvicorn versioning:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/v1/product",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/v2/product",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/by-header -H \"X-API-Version: 2\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "vary": "X-API-Version"
+          },
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-header",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/by-media-type -H \"Accept: application/vnd.inventory.v2+json\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v2+json",
+          "headers": {
+            "vary": "Accept"
+          },
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: application/vnd.inventory.v1+json;q=0.5, application/vnd.inventory.v2+json\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v2+json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: application/*\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v1+json",
+          "body": "{\"sku\":\"CBL-001\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: */*, application/vnd.inventory.v1+json;q=0\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v2+json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/by-media-type -H \"Accept: application/vnd.inventory.v3+json\"",
+          "status": 406,
+          "type": "application/json",
+          "body": "{\"detail\":{\"supported\":[\"application/vnd.inventory.v1+json\",\"application/vnd.inventory.v2+json\"]}}"
+        }
+      ]
+    }
+  ],
+  "deprecation": [
+    {
+      "server": "python -m uvicorn deprecation:app --app-dir inventory-service/steps/m09/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/v1/product",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "deprecation": "@1896048000",
+            "sunset": "Wed, 31 Jul 2030 00:00:00 GMT",
+            "link": "</v2/product>; rel=\"successor-version\""
+          },
+          "body": "{\"sku\":\"CBL-001\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/v2/product",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/v0/product",
+          "status": 410,
+          "type": "application/json",
+          "body": "{\"detail\":\"Version 0 was removed. Use /v2/product.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/deprecated-operations",
+          "status": 200,
+          "type": "application/json",
+          "body": "[\"/v1/product\"]"
+        }
+      ]
+    }
+  ],
+  "graphql-and-websockets": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m09/examples/test_stock_socket.py",
+          "output": ".... [100%]\n4 passed"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m09/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "deprecation": "@1896048000",
+            "sunset": "Wed, 31 Jul 2030 00:00:00 GMT",
+            "link": "</v2/products>; rel=\"successor-version\""
+          },
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/v2/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/v2/products/XXX-999",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/contract-summary",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"GET /health\":\"health\",\"GET /products\":\"list_products_v1 (deprecated)\",\"GET /products/{sku}\":\"read_product_v1 (deprecated)\",\"GET /v2/products\":\"list_products\",\"GET /v2/products/{sku}\":\"read_product\"}"
+        }
+      ]
+    }
+  ]
+}
