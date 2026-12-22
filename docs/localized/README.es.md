@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 y M01 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M02 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -29,6 +29,18 @@ Estado: en desarrollo. Aún sin release; los módulos M00 y M01 están publicado
 6. [Elegir códigos de estado](../../modules/m01/status-codes/README.es.md)
 7. [Leer headers y cookies](../../modules/m01/headers-and-cookies/README.es.md)
 8. [Orden de rutas, conflictos y semántica de los métodos](../../modules/m01/route-order-and-methods/README.es.md)
+
+## M02 · Modelos Pydantic y validación
+
+1. [Modelos de Pydantic v2](../../modules/m02/pydantic-basics/README.es.md)
+2. [Tipos de campo y restricciones](../../modules/m02/field-types-and-constraints/README.es.md)
+3. [Modelos anidados y colecciones](../../modules/m02/nested-models/README.es.md)
+4. [Validadores de campo y de modelo](../../modules/m02/validators/README.es.md)
+5. [Modelos separados de entrada y salida](../../modules/m02/input-output-models/README.es.md)
+6. [Filtrar la salida con response_model](../../modules/m02/response-model/README.es.md)
+7. [Leer errores de validación (422)](../../modules/m02/validation-errors/README.es.md)
+8. [Serialización, alias y modo JSON](../../modules/m02/serialization/README.es.md)
+9. [Actualizaciones parciales con PATCH](../../modules/m02/partial-updates/README.es.md)
 
 ## Proyecto
 

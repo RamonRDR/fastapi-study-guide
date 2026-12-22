@@ -34,7 +34,8 @@ def required_groups():
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README",
          "docs/specs/getting-started/README",
-         "docs/specs/path-operations/README"] + [
+         "docs/specs/path-operations/README",
+         "docs/specs/pydantic-models/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]

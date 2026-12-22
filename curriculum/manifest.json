@@ -639,7 +639,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/pydantic-basics/README.md",
             "pt-BR": "modules/m02/pydantic-basics/README.pt-BR.md",
@@ -672,7 +672,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/field-types-and-constraints/README.md",
             "pt-BR": "modules/m02/field-types-and-constraints/README.pt-BR.md",
@@ -705,7 +705,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/nested-models/README.md",
             "pt-BR": "modules/m02/nested-models/README.pt-BR.md",
@@ -738,7 +738,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/validators/README.md",
             "pt-BR": "modules/m02/validators/README.pt-BR.md",
@@ -771,7 +771,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/input-output-models/README.md",
             "pt-BR": "modules/m02/input-output-models/README.pt-BR.md",
@@ -804,7 +804,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/response-model/README.md",
             "pt-BR": "modules/m02/response-model/README.pt-BR.md",
@@ -837,7 +837,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/validation-errors/README.md",
             "pt-BR": "modules/m02/validation-errors/README.pt-BR.md",
@@ -870,7 +870,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/serialization/README.md",
             "pt-BR": "modules/m02/serialization/README.pt-BR.md",
@@ -903,7 +903,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/partial-updates/README.md",
             "pt-BR": "modules/m02/partial-updates/README.pt-BR.md",
