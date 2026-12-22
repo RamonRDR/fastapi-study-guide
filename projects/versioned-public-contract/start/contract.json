@@ -1,0 +1,26 @@
+{
+  "GET /v1/products": {
+    "operationId": "list_products_v1",
+    "deprecated": true,
+    "statuses": ["200"],
+    "fields": ["available", "name", "price", "sku"]
+  },
+  "GET /v1/products/{sku}": {
+    "operationId": "read_product_v1",
+    "deprecated": true,
+    "statuses": ["200", "404", "422"],
+    "fields": ["available", "name", "price", "sku"]
+  },
+  "GET /v2/products": {
+    "operationId": "list_products",
+    "deprecated": false,
+    "statuses": ["200", "422"],
+    "fields": ["items", "total"]
+  },
+  "GET /v2/products/{sku}": {
+    "operationId": "read_product",
+    "deprecated": false,
+    "statuses": ["200", "404", "422"],
+    "fields": ["name", "price", "quantity", "sku"]
+  }
+}

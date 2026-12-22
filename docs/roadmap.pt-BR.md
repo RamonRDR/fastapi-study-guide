@@ -14,7 +14,7 @@
 - 09 · Testes de aplicações FastAPI: concluída ([especificação](specs/testing-applications/README.pt-BR.md))
 - 10 · Async, tarefas em segundo plano e desempenho: concluída ([especificação](specs/async-performance/README.pt-BR.md))
 - 11 · OpenAPI, contratos e versionamento: em andamento ([especificação](specs/openapi-versioning/README.pt-BR.md))
-- 12 · Projetos práticos: planejada
+- 12 · Projetos práticos: em andamento ([especificação](specs/practical-projects/README.pt-BR.md))
 - 13 · Referência do FastAPI: planejada
 - 14 · Quizzes e desafios: planejada
 - 15 · Entrevistas técnicas: planejada

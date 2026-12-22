@@ -91,3 +91,6 @@ jobs:
         env:
           LESSON_SMOKE_REQUIRE_CURL: '1'
         run: '"$PY" -m scripts.lesson_smoke'
+      - name: Practical projects (fixed tests on start and solution)
+        shell: bash
+        run: '"$PY" -m scripts.project_smoke'

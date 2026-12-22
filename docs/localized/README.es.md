@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M09 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M10 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -115,6 +115,17 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M09 están publicado
 5. [Estrategias de versionado de API](../../modules/m09/versioning-strategies/README.es.md)
 6. [Deprecación y sunset](../../modules/m09/deprecation/README.es.md)
 7. [GraphQL y WebSockets en resumen](../../modules/m09/graphql-and-websockets/README.es.md)
+
+## M10 · Proyectos prácticos
+
+1. [Inventory CRUD API](../../projects/inventory-crud-api/README.es.md) · Junior
+2. [Validation & Error Contract](../../projects/validation-error-contract/README.es.md) · Junior
+3. [Persistent Catalog with SQLite](../../projects/persistent-catalog-sqlite/README.es.md) · Junior
+4. [Authenticated Inventory](../../projects/authenticated-inventory/README.es.md) · Semi-senior
+5. [Migrations & Data Evolution](../../projects/migrations-data-evolution/README.es.md) · Semi-senior
+6. [Tested Service Layer](../../projects/tested-service-layer/README.es.md) · Semi-senior
+7. [Versioned Public Contract](../../projects/versioned-public-contract/README.es.md) · Senior
+8. [Production Readiness Review](../../projects/production-readiness-review/README.es.md) · Senior
 
 ## Proyecto
 
