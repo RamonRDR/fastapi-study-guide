@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 14: 36 preguntas de quiz con corrección determinista y 12 desafíos comprobados con casos fijos, en tres idiomas; ninguna dependencia nueva.
+- Sprint 13 fusionado (`9b31daf`).
 - Candidato del Sprint 13: la referencia de FastAPI del M11, con 100 entradas en 12 categorías y tres idiomas (36 archivos), generada de un solo catálogo, con ejemplos ejecutados; ninguna dependencia nueva.
 - Sprint 12 fusionado (`6644b47`).
 - Candidato del Sprint 12: ocho proyectos prácticos del M10 en tres idiomas (24 archivos), con carpetas start y solution, pruebas fijas, rúbricas y un smoke de proyectos; ninguna dependencia nueva.

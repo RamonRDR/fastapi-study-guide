@@ -44,7 +44,8 @@ def required_groups():
          "docs/specs/async-performance/README",
          "docs/specs/openapi-versioning/README",
          "docs/specs/practical-projects/README",
-         "docs/specs/fastapi-reference/README"] + [
+         "docs/specs/fastapi-reference/README",
+         "docs/specs/quizzes-and-challenges/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
@@ -57,6 +58,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/inventory_service_smoke.py", "scripts/m00_smoke.py", "scripts/lesson_smoke.py",
                   "scripts/project_smoke.py", "projects/cases.json",
                   "scripts/reference_pages.py", "scripts/reference_smoke.py", "reference/catalog.json",
+                  "scripts/assessment_pages.py", "scripts/quiz.py", "scripts/challenge.py", "scripts/assessment_smoke.py",
+                  "quizzes/bank.json", "challenges/catalog.json",
                   "inventory-service/app/main.py",
                   "inventory-service/data/inventory.json", "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json",

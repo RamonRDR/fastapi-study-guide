@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 14 candidate: 36 quiz questions with deterministic grading and 12 challenges checked by fixed cases, in three languages; no new dependency.
+- Sprint 13 merged (`9b31daf`).
 - Sprint 13 candidate: the M11 FastAPI reference, 100 entries in 12 categories and three languages (36 files), generated from one catalog, with executed examples; no new dependency.
 - Sprint 12 merged (`6644b47`).
 - Sprint 12 candidate: eight M10 practical projects in three languages (24 files), with start and solution folders, fixed tests, rubrics and a project smoke; no new dependency.

@@ -15,8 +15,8 @@
 - 10 · Async, Background Tasks & Performance: completed ([spec](specs/async-performance/README.md))
 - 11 · OpenAPI, Contracts & Versioning: completed ([spec](specs/openapi-versioning/README.md))
 - 12 · Practical Projects: completed ([spec](specs/practical-projects/README.md))
-- 13 · FastAPI Reference: in progress ([spec](specs/fastapi-reference/README.md))
-- 14 · Quizzes & Challenges: planned
+- 13 · FastAPI Reference: completed ([spec](specs/fastapi-reference/README.md))
+- 14 · Quizzes & Challenges: in progress ([spec](specs/quizzes-and-challenges/README.md))
 - 15 · Technical Interviews: planned
 - 16 · Mock Interviews: planned
 - 17 · Learning Hub Foundation: planned
