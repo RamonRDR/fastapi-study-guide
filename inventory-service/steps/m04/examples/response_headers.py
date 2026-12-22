@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Response, status
+from fastapi import FastAPI, HTTPException, Response, status
 
 app = FastAPI(title="Response headers")
 products = {1: "USB-C cable 1 m"}
@@ -6,6 +6,8 @@ products = {1: "USB-C cable 1 m"}
 
 @app.get("/products/{product_id}")
 def read_product(product_id: int, response: Response):
+    if product_id not in products:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Product not found.")
     response.headers["Cache-Control"] = "private, max-age=60"
     return {"id": product_id, "name": products[product_id]}
 

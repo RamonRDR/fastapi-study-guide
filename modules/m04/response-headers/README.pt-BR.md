@@ -25,7 +25,7 @@ Cache, o endereço de um produto criado e um cookie:
 O exemplo é o arquivo `inventory-service/steps/m04/examples/response_headers.py`:
 
 ```python
-from fastapi import FastAPI, Response, status
+from fastapi import FastAPI, HTTPException, Response, status
 
 app = FastAPI(title="Response headers")
 products = {1: "USB-C cable 1 m"}
@@ -33,6 +33,8 @@ products = {1: "USB-C cable 1 m"}
 
 @app.get("/products/{product_id}")
 def read_product(product_id: int, response: Response):
+    if product_id not in products:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Product not found.")
     response.headers["Cache-Control"] = "private, max-age=60"
     return {"id": product_id, "name": products[product_id]}
 
@@ -64,6 +66,7 @@ curl -i http://127.0.0.1:8000/products/1
 curl -i -X POST "http://127.0.0.1:8000/products?name=HDMI%20cable"
 curl http://127.0.0.1:8000/products/2
 curl -i http://127.0.0.1:8000/theme
+curl -i http://127.0.0.1:8000/products/9
 ```
 
 ## Resultados esperados
@@ -85,9 +88,12 @@ location: /products/2
 200 application/json
 set-cookie: theme=dark; HttpOnly; Max-Age=3600; Path=/; SameSite=lax
 {"theme":"dark"}
+
+404 application/json
+{"detail":"Product not found."}
 ```
 
-O valor em `location` funciona: a requisição seguinte o usou e encontrou o produto. O cookie veio com HttpOnly, validade de uma hora e SameSite.
+O valor em `location` funciona: a requisição seguinte o usou e encontrou o produto. O cookie veio com HttpOnly, validade de uma hora e SameSite. Um produto desconhecido recebe 404.
 
 ## Erros comuns
 
