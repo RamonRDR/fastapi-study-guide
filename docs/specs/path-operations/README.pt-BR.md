@@ -12,15 +12,19 @@ Não verificados: as respostas de quem estuda às atividades guiadas, exceto pel
 
 ## Critérios de aceite
 
-- [ ] AC-03.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-03.02 · Especificação trilíngue e escopo da evidência
-- [ ] AC-03.03 · Exatamente oito lições do M01, 24 arquivos localizados
-- [ ] AC-03.04 · Estrutura controlada de lição e navegação validadas
-- [ ] AC-03.05 · 106 IDs, caminhos e dependências preservados; 90 entradas planejadas
-- [ ] AC-03.06 · Comandos, código e respostas publicados correspondem aos casos fixos
-- [ ] AC-03.07 · Pastas examples, start e solution separadas e coerentes com as lições
-- [ ] AC-03.08 · Prática só em loopback, com dados fictícios e sem credenciais reais
-- [ ] AC-03.09 · Testes negativos do smoke, do parser e da publicação
-- [ ] AC-03.10 · Seis checks obrigatórios aprovados com logs reais
-- [ ] AC-03.11 · Codex Review no HEAD exato e auditoria separada
-- [ ] AC-03.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-03.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-03.02 · Especificação trilíngue e escopo da evidência
+- [x] AC-03.03 · Exatamente oito lições do M01, 24 arquivos localizados
+- [x] AC-03.04 · Estrutura controlada de lição e navegação validadas
+- [x] AC-03.05 · 106 IDs, caminhos e dependências preservados; 90 entradas planejadas
+- [x] AC-03.06 · Comandos, código e respostas publicados correspondem aos casos fixos
+- [x] AC-03.07 · Pastas examples, start e solution separadas e coerentes com as lições
+- [x] AC-03.08 · Prática só em loopback, com dados fictícios e sem credenciais reais
+- [x] AC-03.09 · Testes negativos do smoke, do parser e da publicação
+- [x] AC-03.10 · Seis checks obrigatórios aprovados com logs reais
+- [x] AC-03.11 · Codex Review no HEAD exato e auditoria separada
+- [x] AC-03.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #4 (HEAD `83be6ad`) passou nos seis checks obrigatórios (run 50951944661, tentativa 1), no Codex Review do HEAD exato depois de um achado corrigido e na auditoria separada. Foi mergeado por squash com autorização explícita como `b95bb35208c47dacf42fef5b180b7b67c253259b` (tree `1da4ebca39da2b8b6ef4aa7d22314be3804f0d20`). O CI pós-merge passou (run 51031775166, tentativa 1).
