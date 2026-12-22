@@ -1,0 +1,30 @@
+# Sprint 17 · Fundação do Learning Hub
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Escopo: o lado do guia na integração com o Learning Hub, e nada mais. Esta sprint adiciona `schemas/revision-lock.schema.json` (lock 1.0.0), um lock de referência em `tests/fixtures/learning-hub/reference-lock.json`, o consumidor somente leitura `scripts/learning_hub_consumer.py` com seus testes, um passo de CI e o [contrato de integração](integration-contract.pt-BR.md). O desenho é o mesmo do HTTP & API Study Guide, que o Learning Hub já usa. Não há dependência nova nem mudança no currículo. O registro do Learning Hub, os outros guias e o site não mudam, e nada é lançado: a integração depois da release precisa de aprovação separada.
+
+## Conteúdo fixado
+
+O lock de referência aponta para a `main` depois da Sprint 16: commit `211588b9790a5e4eee51541c0ffa5005cad4b45a`, tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`, 748 arquivos regulares e 3.111.558 bytes, com 13 módulos e 106 entradas publicadas. Ele trava os IDs de blob do Git de oito arquivos de dados, o manifesto 0.1.0 e o contrato 0.1.0 do Inventory Service. É um dado para testes e CI, não um lock ativo de um site, e não aponta para o commit que o adiciona.
+
+## Escopo da evidência
+
+Os testes montam repositórios descartáveis com comandos do Git e provam cada rejeição: formato e versões do lock, revisões ausentes e misturadas, symlinks, submódulos e arquivos executáveis, nomes inseguros e colisões, arquivos travados alterados e ausentes, bytes corrompidos, e limites de arquivos, bytes, tamanho e tempo. Com o guia real fixado, eles mudam um arquivo por vez (uma lição, uma página de referência, uma página de quiz, uma página de mock, um banco de questões, o status do guia e uma entrada ainda planejada) e exigem uma rejeição. Também conferem que o repositório não muda, que não sobra nenhuma pasta temporária, e um rollback local: um candidato quebrado mantém o lock atual, um candidato válido só é escolhido depois de passar, e a volta dá o mesmo inventário. O CI baixa o histórico completo e falha se o commit fixado não estiver lá.
+
+Foram testadas 22 mutações, cada uma desligando uma verificação: um teste percebe 20 delas. As outras duas são segundas barreiras: outra verificação para o mesmo caso antes ou logo depois. Não verificados: a assinatura dos commits, porque um ID do Git não é uma assinatura; programas hostis que mudem a pasta temporária ao mesmo tempo; a qualidade dos textos, que pessoas revisam; e a integração real no Learning Hub.
+
+## Critérios de aceite
+
+- [ ] AC-17.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [ ] AC-17.02 · Especificação trilíngue e contrato de integração 1.0.0
+- [ ] AC-17.03 · Schema do lock 1.0.0 com formato estrito, versões exatas e oito arquivos travados
+- [ ] AC-17.04 · Lock de referência com o commit aprovado depois da Sprint 16, não ativo e sem apontar para si mesmo
+- [ ] AC-17.05 · Só ferramentas confiáveis; o conteúdo do snapshot nunca é baixado como cópia de trabalho, importado ou executado
+- [ ] AC-17.06 · Objetos do Git por ID completo, sem objetos de substituição, busca tardia ou rede
+- [ ] AC-17.07 · Só arquivos regulares em caminhos seguros, com limites de arquivos, bytes, tamanho e tempo
+- [ ] AC-17.08 · Pasta temporária privada e descartável, inventário exato e repositório inalterado
+- [ ] AC-17.09 · Verificações de currículo, referência, avaliação e entrevistas nos bytes copiados
+- [ ] AC-17.10 · Caso real positivo, casos negativos e rollback local
+- [ ] AC-17.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
+- [ ] AC-17.12 · Squash autorizado e encerramento pós-merge, sem mudança no registro, em outro guia, no site ou em uma release

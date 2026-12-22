@@ -29,6 +29,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history, so the commit named by the Learning Hub reference lock is present.
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -47,7 +49,11 @@ jobs:
         run: python -m scripts.assessment_pages
       - name: Interview pages match the catalogs (standard library only)
         run: python -m scripts.interview_pages
+      - name: Learning Hub reference lock (offline, read-only)
+        run: python -m scripts.learning_hub_consumer --repository . --lock tests/fixtures/learning-hub/reference-lock.json
       - name: Unit tests (standard library only)
+        env:
+          LEARNING_HUB_REQUIRE_PIN: '1'
         run: python -m unittest discover -s tests -v
 
   fastapi-smoke:

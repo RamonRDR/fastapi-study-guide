@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 17: contrato de integración con el Learning Hub 1.0.0, schema del lock de revisión, un consumidor de solo lectura que comprueba un commit fijado sin ejecutarlo, y pruebas locales de rollback; sin cambios en el currículo y ninguna dependencia nueva.
+- Sprint 16 fusionado (`211588b`).
 - Candidato del Sprint 16: tres entrevistas simuladas de 30, 45 y 60 minutos con cronogramas, revisiones de código y rúbricas, en tres idiomas; las 106 entradas planificadas están publicadas; ninguna dependencia nueva.
 - Sprint 15 fusionado (`d2702b1`).
 - Candidato del Sprint 15: 24 preguntas de entrevista técnica con respuestas de ejemplo, rúbricas para autoevaluación y preguntas de seguimiento, en tres idiomas; ninguna dependencia nueva.

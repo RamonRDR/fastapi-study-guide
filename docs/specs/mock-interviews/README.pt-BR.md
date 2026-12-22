@@ -12,15 +12,19 @@ Não verificados: os defeitos que os critérios explicam, mas o código não exe
 
 ## Critérios de aceite
 
-- [ ] AC-16.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-16.02 · Especificação trilíngue e escopo da evidência
-- [ ] AC-16.03 · Exatamente três mocks, 9 arquivos localizados
-- [ ] AC-16.04 · 30, 45 e 60 minutos, iguais à soma das partes
-- [ ] AC-16.05 · Perguntas do banco com o nível de cada mock
-- [ ] AC-16.06 · 106 IDs, caminhos e dependências preservados; nenhuma entrada planejada
-- [ ] AC-16.07 · Critérios separados das tarefas compartilhadas com a pessoa candidata
-- [ ] AC-16.08 · Avaliação humana, sem programa ou IA que dê nota
-- [ ] AC-16.09 · Defeitos do código revisado executados e testes negativos
-- [ ] AC-16.10 · Checks obrigatórios aprovados com logs reais
-- [ ] AC-16.11 · Codex Review no HEAD exato e auditoria separada
-- [ ] AC-16.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-16.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-16.02 · Especificação trilíngue e escopo da evidência
+- [x] AC-16.03 · Exatamente três mocks, 9 arquivos localizados
+- [x] AC-16.04 · 30, 45 e 60 minutos, iguais à soma das partes
+- [x] AC-16.05 · Perguntas do banco com o nível de cada mock
+- [x] AC-16.06 · 106 IDs, caminhos e dependências preservados; nenhuma entrada planejada
+- [x] AC-16.07 · Critérios separados das tarefas compartilhadas com a pessoa candidata
+- [x] AC-16.08 · Avaliação humana, sem programa ou IA que dê nota
+- [x] AC-16.09 · Defeitos do código revisado executados e testes negativos
+- [x] AC-16.10 · Checks obrigatórios aprovados com logs reais
+- [x] AC-16.11 · Codex Review no HEAD exato e auditoria separada
+- [x] AC-16.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #18 (HEAD `000430e`) passou nos checks obrigatórios (run 51185829544, tentativa 1), no Codex Review do HEAD exato depois de um achado corrigido e na auditoria separada. Foi mergeado por squash com autorização explícita como `211588b9790a5e4eee51541c0ffa5005cad4b45a` (tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`). O CI pós-merge passou (run 51188356204, tentativa 1).

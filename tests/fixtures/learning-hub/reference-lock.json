@@ -1,0 +1,20 @@
+{
+  "lockVersion": "1.0.0",
+  "guideId": "fastapi-study-guide",
+  "revision": "211588b9790a5e4eee51541c0ffa5005cad4b45a",
+  "tree": "cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26",
+  "versions": {
+    "manifest": "0.1.0",
+    "inventoryService": "0.1.0"
+  },
+  "blobs": {
+    "curriculum/manifest.json": "2078c80078218f5ade2724239d710f1071b585e2",
+    "schemas/curriculum-manifest.schema.json": "918e73965da91f9d0702e82376dea50fa38f41aa",
+    "reference/catalog.json": "e12bf5faf53c690f5c791787d2aceb62953c2c50",
+    "quizzes/bank.json": "aeb8bd2ab81750b71bf433db9933d4b6473bd1a5",
+    "challenges/catalog.json": "b756dabbc4a17ed2e105534c64b69158c89e5b81",
+    "interviews/questions/bank.json": "0a8bfd4b3100ab14f8cb55af2d5f17bb993c2ac3",
+    "interviews/mocks/catalog.json": "42cd431d5ac273aa150362c15db48631a0a54f62",
+    "tests/fixtures/inventory-service/contract-cases.json": "ff2db29f84412a717233ee1d36b1dabf446f8c32"
+  }
+}

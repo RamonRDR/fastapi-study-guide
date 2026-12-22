@@ -18,8 +18,8 @@
 - 13 · FastAPI Reference: completed ([spec](specs/fastapi-reference/README.md))
 - 14 · Quizzes & Challenges: completed ([spec](specs/quizzes-and-challenges/README.md))
 - 15 · Technical Interviews: completed ([spec](specs/technical-questions/README.md))
-- 16 · Mock Interviews: in progress ([spec](specs/mock-interviews/README.md))
-- 17 · Learning Hub Foundation: planned
+- 16 · Mock Interviews: completed ([spec](specs/mock-interviews/README.md))
+- 17 · Learning Hub Foundation: in progress ([spec](specs/learning-hub-foundation/README.md))
 - 18 · Curriculum Final QA: planned
 - 19 · Visual Identity: planned
 - 20 · README & Repository Presentation: planned

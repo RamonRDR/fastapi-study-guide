@@ -12,15 +12,19 @@ Sin verificar: los defectos que los criterios explican, pero el código no ejecu
 
 ## Criterios de aceptación
 
-- [ ] AC-16.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-16.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-16.03 · Exactamente tres mocks, 9 archivos localizados
-- [ ] AC-16.04 · 30, 45 y 60 minutos, iguales a la suma de las partes
-- [ ] AC-16.05 · Preguntas del banco con el nivel de cada mock
-- [ ] AC-16.06 · 106 IDs, rutas y dependencias preservados; ninguna entrada planificada
-- [ ] AC-16.07 · Criterios separados de las tareas compartidas con la persona candidata
-- [ ] AC-16.08 · Evaluación humana, sin un programa o IA que dé nota
-- [ ] AC-16.09 · Defectos del código revisado ejecutados y pruebas negativas
-- [ ] AC-16.10 · Checks obligatorios aprobados con logs reales
-- [ ] AC-16.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-16.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-16.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-16.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-16.03 · Exactamente tres mocks, 9 archivos localizados
+- [x] AC-16.04 · 30, 45 y 60 minutos, iguales a la suma de las partes
+- [x] AC-16.05 · Preguntas del banco con el nivel de cada mock
+- [x] AC-16.06 · 106 IDs, rutas y dependencias preservados; ninguna entrada planificada
+- [x] AC-16.07 · Criterios separados de las tareas compartidas con la persona candidata
+- [x] AC-16.08 · Evaluación humana, sin un programa o IA que dé nota
+- [x] AC-16.09 · Defectos del código revisado ejecutados y pruebas negativas
+- [x] AC-16.10 · Checks obligatorios aprobados con logs reales
+- [x] AC-16.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-16.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #18 (HEAD `000430e`) pasó los checks obligatorios (run 51185829544, intento 1), el Codex Review del HEAD exacto tras un hallazgo corregido y la auditoría separada. Se fusionó por squash con autorización explícita como `211588b9790a5e4eee51541c0ffa5005cad4b45a` (tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`). El CI posterior al merge pasó (run 51188356204, intento 1).
