@@ -2308,7 +2308,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/sync-vs-async/README.md",
             "pt-BR": "modules/m08/sync-vs-async/README.pt-BR.md",
@@ -2341,7 +2341,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/event-loop-and-blocking/README.md",
             "pt-BR": "modules/m08/event-loop-and-blocking/README.pt-BR.md",
@@ -2374,7 +2374,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/background-tasks/README.md",
             "pt-BR": "modules/m08/background-tasks/README.pt-BR.md",
@@ -2407,7 +2407,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/streaming-responses/README.md",
             "pt-BR": "modules/m08/streaming-responses/README.pt-BR.md",
@@ -2440,7 +2440,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/middleware/README.md",
             "pt-BR": "modules/m08/middleware/README.pt-BR.md",
@@ -2473,7 +2473,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/measuring-performance/README.md",
             "pt-BR": "modules/m08/measuring-performance/README.pt-BR.md",
@@ -2506,7 +2506,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/workers-and-concurrency/README.md",
             "pt-BR": "modules/m08/workers-and-concurrency/README.pt-BR.md",

@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M07 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M08 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -95,6 +95,16 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M07 están publicado
 5. [Probar autenticación y autorización](../../modules/m07/testing-auth/README.es.md)
 6. [Fixtures, factories y datos ficticios](../../modules/m07/fixtures-and-factories/README.es.md)
 7. [Pruebas de contrato y de regresión](../../modules/m07/contract-regression-tests/README.es.md)
+
+## M08 · Async, tareas en segundo plano y rendimiento
+
+1. [Path operations síncronas o asíncronas](../../modules/m08/sync-vs-async/README.es.md)
+2. [El event loop y las llamadas bloqueantes](../../modules/m08/event-loop-and-blocking/README.es.md)
+3. [Tareas en segundo plano](../../modules/m08/background-tasks/README.es.md)
+4. [Streaming y respuestas grandes](../../modules/m08/streaming-responses/README.es.md)
+5. [Middleware y tiempo de solicitud](../../modules/m08/middleware/README.es.md)
+6. [Medir el rendimiento](../../modules/m08/measuring-performance/README.es.md)
+7. [Workers, concurrencia y límites](../../modules/m08/workers-and-concurrency/README.es.md)
 
 ## Proyecto
 

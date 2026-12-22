@@ -12,7 +12,7 @@
 - 07 · Persistence, ORM & Migrations: completed ([spec](specs/persistence-migrations/README.md))
 - 08 · Authentication, Authorization & Security: completed ([spec](specs/authentication-security/README.md))
 - 09 · Testing FastAPI Apps: in progress ([spec](specs/testing-applications/README.md))
-- 10 · Async, Background Tasks & Performance: planned
+- 10 · Async, Background Tasks & Performance: in progress ([spec](specs/async-performance/README.md))
 - 11 · OpenAPI, Contracts & Versioning: planned
 - 12 · Practical Projects: planned
 - 13 · FastAPI Reference: planned

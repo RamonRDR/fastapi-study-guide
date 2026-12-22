@@ -40,7 +40,8 @@ def required_groups():
          "docs/specs/errors-responses/README",
          "docs/specs/persistence-migrations/README",
          "docs/specs/authentication-security/README",
-         "docs/specs/testing-applications/README"] + [
+         "docs/specs/testing-applications/README",
+         "docs/specs/async-performance/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
