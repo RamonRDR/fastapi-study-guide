@@ -40,6 +40,7 @@ REFERENCE_LOCK = "tests/fixtures/learning-hub/reference-lock.json"
 CONTRACT = "tests/fixtures/inventory-service/contract-cases.json"
 LIMITS = {"files": 1024, "bytes": 16 * 1024 * 1024, "blob": 2 * 1024 * 1024, "seconds": 60, "total": 180}
 RECORD_MAX = 4096        # bytes of one ls-tree record: mode, type, ID, size, path
+PATH_MAX = 200           # characters of one path, so that it fits every system with a temporary folder before it
 CHUNK = 65536            # bytes read from Git at a time
 SAFE_PATH = re.compile(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*")
 
@@ -58,7 +59,7 @@ def read_lock(data, schema):
     """Parse and check a lock: strict UTF-8 JSON, exact shape, supported versions."""
     try:
         lock = parse_json(data.decode("utf-8"))
-    except (UnicodeDecodeError, ValueError) as exc:
+    except (UnicodeDecodeError, ValueError, RecursionError) as exc:      # too much nesting too
         raise Rejected("lock is not strict UTF-8 JSON: %s" % exc)
     errors = schema_errors(lock, schema)
     if errors:
@@ -152,7 +153,8 @@ def path_errors(paths):
     for path in paths:
         parts = path.split("/")
         if (not SAFE_PATH.fullmatch(path) or any(p in (".", "..") for p in parts) or path.startswith("-")
-                or windows_reserved_component(path) or any(p.endswith(".") for p in parts)):
+                or windows_reserved_component(path) or any(p.endswith(".") for p in parts)
+                or len(path) > PATH_MAX):
             errors.append("unsafe path: " + path)
         key = path.casefold()
         if key in folded:
@@ -267,6 +269,8 @@ def validate(repository, lock_bytes, limits=LIMITS, tooling=ROOT):
         os.chmod(folder, 0o700)
         files = stage(git, entries, folder)
         manifest = check_content(files, folder, lock, trusted_schema)
+    except OSError as exc:      # a snapshot that cannot be written or read back is not acceptable
+        raise Rejected("the snapshot could not be staged: %s" % (exc.strerror or type(exc).__name__))
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     digest = hashlib.sha256("".join("%s %s\n" % (p, ids[p]) for p in sorted(ids)).encode()).hexdigest()

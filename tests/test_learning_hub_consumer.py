@@ -140,6 +140,7 @@ class LearningHubConsumerTests(unittest.TestCase):
             "duplicate key": lock_bytes(LOCK)[:-1] + b', "guideId": "fastapi-study-guide"}',
             "not JSON": b"lockVersion: 1.0.0",
             "not UTF-8": b'{"lockVersion": "\xff"}',
+            "deep nesting": b"[" * 200000,
             "NaN": lock_bytes(LOCK).replace(b'"1.0.0"', b"NaN", 1),
         }
         for name, data in cases.items():
@@ -203,11 +204,25 @@ class LearningHubConsumerTests(unittest.TestCase):
         self.assertEqual(path_errors(["docs/a.md", "docs/b.md", "README.md"]), [])
         self.assertTrue(path_errors(["a/../b"]))
         self.assertTrue(path_errors(["/abs"]))
+        self.assertEqual(path_errors(["a" * hub.PATH_MAX]), [])
+        self.assertTrue(path_errors(["a" * (hub.PATH_MAX + 1)]))
+        # Git accepts this name, and Linux does not: the current lock stays.
+        lock = self.repo.lock(dict(minimal(), **{"a" * 256: b"x"}))
+        self.assertIn("unsafe path", self.rejected(lock))
         self.assertTrue(path_errors(["a\\b"]))
         # Directory spellings collide too, at any depth, even when the file names differ.
         self.assertTrue(path_errors(["HubExtra/a.md", "hubextra/b.md"]))
         self.assertTrue(path_errors(["docs/Specs/a.md", "docs/specs/b/c.md"]))
         self.assertEqual(path_errors(["docs/specs/a.md", "docs/specs/b/c.md"]), [])
+
+    def test_staging_failure_keeps_the_current_lock(self):
+        current, candidate = object(), self.repo.lock(minimal())
+        for target in ("stage", "check_content"):
+            with self.subTest(target=target), patch.object(hub, target, side_effect=OSError(28, "No space left")):
+                self.assertIn("could not be staged: No space left", self.rejected(candidate))
+                self.assertIs(choose(current, candidate, lambda lock: validate(self.repo.folder, lock_bytes(lock))),
+                              current)
+        self.assertIs(choose(current, b"[" * 200000, lambda lock: validate(self.repo.folder, lock)), current)
 
     def test_locked_blobs_must_match(self):
         entries = minimal()
