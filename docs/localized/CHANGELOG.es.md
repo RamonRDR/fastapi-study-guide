@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 05: siete lecciones del M03 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia cambia.
+- Sprint 04 fusionado (`18a43f3`).
 - Candidato del Sprint 04: nueve lecciones del M02 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia cambia.
 - Sprint 03 fusionado (`b95bb35`).
 - Candidato del Sprint 03: ocho lecciones del M01 en tres idiomas (24 archivos), con carpetas de ejemplos, start y solution y casos fijos; un smoke de lecciones único para todos los módulos a partir del M01.

@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M02 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M03 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -41,6 +41,16 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M02 estão publ
 7. [Lendo erros de validação (422)](../../modules/m02/validation-errors/README.pt-BR.md)
 8. [Serialização, aliases e modo JSON](../../modules/m02/serialization/README.pt-BR.md)
 9. [Atualizações parciais com PATCH](../../modules/m02/partial-updates/README.pt-BR.md)
+
+## M03 · Dependências e estrutura da aplicação
+
+1. [Injeção de dependências com Depends](../../modules/m03/dependency-injection/README.pt-BR.md)
+2. [Dependências de classe e dependências com yield](../../modules/m03/class-and-yield-dependencies/README.pt-BR.md)
+3. [Subdependências, cache e aliases com Annotated](../../modules/m03/sub-dependencies/README.pt-BR.md)
+4. [Organizando com APIRouter](../../modules/m03/routers/README.pt-BR.md)
+5. [Configurações e variáveis de ambiente](../../modules/m03/settings/README.pt-BR.md)
+6. [Lifespan: inicialização e encerramento](../../modules/m03/lifespan/README.pt-BR.md)
+7. [Separando rotas, serviços e repositórios](../../modules/m03/service-layer/README.pt-BR.md)
 
 ## Projeto
 

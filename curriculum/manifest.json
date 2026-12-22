@@ -950,7 +950,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/dependency-injection/README.md",
             "pt-BR": "modules/m03/dependency-injection/README.pt-BR.md",
@@ -983,7 +983,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/class-and-yield-dependencies/README.md",
             "pt-BR": "modules/m03/class-and-yield-dependencies/README.pt-BR.md",
@@ -1016,7 +1016,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/sub-dependencies/README.md",
             "pt-BR": "modules/m03/sub-dependencies/README.pt-BR.md",
@@ -1049,7 +1049,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/routers/README.md",
             "pt-BR": "modules/m03/routers/README.pt-BR.md",
@@ -1082,7 +1082,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/settings/README.md",
             "pt-BR": "modules/m03/settings/README.pt-BR.md",
@@ -1115,7 +1115,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/lifespan/README.md",
             "pt-BR": "modules/m03/lifespan/README.pt-BR.md",
@@ -1148,7 +1148,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/service-layer/README.md",
             "pt-BR": "modules/m03/service-layer/README.pt-BR.md",

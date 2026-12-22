@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M02 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M03 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -41,6 +41,16 @@ Status: in development. No release yet; modules M00 to M02 are published, the ot
 7. [Reading Validation Errors (422)](modules/m02/validation-errors/README.md)
 8. [Serialization, Aliases and JSON Mode](modules/m02/serialization/README.md)
 9. [Partial Updates with PATCH](modules/m02/partial-updates/README.md)
+
+## M03 · Dependencies & App Structure
+
+1. [Dependency Injection with Depends](modules/m03/dependency-injection/README.md)
+2. [Class Dependencies and Dependencies with yield](modules/m03/class-and-yield-dependencies/README.md)
+3. [Sub-dependencies, Caching and Annotated Aliases](modules/m03/sub-dependencies/README.md)
+4. [Organizing with APIRouter](modules/m03/routers/README.md)
+5. [Settings and Environment Variables](modules/m03/settings/README.md)
+6. [Lifespan: Startup and Shutdown](modules/m03/lifespan/README.md)
+7. [Separating Routes, Services and Repositories](modules/m03/service-layer/README.md)
 
 ## Project
 
