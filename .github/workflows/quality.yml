@@ -45,6 +45,8 @@ jobs:
         run: python -m scripts.reference_pages
       - name: Assessment pages match the catalogs (standard library only)
         run: python -m scripts.assessment_pages
+      - name: Interview pages match the bank (standard library only)
+        run: python -m scripts.interview_pages
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 
