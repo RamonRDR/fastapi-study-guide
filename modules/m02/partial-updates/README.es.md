@@ -104,6 +104,14 @@ El cuerpo de la solicitud está en el archivo `inventory-service/steps/m02/reque
 {}
 ```
 
+El cuerpo de la solicitud está en el archivo `inventory-service/steps/m02/requests/blank-name.json`:
+
+```json
+{
+  "name": "   "
+}
+```
+
 Ejecuta el ejemplo en una terminal:
 
 ```bash
@@ -147,7 +155,7 @@ Trabaja en el archivo `inventory-service/steps/m02/start/main.py`. Ejecútalo co
 python -m uvicorn main:app --app-dir inventory-service/steps/m02/start --host 127.0.0.1 --port 8000
 ```
 
-Crea `ProductPatch`, con nombre, precio y cantidad, y añade PATCH /products/{sku}. Con un `model_validator`, rechaza un cuerpo vacío comprobando `model_fields_set`. Los archivos practice-create, practice-patch y empty, en la carpeta requests, sirven de prueba.
+Crea `ProductPatch`, con nombre, precio y cantidad, y añade PATCH /products/{sku}. Con un `model_validator`, rechaza un cuerpo vacío comprobando `model_fields_set`. Aplica aquí también la regla del nombre: pon la limpieza en una función y llámala desde los validadores de los dos modelos, para que un PATCH no guarde lo que un POST rechaza. Los archivos practice-create, practice-patch, empty y blank-name, en la carpeta requests, sirven de prueba.
 
 Para comparar con la referencia, detén tu servidor y ejecuta la solución:
 
@@ -162,6 +170,7 @@ curl http://127.0.0.1:8000/products
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/practice-create.json"
 curl -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/practice-patch.json"
 curl -i -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/empty.json"
+curl -i -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/blank-name.json"
 ```
 
 Las respuestas, en orden:
@@ -178,6 +187,9 @@ Las respuestas, en orden:
 
 422 application/json
 {"detail":[{"type":"value_error","loc":["body"],"msg":"Value error, send at least one field","input":{},"ctx":{"error":{}}}]}
+
+422 application/json
+{"detail":[{"type":"value_error","loc":["body","name"],"msg":"Value error, the name must not be blank","input":"   ","ctx":{"error":{}}}]}
 ```
 
 ## Resumen

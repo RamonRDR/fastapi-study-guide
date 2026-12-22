@@ -14,6 +14,13 @@ class ApiModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True, extra="forbid")
 
 
+def clean_name(value: str) -> str:
+    value = " ".join(value.split())
+    if not value:
+        raise ValueError("the name must not be blank")
+    return value
+
+
 class Dimensions(ApiModel):
     width_mm: int = Field(gt=0)
     height_mm: int = Field(gt=0)
@@ -29,17 +36,20 @@ class ProductCreate(ApiModel):
 
     @field_validator("name")
     @classmethod
-    def clean_name(cls, value: str) -> str:
-        value = " ".join(value.split())
-        if not value:
-            raise ValueError("the name must not be blank")
-        return value
+    def check_name(cls, value: str) -> str:
+        return clean_name(value)
 
 
 class ProductPatch(ApiModel):
     name: str = Field(default="unused", min_length=1, max_length=80)
     price_cents: int = Field(default=1, gt=0)
     quantity: int = Field(default=0, ge=0)
+
+    # The same rule as in ProductCreate: a PATCH must not store what a POST refuses.
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value: str) -> str:
+        return clean_name(value)
 
     @model_validator(mode="after")
     def require_a_change(self):
