@@ -144,6 +144,7 @@ curl http://127.0.0.1:8000/products/cheapest
 curl http://127.0.0.1:8000/products/LMP-001 -H "X-Request-ID: abc-123"
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m01/requests/new-product.json"
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m01/requests/new-product.json"
+curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m01/requests/bad-sku.json"
 curl -i -X DELETE http://127.0.0.1:8000/products/CBL-002
 curl -i http://127.0.0.1:8000/products/CBL-002
 ```
@@ -165,6 +166,9 @@ As respostas, na ordem:
 
 409 application/json
 {"detail":"This SKU already exists."}
+
+422 application/json
+{"detail":[{"type":"string_pattern_mismatch","loc":["body","sku"],"msg":"String should match pattern '^[A-Z]{3}-[0-9]{3}$'","input":"cbl-2","ctx":{"pattern":"^[A-Z]{3}-[0-9]{3}$"}}]}
 
 204 application/json
 

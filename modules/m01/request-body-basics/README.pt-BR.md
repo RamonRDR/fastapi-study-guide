@@ -103,7 +103,7 @@ Trabalhe no arquivo `inventory-service/steps/m01/start/main.py`. Execute-o com e
 python -m uvicorn main:app --app-dir inventory-service/steps/m01/start --host 127.0.0.1 --port 8000
 ```
 
-Crie dois modelos: `ProductData`, com name, category, priceCents e quantity (padrão 0), e `NewProduct`, que herda dele e acrescenta sku. Depois adicione POST /products, que recebe um `NewProduct`, guarda `product.model_dump()` no dicionário e o retorna.
+Crie dois modelos: `ProductData`, com name, category, priceCents e quantity (padrão 0), e `NewProduct`, que herda dele e acrescenta sku. Dê ao sku o mesmo formato do path, com `sku: str = Field(pattern=...)` e `Field` importado de `pydantic`; sem isso, você poderia criar um produto que nenhuma outra rota aceita. Depois adicione POST /products, que recebe um `NewProduct`, guarda `product.model_dump()` no dicionário e o retorna.
 
 Para testar, use o arquivo `inventory-service/steps/m01/requests/new-product.json` como corpo.
 

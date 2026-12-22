@@ -103,7 +103,7 @@ Work in the file `inventory-service/steps/m01/start/main.py`. Run it with this c
 python -m uvicorn main:app --app-dir inventory-service/steps/m01/start --host 127.0.0.1 --port 8000
 ```
 
-Create two models: `ProductData`, with name, category, priceCents and quantity (default 0), and `NewProduct`, which inherits from it and adds sku. Then add POST /products, which receives a `NewProduct`, stores `product.model_dump()` in the dictionary and returns it.
+Create two models: `ProductData`, with name, category, priceCents and quantity (default 0), and `NewProduct`, which inherits from it and adds sku. Give the sku the same format as in the path, with `sku: str = Field(pattern=...)` and `Field` imported from `pydantic`; otherwise you could create a product that no other route accepts. Then add POST /products, which receives a `NewProduct`, stores `product.model_dump()` in the dictionary and returns it.
 
 For the test, use the file `inventory-service/steps/m01/requests/new-product.json` as the body.
 

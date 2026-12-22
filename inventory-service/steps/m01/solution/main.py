@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Path, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI(title="Inventory Service", version="0.0.2")
 
@@ -10,7 +10,8 @@ products = {
     "LMP-001": {"sku": "LMP-001", "name": "Desk lamp", "category": "lighting", "priceCents": 8990, "quantity": 15},
 }
 
-Sku = Annotated[str, Path(pattern=r"^[A-Z]{3}-[0-9]{3}$")]
+SKU_PATTERN = r"^[A-Z]{3}-[0-9]{3}$"
+Sku = Annotated[str, Path(pattern=SKU_PATTERN)]
 
 
 class ProductData(BaseModel):
@@ -21,7 +22,7 @@ class ProductData(BaseModel):
 
 
 class NewProduct(ProductData):
-    sku: str
+    sku: str = Field(pattern=SKU_PATTERN)
 
 
 def find(sku):
