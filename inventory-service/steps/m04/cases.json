@@ -59,6 +59,12 @@
           "status": 404,
           "type": "application/json",
           "body": "{\"error\":\"ProductNotFound\",\"message\":\"No product has the SKU ZZZ-999.\"}"
+        },
+        {
+          "curl": "curl -i -X POST \"http://127.0.0.1:8000/products/CBL-001/take?quantity=-2\"",
+          "status": 400,
+          "type": "application/json",
+          "body": "{\"error\":\"InventoryError\",\"message\":\"The quantity must be positive.\"}"
         }
       ]
     }

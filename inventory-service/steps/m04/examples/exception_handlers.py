@@ -22,6 +22,8 @@ async def inventory_error(request: Request, exc: InventoryError):
 
 
 def take(sku: str, quantity: int) -> int:
+    if quantity < 1:
+        raise InventoryError("The quantity must be positive.")
     stock = {"CBL-001": 5}
     if sku not in stock:
         raise ProductNotFound(f"No product has the SKU {sku}.")

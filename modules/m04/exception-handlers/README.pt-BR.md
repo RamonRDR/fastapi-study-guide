@@ -49,6 +49,8 @@ async def inventory_error(request: Request, exc: InventoryError):
 
 
 def take(sku: str, quantity: int) -> int:
+    if quantity < 1:
+        raise InventoryError("The quantity must be positive.")
     stock = {"CBL-001": 5}
     if sku not in stock:
         raise ProductNotFound(f"No product has the SKU {sku}.")
@@ -74,6 +76,7 @@ Envie estas requisições de um segundo terminal (no Windows, escreva curl.exe n
 curl -X POST "http://127.0.0.1:8000/products/CBL-001/take?quantity=2"
 curl -i -X POST "http://127.0.0.1:8000/products/CBL-001/take?quantity=9"
 curl -i -X POST "http://127.0.0.1:8000/products/ZZZ-999/take?quantity=1"
+curl -i -X POST "http://127.0.0.1:8000/products/CBL-001/take?quantity=-2"
 ```
 
 ## Resultados esperados
@@ -89,9 +92,12 @@ Estes são o status, o media type e o corpo de cada resposta, na mesma ordem:
 
 404 application/json
 {"error":"ProductNotFound","message":"No product has the SKU ZZZ-999."}
+
+400 application/json
+{"error":"InventoryError","message":"The quantity must be positive."}
 ```
 
-As duas falhas vieram de exceções diferentes e saíram com o mesmo formato, por um único handler.
+As três falhas vieram de exceções diferentes e saíram com o mesmo formato, por um único handler. A quantidade negativa usou a classe base e o status dela, 400.
 
 ## Erros comuns
 
