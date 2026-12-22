@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 13 candidate: the M11 FastAPI reference, 100 entries in 12 categories and three languages (36 files), generated from one catalog, with executed examples; no new dependency.
+- Sprint 12 merged (`6644b47`).
 - Sprint 12 candidate: eight M10 practical projects in three languages (24 files), with start and solution folders, fixed tests, rubrics and a project smoke; no new dependency.
 - Sprint 11 merged (`4622ec2`).
 - Sprint 11 candidate: seven M09 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.

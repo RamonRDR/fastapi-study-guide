@@ -21,7 +21,7 @@ Una entrada semántica tiene tres rutas reservadas; los idiomas y las variantes 
 
 ## 3. Referencia de FastAPI
 
-12 categorías de referencia con un presupuesto de planificación de 100 entradas lógicas: parámetros de path operations 10, opciones de campos de Pydantic 10, patrones de dependencias 8, clases de respuesta 8, códigos de estado y helpers 8, excepciones y manejadores 8, utilidades de seguridad 9, opciones de aplicación y router 9, middleware 6, utilidades de prueba 8, patrones de SQLAlchemy 8 y opciones de uvicorn 8. Los IDs y campos de las entradas se definen en el Sprint 13.
+12 categorías de referencia con un presupuesto de planificación de 100 entradas lógicas: parámetros de path operations 10, opciones de campos de Pydantic 10, patrones de dependencias 8, clases de respuesta 8, códigos de estado y helpers 8, excepciones y manejadores 8, utilidades de seguridad 9, opciones de aplicación y router 9, middleware 6, utilidades de prueba 8, patrones de SQLAlchemy 8 y opciones de uvicorn 8. Desde el Sprint 13, `reference/catalog.json` es la fuente canónica, y las páginas se generan a partir de él. Cada entrada tiene un ID estable con el formato `category.semantic-slug`, un nombre, una firma, una lección relacionada, un ejemplo ejecutable y la finalidad en los tres idiomas; `object` nombra lo que describe la firma, `options` guarda los valores esperados de un comando de uvicorn, y `onlyHere` marca una entrada que ninguna lección enseña.
 
 ## 4. Evaluación
 

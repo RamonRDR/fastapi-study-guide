@@ -12,15 +12,19 @@ Sin verificar: los proyectos de quien estudia; el plan escrito del contrato vers
 
 ## Criterios de aceptación
 
-- [ ] AC-12.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-12.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-12.03 · Exactamente ocho proyectos del M10, 24 archivos localizados, en los niveles aprobados
-- [ ] AC-12.04 · Estructura controlada de proyecto y navegación validadas
-- [ ] AC-12.05 · 106 IDs, rutas y dependencias preservados; 20 entradas planificadas
-- [ ] AC-12.06 · Los comandos y resultados publicados coinciden con los casos fijos
-- [ ] AC-12.07 · Las pruebas fijas fallan en start y pasan en solution, con archivos fijos idénticos
-- [ ] AC-12.08 · Datos ficticios, sin credenciales reales y sin despliegue real
-- [ ] AC-12.09 · Pruebas negativas de la estructura de proyecto y del smoke
-- [ ] AC-12.10 · Checks obligatorios aprobados con logs reales
-- [ ] AC-12.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-12.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-12.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-12.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-12.03 · Exactamente ocho proyectos del M10, 24 archivos localizados, en los niveles aprobados
+- [x] AC-12.04 · Estructura controlada de proyecto y navegación validadas
+- [x] AC-12.05 · 106 IDs, rutas y dependencias preservados; 20 entradas planificadas
+- [x] AC-12.06 · Los comandos y resultados publicados coinciden con los casos fijos
+- [x] AC-12.07 · Las pruebas fijas fallan en start y pasan en solution, con archivos fijos idénticos
+- [x] AC-12.08 · Datos ficticios, sin credenciales reales y sin despliegue real
+- [x] AC-12.09 · Pruebas negativas de la estructura de proyecto y del smoke
+- [x] AC-12.10 · Checks obligatorios aprobados con logs reales
+- [x] AC-12.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-12.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #14 (HEAD `e219d71`) pasó los checks obligatorios (run 51173952834, intento 1), el Codex Review del HEAD exacto tras cuatro hallazgos resueltos y la auditoría separada. Se fusionó por squash con autorización explícita como `6644b473911f2d9633c80c62d2aca5d8db75f4c0` (tree `b392632c907a476cc774e11eedb3e421a080d33f`). El CI posterior al merge pasó (run 51175644332, intento 1).

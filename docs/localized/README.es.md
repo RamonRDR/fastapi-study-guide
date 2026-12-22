@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M10 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M11 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -126,6 +126,21 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M10 están publicado
 6. [Tested Service Layer](../../projects/tested-service-layer/README.es.md) · Semi-senior
 7. [Versioned Public Contract](../../projects/versioned-public-contract/README.es.md) · Senior
 8. [Production Readiness Review](../../projects/production-readiness-review/README.es.md) · Senior
+
+## M11 · Referencia de FastAPI
+
+1. [Parámetros de path operations](../../reference/path-operation-parameters/README.es.md)
+2. [Opciones de campos de Pydantic](../../reference/pydantic-field-options/README.es.md)
+3. [Patrones de dependencias](../../reference/dependency-patterns/README.es.md)
+4. [Clases de respuesta](../../reference/response-classes/README.es.md)
+5. [Códigos de estado y helpers](../../reference/status-helpers/README.es.md)
+6. [Excepciones y manejadores](../../reference/exceptions-and-handlers/README.es.md)
+7. [Utilidades de seguridad](../../reference/security-utilities/README.es.md)
+8. [Opciones de aplicación y router](../../reference/app-and-router-options/README.es.md)
+9. [Middleware](../../reference/middleware/README.es.md)
+10. [Utilidades de prueba](../../reference/testing-utilities/README.es.md)
+11. [Patrones de SQLAlchemy](../../reference/sqlalchemy-patterns/README.es.md)
+12. [Opciones de uvicorn](../../reference/uvicorn-options/README.es.md)
 
 ## Proyecto
 

@@ -12,15 +12,19 @@ Não verificados: os projetos de quem estuda; o plano escrito do contrato versio
 
 ## Critérios de aceite
 
-- [ ] AC-12.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-12.02 · Especificação trilíngue e escopo da evidência
-- [ ] AC-12.03 · Exatamente oito projetos do M10, 24 arquivos localizados, nos níveis aprovados
-- [ ] AC-12.04 · Estrutura controlada de projeto e navegação validadas
-- [ ] AC-12.05 · 106 IDs, caminhos e dependências preservados; 20 entradas planejadas
-- [ ] AC-12.06 · Comandos e resultados publicados correspondem aos casos fixos
-- [ ] AC-12.07 · Testes fixos falham em start e passam em solution, com arquivos fixos idênticos
-- [ ] AC-12.08 · Dados fictícios, sem credenciais reais e sem deploy real
-- [ ] AC-12.09 · Testes negativos da estrutura de projeto e do smoke
-- [ ] AC-12.10 · Checks obrigatórios aprovados com logs reais
-- [ ] AC-12.11 · Codex Review no HEAD exato e auditoria separada
-- [ ] AC-12.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-12.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-12.02 · Especificação trilíngue e escopo da evidência
+- [x] AC-12.03 · Exatamente oito projetos do M10, 24 arquivos localizados, nos níveis aprovados
+- [x] AC-12.04 · Estrutura controlada de projeto e navegação validadas
+- [x] AC-12.05 · 106 IDs, caminhos e dependências preservados; 20 entradas planejadas
+- [x] AC-12.06 · Comandos e resultados publicados correspondem aos casos fixos
+- [x] AC-12.07 · Testes fixos falham em start e passam em solution, com arquivos fixos idênticos
+- [x] AC-12.08 · Dados fictícios, sem credenciais reais e sem deploy real
+- [x] AC-12.09 · Testes negativos da estrutura de projeto e do smoke
+- [x] AC-12.10 · Checks obrigatórios aprovados com logs reais
+- [x] AC-12.11 · Codex Review no HEAD exato e auditoria separada
+- [x] AC-12.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #14 (HEAD `e219d71`) passou nos checks obrigatórios (run 51173952834, tentativa 1), no Codex Review do HEAD exato depois de quatro achados resolvidos e na auditoria separada. Foi mergeado por squash com autorização explícita como `6644b473911f2d9633c80c62d2aca5d8db75f4c0` (tree `b392632c907a476cc774e11eedb3e421a080d33f`). O CI pós-merge passou (run 51175644332, tentativa 1).
