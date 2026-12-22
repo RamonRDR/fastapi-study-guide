@@ -57,25 +57,32 @@ class ModuleLessonTests(unittest.TestCase):
             with self.subTest(module=module, slug=slug, suffix=suffix):
                 self.assertLessEqual({g["server"] for g in self.groups(module, slug) if "server" in g}, shown)
                 self.assertLessEqual(shown, checked)
-                self.assertTrue(any("/start " in command for command in shown))
+                if checked:
+                    self.assertTrue(any("/start " in command for command in shown))
 
-    def test_migration_commands_and_outputs_are_the_cases(self):
+    def test_fixed_commands_and_outputs_are_the_cases(self):
         for (module, slug, suffix), fences in self.fences.items():
             shown = [line for language, body in fences if language == "bash"
-                     for line in body.splitlines() if "alembic" in line]
+                     for line in body.splitlines() if re.search("alembic|pytest", line)]
             text = [body for language, body in fences if language == "text"]
             steps = [step for group in self.groups(module, slug) for step in group.get("commands", [])]
+            tests = {step["run"] for groups in self.cases[module].values() for group in groups
+                     for step in group.get("commands", []) if step["run"].endswith("/start")}
             with self.subTest(module=module, slug=slug, suffix=suffix):
                 # Commands on start/ change the learner's own files, so the smoke does not run them.
-                self.assertEqual([line for line in shown if "/start/" not in line], [step["run"] for step in steps])
+                self.assertEqual([line for line in shown if "/start" not in line],
+                                 [step["run"] for step in steps if step["run"] not in tests])
+                self.assertEqual({line for line in shown if line.endswith("/start")}, tests)
                 for step in steps:
+                    if step["run"] in tests:
+                        continue
                     self.assertTrue(not step["output"] or any(step["output"] in body for body in text), step["run"])
 
     def test_responses_are_shown(self):
         for (module, slug, suffix), fences in self.fences.items():
             text = "\n\n".join(body for language, body in fences if language == "text")
             for group in self.groups(module, slug):
-                if "/start " in group.get("server", "/start "):
+                if "server" not in group or "/start " in group["server"]:
                     continue
                 expected = "\n\n".join(shown_response(case) for case in group["requests"])
                 with self.subTest(module=module, slug=slug, suffix=suffix, server=group["server"]):
@@ -86,7 +93,8 @@ class ModuleLessonTests(unittest.TestCase):
             folder = ROOT / smoke.STEPS / module
             sources = {"python": [p.read_text(encoding="utf-8").strip("\n")
                                   for name in ("examples", "solution") for p in folder.glob(name + "/**/*.py")],
-                       "json": [p.read_text(encoding="utf-8").strip("\n") for p in folder.glob("requests/*.json")],
+                       "json": [p.read_text(encoding="utf-8").strip("\n")
+                                for name in ("requests", "examples") for p in folder.glob(name + "/*.json")],
                        "ini": [p.read_text(encoding="utf-8").strip("\n") for p in folder.glob("**/*.ini")]}
             for language, body in fences:
                 if language in sources:
@@ -148,6 +156,15 @@ class LessonSmokeParserTests(unittest.TestCase):
                     good.replace("upgrade head", "revision -m x"), good.replace("alembic -c", "pip -c")):
             with self.subTest(command=bad), self.assertRaises(ValueError):
                 smoke.check_migration("m05", bad)
+
+    def test_test_commands_are_fixed(self):
+        good = "python -m pytest -q inventory-service/steps/m07/examples/test_products.py"
+        for command in (good, good.replace("examples/test_products.py", "start"), good.replace("examples/test_products.py", "solution")):
+            smoke.check_command("m07", command)
+        for bad in (good.replace("m07", "m06"), good + " -k x", good.replace("examples/", "../"), good.replace("test_products", "conftest"),
+                    good.replace("pytest -q", "pytest"), good.replace("examples/test_products.py", "examples")):
+            with self.subTest(command=bad), self.assertRaises(ValueError):
+                smoke.check_command("m07", bad)
 
     def test_compare_reports_each_difference(self):
         case = {"status": 201, "type": "application/json", "headers": {"location": "/x"}, "body": "{}"}

@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 09: siete lecciones del M07 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; httpx2 2.18.1 y pytest 9.2.0 entran en el lock con hashes, y el smoke de lecciones ejecuta los comandos de prueba fijos.
+- Sprint 08 fusionado (`f7797d0`).
 - Candidato del Sprint 08: nueve lecciones del M06 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; PyJWT 2.15.1, pwdlib 0.4.2 con argon2-cffi 25.1.0 y python-multipart 0.0.37 entran en el lock con hashes, y el smoke de lecciones sigue el token de cada inicio de sesión.
 - Sprint 07 fusionado (`97a3e76`).
 - Candidato del Sprint 07: nueve lecciones del M05 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; SQLAlchemy 2.1.10 y Alembic 1.20.1 entran en el lock con hashes, y el smoke de lecciones ejecuta comandos fijos de migración en archivos SQLite desechables.

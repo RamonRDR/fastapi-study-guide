@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M06 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M07 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -85,6 +85,16 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M06 estão publ
 7. [API keys e headers de segurança](../../modules/m06/api-keys-and-security-headers/README.pt-BR.md)
 8. [Configuração de CORS](../../modules/m06/cors/README.pt-BR.md)
 9. [Segredos, limites de taxa e hardening](../../modules/m06/secrets-and-hardening/README.pt-BR.md)
+
+## M07 · Testes de aplicações FastAPI
+
+1. [Uma estratégia de testes para APIs](../../modules/m07/testing-strategy/README.pt-BR.md)
+2. [Testando com TestClient](../../modules/m07/test-client/README.pt-BR.md)
+3. [Sobrescrita de dependências](../../modules/m07/dependency-overrides/README.pt-BR.md)
+4. [Testando com um banco isolado](../../modules/m07/database-tests/README.pt-BR.md)
+5. [Testando autenticação e autorização](../../modules/m07/testing-auth/README.pt-BR.md)
+6. [Fixtures, factories e dados fictícios](../../modules/m07/fixtures-and-factories/README.pt-BR.md)
+7. [Testes de contrato e de regressão](../../modules/m07/contract-regression-tests/README.pt-BR.md)
 
 ## Projeto
 

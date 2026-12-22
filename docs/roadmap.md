@@ -10,8 +10,8 @@
 - 05 · Dependencies & App Structure: completed ([spec](specs/dependencies-structure/README.md))
 - 06 · Errors & Responses: completed ([spec](specs/errors-responses/README.md))
 - 07 · Persistence, ORM & Migrations: completed ([spec](specs/persistence-migrations/README.md))
-- 08 · Authentication, Authorization & Security: in progress ([spec](specs/authentication-security/README.md))
-- 09 · Testing FastAPI Apps: planned
+- 08 · Authentication, Authorization & Security: completed ([spec](specs/authentication-security/README.md))
+- 09 · Testing FastAPI Apps: in progress ([spec](specs/testing-applications/README.md))
 - 10 · Async, Background Tasks & Performance: planned
 - 11 · OpenAPI, Contracts & Versioning: planned
 - 12 · Practical Projects: planned

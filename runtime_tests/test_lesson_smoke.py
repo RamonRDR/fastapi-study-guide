@@ -29,6 +29,11 @@ class LessonSmokeTests(unittest.TestCase):
         self.assertEqual((checks, len(errors)), (1, 1))
         self.assertIn("unexpected output", errors[0])
 
+    def test_failing_tests_are_reported_without_the_time(self):
+        run = "python -m pytest -q inventory-service/steps/m07/examples/test_products.py"
+        self.assertEqual(smoke.run_command(run, {}), ".... [100%]\n4 passed")
+        self.assertIn("exit code 4", smoke.run_command(run.replace("test_products", "test_missing"), {}))
+
     def test_contracting_fills_rows_written_by_an_old_server(self):
         run = "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade "
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:

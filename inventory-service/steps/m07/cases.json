@@ -1,0 +1,88 @@
+{
+  "testing-strategy": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_strategy.py",
+          "output": "....... [100%]\n7 passed"
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/start",
+          "output": ". [100%]\n1 passed"
+        }
+      ]
+    }
+  ],
+  "test-client": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_products.py",
+          "output": ".... [100%]\n4 passed"
+        }
+      ]
+    }
+  ],
+  "dependency-overrides": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_quotes.py",
+          "output": "... [100%]\n3 passed"
+        }
+      ]
+    }
+  ],
+  "database-tests": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_stock.py",
+          "output": "... [100%]\n3 passed"
+        }
+      ]
+    }
+  ],
+  "testing-auth": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_protected.py",
+          "output": ".......... [100%]\n10 passed"
+        }
+      ]
+    }
+  ],
+  "fixtures-and-factories": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_orders.py",
+          "output": ".... [100%]\n4 passed"
+        }
+      ]
+    }
+  ],
+  "contract-regression-tests": [
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/examples/test_contract.py",
+          "output": "... [100%]\n3 passed"
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "run": "python -m pytest -q inventory-service/steps/m07/solution",
+          "output": "........... [100%]\n11 passed"
+        }
+      ]
+    }
+  ]
+}

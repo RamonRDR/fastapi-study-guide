@@ -10,8 +10,8 @@
 - 05 · Dependências e estrutura da aplicação: concluída ([especificação](specs/dependencies-structure/README.pt-BR.md))
 - 06 · Erros e respostas: concluída ([especificação](specs/errors-responses/README.pt-BR.md))
 - 07 · Persistência, ORM e migrations: concluída ([especificação](specs/persistence-migrations/README.pt-BR.md))
-- 08 · Autenticação, autorização e segurança: em andamento ([especificação](specs/authentication-security/README.pt-BR.md))
-- 09 · Testes de aplicações FastAPI: planejada
+- 08 · Autenticação, autorização e segurança: concluída ([especificação](specs/authentication-security/README.pt-BR.md))
+- 09 · Testes de aplicações FastAPI: em andamento ([especificação](specs/testing-applications/README.pt-BR.md))
 - 10 · Async, tarefas em segundo plano e desempenho: planejada
 - 11 · OpenAPI, contratos e versionamento: planejada
 - 12 · Projetos práticos: planejada

@@ -2063,7 +2063,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/testing-strategy/README.md",
             "pt-BR": "modules/m07/testing-strategy/README.pt-BR.md",
@@ -2096,7 +2096,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/test-client/README.md",
             "pt-BR": "modules/m07/test-client/README.pt-BR.md",
@@ -2129,7 +2129,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/dependency-overrides/README.md",
             "pt-BR": "modules/m07/dependency-overrides/README.pt-BR.md",
@@ -2162,7 +2162,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/database-tests/README.md",
             "pt-BR": "modules/m07/database-tests/README.pt-BR.md",
@@ -2195,7 +2195,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/testing-auth/README.md",
             "pt-BR": "modules/m07/testing-auth/README.pt-BR.md",
@@ -2228,7 +2228,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/fixtures-and-factories/README.md",
             "pt-BR": "modules/m07/fixtures-and-factories/README.pt-BR.md",
@@ -2261,7 +2261,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/contract-regression-tests/README.md",
             "pt-BR": "modules/m07/contract-regression-tests/README.pt-BR.md",

@@ -47,7 +47,7 @@ python -c "import fastapi; print(fastapi.__version__)"
 
 ## Expected results
 
-The install ends with a line that starts with Successfully installed and lists 25 packages. The last command prints 0.168.4. While the environment is active, most terminals show (.venv) before the prompt.
+The install ends with a line that starts with Successfully installed and lists 34 packages. The last command prints 0.168.4. While the environment is active, most terminals show (.venv) before the prompt.
 
 ## Common errors
 
