@@ -21,7 +21,7 @@
 - 16 · Mock Interviews: completed ([spec](specs/mock-interviews/README.md))
 - 17 · Learning Hub Foundation: in progress ([spec](specs/learning-hub-foundation/README.md))
 - 18 · Curriculum Final QA: in progress ([spec](specs/curriculum-qa/README.md))
-- 19 · Visual Identity: planned
+- 19 · Visual Identity: in progress ([spec](specs/visual-identity/README.md))
 - 20 · README & Repository Presentation: planned
 - 21 · Final Release v1.0.0: planned
 

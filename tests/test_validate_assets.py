@@ -1,0 +1,92 @@
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts import validate_assets as assets
+
+
+class VisualIdentityTests(unittest.TestCase):
+    def test_published_inventory(self):
+        self.assertEqual(assets.validate(), [])
+
+    def test_png_requires_signature_and_ihdr(self):
+        data = (assets.ROOT / assets.HUB / "banner.png").read_bytes()
+        self.assertEqual(assets.png_size(data), (1280, 400))
+        with self.assertRaisesRegex(ValueError, "invalid PNG header"):
+            assets.png_size(data[:12] + b"IDAT" + data[16:])
+
+    def test_svg_rejects_shapes_and_attributes_outside_subset(self):
+        source = (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="207" height="34" '
+            'viewBox="0 0 207 34" role="img" aria-labelledby="title">'
+            '<title id="title">Study FastAPI</title>{}</svg>'
+        )
+        for body, issue in (
+            ('<image/>', "forbidden SVG element image"),
+            ('<script/>', "forbidden SVG element script"),
+            ('<animate/>', "forbidden SVG element animate"),
+            ('<text>Live text</text>', "forbidden SVG element text"),
+            ('<path href="https://example.com"/>', "forbidden SVG attribute href"),
+            ('<path onload="handler()"/>', "forbidden SVG attribute onload"),
+            ('<path fill="url(https://example.com/paint)"/>', "must point to a local ID"),
+            ('<path fill="url(#missing)"/>', "must point to a local ID"),
+        ):
+            with self.subTest(body=body), self.assertRaisesRegex(ValueError, issue):
+                assets.parse_svg(source.format(body).encode(), (207, 34))
+        with self.assertRaisesRegex(ValueError, "processing instructions"):
+            assets.parse_svg(b'<?xml-stylesheet href="style.css"?>' + source.format("").encode(), (207, 34))
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            assets.parse_svg(source.format("").encode(), (208, 34))
+        markup = source.format("").replace('aria-labelledby="title"', 'aria-labelledby="other"')
+        with self.assertRaisesRegex(ValueError, "title reference"):
+            assets.parse_svg(markup.encode(), (207, 34))
+
+    def test_legacy_badge_keeps_live_text_and_local_clip(self):
+        path = assets.ROOT / assets.LANG / "language-en-v2.svg"
+        _, title = assets.parse_svg(path.read_bytes(), (207, 34), legacy_text=True)
+        self.assertTrue(title)
+
+    def test_card_counts_checked_in_outlines_and_title(self):
+        data = (assets.ROOT / assets.HUB / "study-guide-card.svg").read_bytes()
+        metrics = assets.card_metrics(assets.ROOT)
+        svg, title = assets.parse_svg(data, (640, 400))
+        assets.check_card(svg, title, metrics)
+        with self.assertRaisesRegex(ValueError, "title counts differ"):
+            assets.check_card(svg, "FastAPI Study Guide — distant total", metrics)
+
+        count_node = next(
+            node for node in svg.findall(assets.SVG + "g") if node.get("aria-label") == str(metrics["Entries"])
+        )
+        count_node.set("aria-label", str(metrics["Entries"] + 1))
+        with self.assertRaisesRegex(ValueError, "card counts differ"):
+            assets.check_card(svg, title, metrics)
+
+    def test_changed_missing_and_extra_files_are_refused(self):
+        folder = Path(tempfile.mkdtemp(prefix="assets-"))
+        self.addCleanup(shutil.rmtree, folder, True)
+        for path in (assets.ASSETS, assets.PROVENANCE.parent, Path("curriculum"), Path("quizzes")):
+            shutil.copytree(assets.ROOT / path, folder / path)
+        self.assertEqual(assets.validate(folder), [])
+        logo, badge = folder / assets.HUB / "logo.svg", folder / assets.HUB / "study-git-en.svg"
+        original = logo.read_bytes()
+        logo.write_bytes(original + b" ")
+        self.assertEqual(assets.validate(folder), [f"{assets.HUB / 'logo.svg'}: SHA-256 differs from provenance"])
+        logo.write_bytes(original)
+        (folder / assets.HUB / "extra.svg").write_bytes(original)
+        self.assertEqual(assets.validate(folder), [f"{assets.HUB / 'extra.svg'}: unexpected asset"])
+        (folder / assets.HUB / "extra.svg").unlink()
+        badge.unlink()
+        self.assertEqual(assets.validate(folder), [f"{assets.HUB / 'study-git-en.svg'}: missing asset"])
+        # A new published entry makes the card wrong until it is drawn again.
+        shutil.copyfile(assets.ROOT / assets.HUB / "study-git-en.svg", badge)
+        bank = folder / "quizzes/bank.json"
+        value = assets.json.loads(bank.read_text(encoding="utf-8"))
+        value["questions"].pop()
+        bank.write_text(assets.json.dumps(value), encoding="utf-8")
+        self.assertEqual(assets.validate(folder),
+                         [f"{assets.HUB / 'study-guide-card.svg'}: card counts differ from the curriculum"])
+
+
+if __name__ == "__main__":
+    unittest.main()
