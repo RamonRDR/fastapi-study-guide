@@ -7,6 +7,7 @@
 - Candidato del Sprint 20: README en el estándar del Learning Hub en tres idiomas, una página generada con las 106 entradas y una comprobación sin conexión de títulos, enlaces, conteos y versiones; ninguna dependencia nueva.
 - Candidato del Sprint 19: identidad visual V1, con un rayo rosa elegido por el mantenedor, 22 archivos originales, 21 badges compartidos y una comprobación sin conexión de archivos, origen y números de la tarjeta; ninguna dependencia nueva.
 - Candidato del Sprint 18: revisión final del currículo en los tres idiomas, con cuatro correcciones en las lecciones (una de ellas sobre CORS con credenciales), y una comprobación de solo lectura de idiomas, direcciones y texto sin terminar en el CI; ninguna dependencia nueva.
+- Sprint 17 fusionado (`7799a14`).
 - Candidato del Sprint 17: contrato de integración con el Learning Hub 1.0.0, schema del lock de revisión, un consumidor de solo lectura que comprueba un commit fijado sin ejecutarlo, y pruebas locales de rollback; sin cambios en el currículo y ninguna dependencia nueva.
 - Sprint 16 fusionado (`211588b`).
 - Candidato del Sprint 16: tres entrevistas simuladas de 30, 45 y 60 minutos con cronogramas, revisiones de código y rúbricas, en tres idiomas; las 106 entradas planificadas están publicadas; ninguna dependencia nueva.
