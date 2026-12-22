@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- macOS leaves the required checks: it runs weekly on `main` and manually before each release; pull requests and `main` run on Ubuntu and Windows (ADR-0010).
 - Sprint 06 candidate: seven M04 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; the lesson smoke also reads header values from request files. No dependency changes.
 - Sprint 05 merged (`5f7fec3`).
 - Sprint 05 candidate: seven M03 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no dependency changes.

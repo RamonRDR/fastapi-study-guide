@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- macOS sale de los checks obligatorios: se ejecuta semanalmente en `main` y manualmente antes de cada release; los pull requests y `main` se ejecutan en Ubuntu y Windows (ADR-0010).
 - Candidato del Sprint 06: siete lecciones del M04 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; el smoke de lecciones también lee valores de headers desde archivos de solicitud. Ninguna dependencia cambia.
 - Sprint 05 fusionado (`5f7fec3`).
 - Candidato del Sprint 05: siete lecciones del M03 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia cambia.

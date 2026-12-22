@@ -41,7 +41,7 @@ Los [casos fijos de contrato](../../../../tests/fixtures/inventory-service/contr
 
 ## 6. Compatibilidad
 
-Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4). El CI se ejecuta en Ubuntu, Windows y macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
+Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4). El CI se ejecuta en Ubuntu y Windows, y semanalmente en macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
 
 ## 7. Límites de ejecución
 
@@ -53,4 +53,4 @@ Un consumidor independiente y de confianza, con contrato versionado y pin y lock
 
 ## Verificación
 
-El CI añade el contrato del currículo a `Repository Quality` y los casos de contrato del Inventory Service a `FastAPI Smoke`, en los tres runners. Las fixtures negativas son mutaciones sintéticas, no currículo. Cada PR sigue necesitando revisión en el HEAD exacto, auditoría separada, autorización explícita de squash y verificación posterior al merge.
+El CI añade el contrato del currículo a `Repository Quality` y los casos de contrato del Inventory Service a `FastAPI Smoke` en todos los runners. Las fixtures negativas son mutaciones sintéticas, no currículo. Cada PR sigue necesitando revisión en el HEAD exacto, auditoría separada, autorización explícita de squash y verificación posterior al merge.
