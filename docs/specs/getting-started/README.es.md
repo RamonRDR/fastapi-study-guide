@@ -12,15 +12,19 @@ Sin verificar en el CI: los instaladores, los scripts de activación, las págin
 
 ## Criterios de aceptación
 
-- [ ] AC-02.01 · Cierre del Sprint 01 registrado y gobernanza sin cambios
-- [ ] AC-02.02 · Especificación trilingüe y alcance de la evidencia
-- [ ] AC-02.03 · Exactamente ocho lecciones del M00, 24 archivos localizados
-- [ ] AC-02.04 · Estructura controlada de lección y navegación validadas
-- [ ] AC-02.05 · 106 IDs, rutas y dependencias preservados; 98 entradas planificadas
-- [ ] AC-02.06 · Los comandos, el código y los resultados publicados coinciden con las comprobaciones fijas
-- [ ] AC-02.07 · Carpetas start y solution separadas y coherentes con las lecciones
-- [ ] AC-02.08 · Práctica solo en loopback, con datos ficticios y sin credenciales
-- [ ] AC-02.09 · Pruebas negativas de publicación y de estructura de lección
-- [ ] AC-02.10 · Seis checks obligatorios aprobados con logs reales
-- [ ] AC-02.11 · Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-02.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-02.01 · Cierre del Sprint 01 registrado y gobernanza sin cambios
+- [x] AC-02.02 · Especificación trilingüe y alcance de la evidencia
+- [x] AC-02.03 · Exactamente ocho lecciones del M00, 24 archivos localizados
+- [x] AC-02.04 · Estructura controlada de lección y navegación validadas
+- [x] AC-02.05 · 106 IDs, rutas y dependencias preservados; 98 entradas planificadas
+- [x] AC-02.06 · Los comandos, el código y los resultados publicados coinciden con las comprobaciones fijas
+- [x] AC-02.07 · Carpetas start y solution separadas y coherentes con las lecciones
+- [x] AC-02.08 · Práctica solo en loopback, con datos ficticios y sin credenciales
+- [x] AC-02.09 · Pruebas negativas de publicación y de estructura de lección
+- [x] AC-02.10 · Seis checks obligatorios aprobados con logs reales
+- [x] AC-02.11 · Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-02.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #3 (HEAD `7a4de02`) pasó los seis checks obligatorios (run 50930217802, intento 2), el Codex Review del HEAD exacto tras un hallazgo corregido y la auditoría separada. Se fusionó por squash con autorización explícita como `421aa35b3986dfbc97126838c5ff5e3b5a300c0a` (tree `76409d3d6c17c2338b12cd8af204d36b315e79fe`). El CI posterior al merge pasó (run 50934781616, intento 2). En las dos runs, el primer intento terminó porque GitHub no tenía un runner macOS disponible.

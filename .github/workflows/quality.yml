@@ -83,3 +83,8 @@ jobs:
         env:
           M00_SMOKE_REQUIRE_CURL: '1'
         run: '"$PY" scripts/m00_smoke.py'
+      - name: Published lesson examples from M01 on (urllib and curl)
+        shell: bash
+        env:
+          LESSON_SMOKE_REQUIRE_CURL: '1'
+        run: '"$PY" -m scripts.lesson_smoke'

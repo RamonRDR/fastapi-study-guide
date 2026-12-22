@@ -4,8 +4,8 @@
 
 - 00 · Discovery & Planning: approved
 - 01 · Project Foundation & Governance: completed
-- 02 · Getting Started & Environment: in progress ([spec](specs/getting-started/README.md))
-- 03 · Path Operations & Routing: planned
+- 02 · Getting Started & Environment: completed ([spec](specs/getting-started/README.md))
+- 03 · Path Operations & Routing: in progress ([spec](specs/path-operations/README.md))
 - 04 · Pydantic Models & Validation: planned
 - 05 · Dependencies & App Structure: planned
 - 06 · Errors & Responses: planned

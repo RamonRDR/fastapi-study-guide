@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; o módulo M00 está publicado, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 e M01 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -18,6 +18,17 @@ Status: em desenvolvimento. Ainda sem release; o módulo M00 está publicado, e 
 6. [Estrutura do projeto e o Inventory Service](../../modules/m00/project-layout/README.pt-BR.md)
 7. [Recarga automática, logs e depuração](../../modules/m00/reload-and-debugging/README.pt-BR.md)
 8. [Chamando sua API com curl e Python](../../modules/m00/calling-your-api/README.pt-BR.md)
+
+## M01 · Path operations e roteamento
+
+1. [Path operations e métodos HTTP](../../modules/m01/path-operations/README.pt-BR.md)
+2. [Parâmetros de path e conversão de tipos](../../modules/m01/path-parameters/README.pt-BR.md)
+3. [Parâmetros de query, valores padrão e opcionais](../../modules/m01/query-parameters/README.pt-BR.md)
+4. [Validando parâmetros com Path e Query](../../modules/m01/parameter-validation/README.pt-BR.md)
+5. [Recebendo um corpo de requisição](../../modules/m01/request-body-basics/README.pt-BR.md)
+6. [Escolhendo status codes](../../modules/m01/status-codes/README.pt-BR.md)
+7. [Lendo headers e cookies](../../modules/m01/headers-and-cookies/README.pt-BR.md)
+8. [Ordem de rotas, conflitos e semântica dos métodos](../../modules/m01/route-order-and-methods/README.pt-BR.md)
 
 ## Projeto
 

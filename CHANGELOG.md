@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 03 candidate: eight M01 lessons in three languages (24 files), with examples, start and solution folders and fixed cases; one shared lesson smoke for every module from M01 on.
+- Sprint 02 merged (`421aa35`).
 - Sprint 02 candidate: eight M00 lessons in three languages (24 files), M00 start and solution folders, fixed M00 smoke with urllib and curl, publication and lesson tests; guide status in-progress.
 - Sprint 01D merged (`5f7b009`); Sprint 01 completed.
 - Sprint 01D candidate: planned curriculum manifest (13 modules, 106 entries), schema, curriculum validator and negative fixtures, preliminary contracts, Inventory Service 0.1.0 read-only skeleton with fixed contract cases.

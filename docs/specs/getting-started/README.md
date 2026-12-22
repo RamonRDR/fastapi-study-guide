@@ -12,15 +12,19 @@ Not verified in CI: the installers, the activation scripts, the browser pages th
 
 ## Acceptance criteria
 
-- [ ] AC-02.01 · Sprint 01 closure recorded and governance unchanged
-- [ ] AC-02.02 · Trilingual specification and evidence scope
-- [ ] AC-02.03 · Exactly eight M00 lessons, 24 localized files
-- [ ] AC-02.04 · Controlled lesson structure and navigation validated
-- [ ] AC-02.05 · 106 IDs, paths and dependencies preserved; 98 entries planned
-- [ ] AC-02.06 · Published commands, code and results match the fixed checks
-- [ ] AC-02.07 · Start and solution folders separate and consistent with the lessons
-- [ ] AC-02.08 · Loopback-only practice with fictional data and no credentials
-- [ ] AC-02.09 · Publication and lesson-structure negative tests
-- [ ] AC-02.10 · Six required checks pass with actual logs
-- [ ] AC-02.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-02.12 · Authorized squash and post-merge closure
+- [x] AC-02.01 · Sprint 01 closure recorded and governance unchanged
+- [x] AC-02.02 · Trilingual specification and evidence scope
+- [x] AC-02.03 · Exactly eight M00 lessons, 24 localized files
+- [x] AC-02.04 · Controlled lesson structure and navigation validated
+- [x] AC-02.05 · 106 IDs, paths and dependencies preserved; 98 entries planned
+- [x] AC-02.06 · Published commands, code and results match the fixed checks
+- [x] AC-02.07 · Start and solution folders separate and consistent with the lessons
+- [x] AC-02.08 · Loopback-only practice with fictional data and no credentials
+- [x] AC-02.09 · Publication and lesson-structure negative tests
+- [x] AC-02.10 · Six required checks pass with actual logs
+- [x] AC-02.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-02.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #3 (HEAD `7a4de02`) passed the six required checks (run 50930217802, attempt 2), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `421aa35b3986dfbc97126838c5ff5e3b5a300c0a` (tree `76409d3d6c17c2338b12cd8af204d36b315e79fe`). Post-merge CI passed (run 50934781616, attempt 2). In both runs the first attempt ended because GitHub had no macOS runner available.
