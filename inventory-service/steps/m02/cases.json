@@ -230,6 +230,12 @@
           "status": 422,
           "type": "application/json",
           "body": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\"],\"msg\":\"Value error, send at least one field\",\"input\":{},\"ctx\":{\"error\":{}}}]}"
+        },
+        {
+          "curl": "curl -i -X PATCH http://127.0.0.1:8000/products/CBL-001 -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m02/requests/blank-name.json\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"name\"],\"msg\":\"Value error, the name must not be blank\",\"input\":\"   \",\"ctx\":{\"error\":{}}}]}"
         }
       ]
     }

@@ -104,6 +104,14 @@ O corpo da requisição está no arquivo `inventory-service/steps/m02/requests/e
 {}
 ```
 
+O corpo da requisição está no arquivo `inventory-service/steps/m02/requests/blank-name.json`:
+
+```json
+{
+  "name": "   "
+}
+```
+
 Execute o exemplo em um terminal:
 
 ```bash
@@ -147,7 +155,7 @@ Trabalhe no arquivo `inventory-service/steps/m02/start/main.py`. Execute-o com e
 python -m uvicorn main:app --app-dir inventory-service/steps/m02/start --host 127.0.0.1 --port 8000
 ```
 
-Crie `ProductPatch`, com nome, preço e quantidade, e adicione PATCH /products/{sku}. Com um `model_validator`, recuse um corpo vazio conferindo `model_fields_set`. Os arquivos practice-create, practice-patch e empty, na pasta requests, servem de teste.
+Crie `ProductPatch`, com nome, preço e quantidade, e adicione PATCH /products/{sku}. Com um `model_validator`, recuse um corpo vazio conferindo `model_fields_set`. Aplique aqui também a regra do nome: coloque a limpeza em uma função e chame-a nos validadores dos dois modelos, para que um PATCH não guarde o que um POST recusa. Os arquivos practice-create, practice-patch, empty e blank-name, na pasta requests, servem de teste.
 
 Para comparar com a referência, pare o seu servidor e execute a solução:
 
@@ -162,6 +170,7 @@ curl http://127.0.0.1:8000/products
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/practice-create.json"
 curl -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/practice-patch.json"
 curl -i -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/empty.json"
+curl -i -X PATCH http://127.0.0.1:8000/products/CBL-001 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/blank-name.json"
 ```
 
 As respostas, na ordem:
@@ -178,6 +187,9 @@ As respostas, na ordem:
 
 422 application/json
 {"detail":[{"type":"value_error","loc":["body"],"msg":"Value error, send at least one field","input":{},"ctx":{"error":{}}}]}
+
+422 application/json
+{"detail":[{"type":"value_error","loc":["body","name"],"msg":"Value error, the name must not be blank","input":"   ","ctx":{"error":{}}}]}
 ```
 
 ## Resumo
