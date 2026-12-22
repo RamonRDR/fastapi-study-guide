@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M08 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M09 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -105,6 +105,16 @@ Status: in development. No release yet; modules M00 to M08 are published, the ot
 5. [Middleware and Request Timing](modules/m08/middleware/README.md)
 6. [Measuring Performance](modules/m08/measuring-performance/README.md)
 7. [Workers, Concurrency and Limits](modules/m08/workers-and-concurrency/README.md)
+
+## M09 · OpenAPI, Contracts & Versioning
+
+1. [How FastAPI Generates OpenAPI](modules/m09/openapi-generation/README.md)
+2. [Documenting Operations](modules/m09/documenting-operations/README.md)
+3. [Customizing the OpenAPI Document](modules/m09/customizing-openapi/README.md)
+4. [Reviewing a Contract Change](modules/m09/contract-review/README.md)
+5. [API Versioning Strategies](modules/m09/versioning-strategies/README.md)
+6. [Deprecation and Sunset](modules/m09/deprecation/README.md)
+7. [GraphQL and WebSockets in Brief](modules/m09/graphql-and-websockets/README.md)
 
 ## Project
 

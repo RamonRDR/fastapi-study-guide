@@ -2553,7 +2553,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/openapi-generation/README.md",
             "pt-BR": "modules/m09/openapi-generation/README.pt-BR.md",
@@ -2586,7 +2586,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/documenting-operations/README.md",
             "pt-BR": "modules/m09/documenting-operations/README.pt-BR.md",
@@ -2619,7 +2619,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/customizing-openapi/README.md",
             "pt-BR": "modules/m09/customizing-openapi/README.pt-BR.md",
@@ -2652,7 +2652,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/contract-review/README.md",
             "pt-BR": "modules/m09/contract-review/README.pt-BR.md",
@@ -2685,7 +2685,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/versioning-strategies/README.md",
             "pt-BR": "modules/m09/versioning-strategies/README.pt-BR.md",
@@ -2718,7 +2718,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/deprecation/README.md",
             "pt-BR": "modules/m09/deprecation/README.pt-BR.md",
@@ -2751,7 +2751,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m09/graphql-and-websockets/README.md",
             "pt-BR": "modules/m09/graphql-and-websockets/README.pt-BR.md",

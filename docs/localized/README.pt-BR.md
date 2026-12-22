@@ -6,7 +6,7 @@
 
 Um guia gratuito, independente e trilíngue de FastAPI do Ramon Rodriguez Learning Hub: path operations e roteamento, modelos e validação com Pydantic, injeção de dependências, erros e respostas, persistência com SQLAlchemy e Alembic, autenticação e autorização, noções de testes, trabalho assíncrono e contratos OpenAPI. A prática constrói uma API de estoque local, na sua própria máquina, ligada a `127.0.0.1`, com SQLite e dados fictícios.
 
-Status: em desenvolvimento. Ainda sem release; os módulos M00 a M08 estão publicados, e os outros módulos estão planejados.
+Status: em desenvolvimento. Ainda sem release; os módulos M00 a M09 estão publicados, e os outros módulos estão planejados.
 
 ## Comece aqui: M00 · Primeiros passos e ambiente
 
@@ -105,6 +105,16 @@ Status: em desenvolvimento. Ainda sem release; os módulos M00 a M08 estão publ
 5. [Middleware e tempo de requisição](../../modules/m08/middleware/README.pt-BR.md)
 6. [Medindo desempenho](../../modules/m08/measuring-performance/README.pt-BR.md)
 7. [Workers, concorrência e limites](../../modules/m08/workers-and-concurrency/README.pt-BR.md)
+
+## M09 · OpenAPI, contratos e versionamento
+
+1. [Como o FastAPI gera o OpenAPI](../../modules/m09/openapi-generation/README.pt-BR.md)
+2. [Documentando operações](../../modules/m09/documenting-operations/README.pt-BR.md)
+3. [Personalizando o documento OpenAPI](../../modules/m09/customizing-openapi/README.pt-BR.md)
+4. [Revisando uma mudança de contrato](../../modules/m09/contract-review/README.pt-BR.md)
+5. [Estratégias de versionamento de API](../../modules/m09/versioning-strategies/README.pt-BR.md)
+6. [Depreciação e sunset](../../modules/m09/deprecation/README.pt-BR.md)
+7. [GraphQL e WebSockets em resumo](../../modules/m09/graphql-and-websockets/README.pt-BR.md)
 
 ## Projeto
 
