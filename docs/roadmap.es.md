@@ -22,7 +22,7 @@
 - 17 · Fundación del Learning Hub: en curso ([especificación](specs/learning-hub-foundation/README.es.md))
 - 18 · QA final del currículo: en curso ([especificación](specs/curriculum-qa/README.es.md))
 - 19 · Identidad visual: en curso ([especificación](specs/visual-identity/README.es.md))
-- 20 · README y presentación del repositorio: planificado
+- 20 · README y presentación del repositorio: en curso ([especificación](specs/repository-presentation/README.es.md))
 - 21 · Release final v1.0.0: planificado
 
 Discovery del Sprint 00 aprobado por el mantenedor el 2026-12-21: FastAPI Study Guide, ID de la guía `fastapi-study-guide`, perfil Standard, el Inventory Service construido con un stack de FastAPI fijado, en loopback y con SQLite, política de dependencias con versiones exactas y hashes, sprints 00–21. Cada PR aún necesita sus propios gates y la autorización de squash. La integración con el Learning Hub después de la release requiere aprobación separada.

@@ -55,6 +55,8 @@ jobs:
         run: python -m scripts.curriculum_qa
       - name: Visual identity files, origin and card numbers (offline)
         run: python -m scripts.validate_assets
+      - name: README presentation and curriculum index (offline)
+        run: python -m scripts.presentation
       - name: Unit tests (standard library only)
         env:
           LEARNING_HUB_REQUIRE_PIN: '1'
