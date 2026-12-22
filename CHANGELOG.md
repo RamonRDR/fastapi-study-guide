@@ -6,7 +6,9 @@
 
 - Sprint 07 candidate: nine M05 lessons in three languages (27 files), with examples, start and solution folders and fixed cases; SQLAlchemy 2.1.10 and Alembic 1.20.1 enter the hashed lock, and the lesson smoke runs fixed migration commands on disposable SQLite files.
 - Sprint 06 candidate: seven M04 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; the lesson smoke also reads header values from request files. No dependency changes.
+- Sprint 05 merged (`5f7fec3`).
 - Sprint 05 candidate: seven M03 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no dependency changes.
+- Sprint 04 merged (`18a43f3`).
 - Sprint 04 candidate: nine M02 lessons in three languages (27 files), with examples, start and solution folders and fixed cases; no dependency changes.
 - Sprint 03 merged (`b95bb35`).
 - Sprint 03 candidate: eight M01 lessons in three languages (24 files), with examples, start and solution folders and fixed cases; one shared lesson smoke for every module from M01 on.
