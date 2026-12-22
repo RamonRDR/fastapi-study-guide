@@ -146,7 +146,7 @@ Requisitos:
 - `GET /stock/{sku}` devuelve `sku` y `quantity`, o 404.
 - `PUT /stock/{sku}` recibe `quantity`, cero o más, y devuelve el stock nuevo, o 404.
 - El cambio exige el header `X-API-Key` con el valor de la variable de entorno `INVENTORY_API_KEY`, que el verificador define. Sin la clave correcta, la respuesta es 401 con `WWW-Authenticate: APIKey`.
-- La clave se comprueba primero: un cliente sin ella no descubre si el producto existe o si el cuerpo es válido.
+- La clave se comprueba primero: un cliente sin ella no descubre si el producto existe o si la cantidad es válida. La excepción es un cuerpo que no es JSON: FastAPI lee el cuerpo antes de las dependencias y responde 422, y el verificador no prueba este caso.
 
 Comprueba tu solución:
 

@@ -987,9 +987,9 @@
      "es": "El cambio exige el header `X-API-Key` con el valor de la variable de entorno `INVENTORY_API_KEY`, que el verificador define. Sin la clave correcta, la respuesta es 401 con `WWW-Authenticate: APIKey`."
     },
     {
-     "en": "The key is checked first: a client without it does not learn whether the product exists or the body is valid.",
-     "pt-BR": "A chave é conferida primeiro: um cliente sem ela não descobre se o produto existe ou se o corpo é válido.",
-     "es": "La clave se comprueba primero: un cliente sin ella no descubre si el producto existe o si el cuerpo es válido."
+     "en": "The key is checked first: a client without it does not learn whether the product exists or the quantity is valid. The exception is a body that is not JSON: FastAPI reads the body before the dependencies and answers 422, and the checker does not test this case.",
+     "pt-BR": "A chave é conferida primeiro: um cliente sem ela não descobre se o produto existe ou se a quantidade é válida. A exceção é um corpo que não é JSON: o FastAPI lê o corpo antes das dependências e responde 422, e o verificador não testa esse caso.",
+     "es": "La clave se comprueba primero: un cliente sin ella no descubre si el producto existe o si la cantidad es válida. La excepción es un cuerpo que no es JSON: FastAPI lee el cuerpo antes de las dependencias y responde 422, y el verificador no prueba este caso."
     }
    ],
    "environment": {
