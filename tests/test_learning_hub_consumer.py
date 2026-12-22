@@ -219,9 +219,17 @@ class LearningHubConsumerTests(unittest.TestCase):
         current, candidate = object(), self.repo.lock(minimal())
         for target in ("stage", "check_content"):
             with self.subTest(target=target), patch.object(hub, target, side_effect=OSError(28, "No space left")):
-                self.assertIn("could not be staged: No space left", self.rejected(candidate))
+                self.assertIn("could not be read or staged: No space left", self.rejected(candidate))
                 self.assertIs(choose(current, candidate, lambda lock: validate(self.repo.folder, lock_bytes(lock))),
                               current)
+        # An incomplete clone: the tree names a blob that is not there.
+        entries = minimal()
+        lock = self.repo.lock(entries)
+        tree = git(self.repo.folder, "ls-tree", lock["tree"]) + "\n100644 blob %s\tabsent.md\n" % ("1" * 40)
+        lock["tree"] = git(self.repo.folder, "mktree", "--missing", data=tree.encode())
+        lock["revision"] = git(self.repo.folder, "commit-tree", lock["tree"], "-m", "fixture")
+        self.assertIn("file missing from the repository: absent.md", self.rejected(lock))
+        self.assertIs(choose(current, lock, lambda lock: validate(self.repo.folder, lock_bytes(lock))), current)
         self.assertIs(choose(current, b"[" * 200000, lambda lock: validate(self.repo.folder, lock)), current)
 
     def test_locked_blobs_must_match(self):
