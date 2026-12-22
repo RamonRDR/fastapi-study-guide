@@ -73,10 +73,26 @@ def by_header(response: Response, x_api_version: Annotated[Literal["1", "2"], He
     return product(int(x_api_version))
 
 
+def quality(accept: str, media_type: str) -> float:
+    """Return the q of the most specific range of Accept that includes the media type."""
+    found, q = 0, 0.0
+    for item in accept.lower().split(","):
+        name, *parameters = (part.strip() for part in item.split(";"))
+        level = {"*/*": 1, "application/*": 2, media_type: 3}.get(name, 0)
+        if level > found:
+            weights = [p[2:] for p in parameters if p.startswith("q=")]
+            try:
+                found, q = level, float(weights[0]) if weights else 1.0
+            except ValueError:
+                continue  # A range with an invalid weight is ignored.
+    return q
+
+
 @app.get("/by-media-type")
 def by_media_type(accept: Annotated[str, Header()] = "*/*"):
-    wanted = "application/vnd.inventory.v1+json" if accept == "*/*" else accept
-    if wanted not in MEDIA_TYPES:
+    # On a tie, max keeps the first one: version 1, so old clients do not break.
+    wanted = max(MEDIA_TYPES, key=lambda media_type: quality(accept, media_type))
+    if quality(accept, wanted) <= 0:
         raise HTTPException(406, {"supported": list(MEDIA_TYPES)})
     body = product(MEDIA_TYPES[wanted]).model_dump_json()
     return Response(body, media_type=wanted, headers={"Vary": "Accept"})
@@ -96,6 +112,9 @@ curl http://127.0.0.1:8000/v2/product
 curl -i http://127.0.0.1:8000/by-header -H "X-API-Version: 2"
 curl http://127.0.0.1:8000/by-header
 curl -i http://127.0.0.1:8000/by-media-type -H "Accept: application/vnd.inventory.v2+json"
+curl http://127.0.0.1:8000/by-media-type -H "Accept: application/vnd.inventory.v1+json;q=0.5, application/vnd.inventory.v2+json"
+curl http://127.0.0.1:8000/by-media-type -H "Accept: application/*"
+curl http://127.0.0.1:8000/by-media-type -H "Accept: */*, application/vnd.inventory.v1+json;q=0"
 curl -i http://127.0.0.1:8000/by-media-type -H "Accept: application/vnd.inventory.v3+json"
 ```
 
@@ -121,11 +140,20 @@ vary: X-API-Version
 vary: Accept
 {"sku":"CBL-001","price_cents":1290}
 
+200 application/vnd.inventory.v2+json
+{"sku":"CBL-001","price_cents":1290}
+
+200 application/vnd.inventory.v1+json
+{"sku":"CBL-001","price":12.9}
+
+200 application/vnd.inventory.v2+json
+{"sku":"CBL-001","price_cents":1290}
+
 406 application/json
 {"detail":{"supported":["application/vnd.inventory.v1+json","application/vnd.inventory.v2+json"]}}
 ```
 
-Version 1 gives the price in float and version 2 in cents. In the header, without a value, the answer was version 1, so old clients did not break. `Vary` tells the caches that the answer depends on that header. An unknown media type received 406 with the list of the accepted ones.
+Version 1 gives the price in float and version 2 in cents. In the header, without a value, the answer was version 1, so old clients did not break. `Vary` tells the caches that the answer depends on that header. With two media types in `Accept`, the weight `q` decided; with `application/*`, both were equal and version 1 answered. An unknown media type received 406 with the list of the accepted ones.
 
 ## Common errors
 

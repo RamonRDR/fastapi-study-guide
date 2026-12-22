@@ -110,6 +110,24 @@
           "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
         },
         {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: application/vnd.inventory.v1+json;q=0.5, application/vnd.inventory.v2+json\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v2+json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: application/*\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v1+json",
+          "body": "{\"sku\":\"CBL-001\",\"price\":12.9}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/by-media-type -H \"Accept: */*, application/vnd.inventory.v1+json;q=0\"",
+          "status": 200,
+          "type": "application/vnd.inventory.v2+json",
+          "body": "{\"sku\":\"CBL-001\",\"price_cents\":1290}"
+        },
+        {
           "curl": "curl -i http://127.0.0.1:8000/by-media-type -H \"Accept: application/vnd.inventory.v3+json\"",
           "status": 406,
           "type": "application/json",
