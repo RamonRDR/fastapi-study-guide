@@ -12,15 +12,19 @@ Not verified: the evidence of five answers about the order without ORDER BY, the
 
 ## Acceptance criteria
 
-- [ ] AC-14.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-14.02 · Trilingual specification and evidence scope
-- [ ] AC-14.03 · Exactly three quizzes and one challenge page, 12 localized files
-- [ ] AC-14.04 · 36 questions, 12 for each level, with one right answer
-- [ ] AC-14.05 · 12 challenges, four for each level, with start and solution
-- [ ] AC-14.06 · 106 IDs, paths and dependencies preserved; 4 entries planned
-- [ ] AC-14.07 · Deterministic grading, without AI
-- [ ] AC-14.08 · All scenarios fail with start.py and pass with solution.py
-- [ ] AC-14.09 · Negative tests of the catalogs, the grading and the checker
-- [ ] AC-14.10 · The required checks pass with actual logs
-- [ ] AC-14.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-14.12 · Authorized squash and post-merge closure
+- [x] AC-14.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-14.02 · Trilingual specification and evidence scope
+- [x] AC-14.03 · Exactly three quizzes and one challenge page, 12 localized files
+- [x] AC-14.04 · 36 questions, 12 for each level, with one right answer
+- [x] AC-14.05 · 12 challenges, four for each level, with start and solution
+- [x] AC-14.06 · 106 IDs, paths and dependencies preserved; 4 entries planned
+- [x] AC-14.07 · Deterministic grading, without AI
+- [x] AC-14.08 · All scenarios fail with start.py and pass with solution.py
+- [x] AC-14.09 · Negative tests of the catalogs, the grading and the checker
+- [x] AC-14.10 · The required checks pass with actual logs
+- [x] AC-14.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-14.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #16 (HEAD `9119432`) passed the required checks (run 51181931794, attempt 1), Codex Review on its exact HEAD after two resolved findings, and the separate audit. It was squashed with explicit authorization as `6d7386b6abe35d279d03a19cd0eb136d3f710a20` (tree `e7da5a81959c133ca2111467a83f4f5860871c24`). Post-merge CI passed (run 51182862291, attempt 1).

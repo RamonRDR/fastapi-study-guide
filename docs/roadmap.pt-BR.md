@@ -16,7 +16,7 @@
 - 11 · OpenAPI, contratos e versionamento: concluída ([especificação](specs/openapi-versioning/README.pt-BR.md))
 - 12 · Projetos práticos: concluída ([especificação](specs/practical-projects/README.pt-BR.md))
 - 13 · Referência do FastAPI: concluída ([especificação](specs/fastapi-reference/README.pt-BR.md))
-- 14 · Quizzes e desafios: em andamento ([especificação](specs/quizzes-and-challenges/README.pt-BR.md))
+- 14 · Quizzes e desafios: concluída ([especificação](specs/quizzes-and-challenges/README.pt-BR.md))
 - 15 · Entrevistas técnicas: em andamento ([especificação](specs/technical-questions/README.pt-BR.md))
 - 16 · Simulados de entrevista: planejada
 - 17 · Fundação do Learning Hub: planejada
