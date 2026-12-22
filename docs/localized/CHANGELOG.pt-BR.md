@@ -6,6 +6,7 @@
 
 - Candidato da Sprint 16: três entrevistas simuladas de 30, 45 e 60 minutos com cronogramas, revisões de código e rubricas, em três idiomas; as 106 entradas planejadas estão publicadas; nenhuma dependência nova.
 - Candidato da Sprint 15: 24 perguntas de entrevista técnica com respostas de exemplo, rubricas para autoavaliação e perguntas de continuação, em três idiomas; nenhuma dependência nova.
+- Sprint 14 mergeada (`6d7386b`).
 - Candidato da Sprint 14: 36 questões de quiz com correção determinística e 12 desafios conferidos por casos fixos, em três idiomas; nenhuma dependência nova.
 - Sprint 13 mergeada (`9b31daf`).
 - Candidato da Sprint 13: a referência do FastAPI do M11, com 100 entradas em 12 categorias e três idiomas (36 arquivos), gerada de um só catálogo, com exemplos executados; nenhuma dependência nova.

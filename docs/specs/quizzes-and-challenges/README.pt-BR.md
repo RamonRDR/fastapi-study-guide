@@ -12,15 +12,19 @@ Não verificados: a evidência de cinco respostas, sobre a ordem sem ORDER BY, o
 
 ## Critérios de aceite
 
-- [ ] AC-14.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-14.02 · Especificação trilíngue e escopo da evidência
-- [ ] AC-14.03 · Exatamente três quizzes e uma página de desafios, 12 arquivos localizados
-- [ ] AC-14.04 · 36 questões, 12 por nível, com uma resposta certa
-- [ ] AC-14.05 · 12 desafios, quatro por nível, com início e solução
-- [ ] AC-14.06 · 106 IDs, caminhos e dependências preservados; 4 entradas planejadas
-- [ ] AC-14.07 · Correção determinística, sem IA
-- [ ] AC-14.08 · Todos os cenários falham com start.py e passam com solution.py
-- [ ] AC-14.09 · Testes negativos dos catálogos, da correção e do verificador
-- [ ] AC-14.10 · Checks obrigatórios aprovados com logs reais
-- [ ] AC-14.11 · Codex Review no HEAD exato e auditoria separada
-- [ ] AC-14.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-14.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-14.02 · Especificação trilíngue e escopo da evidência
+- [x] AC-14.03 · Exatamente três quizzes e uma página de desafios, 12 arquivos localizados
+- [x] AC-14.04 · 36 questões, 12 por nível, com uma resposta certa
+- [x] AC-14.05 · 12 desafios, quatro por nível, com início e solução
+- [x] AC-14.06 · 106 IDs, caminhos e dependências preservados; 4 entradas planejadas
+- [x] AC-14.07 · Correção determinística, sem IA
+- [x] AC-14.08 · Todos os cenários falham com start.py e passam com solution.py
+- [x] AC-14.09 · Testes negativos dos catálogos, da correção e do verificador
+- [x] AC-14.10 · Checks obrigatórios aprovados com logs reais
+- [x] AC-14.11 · Codex Review no HEAD exato e auditoria separada
+- [x] AC-14.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #16 (HEAD `9119432`) passou nos checks obrigatórios (run 51181931794, tentativa 1), no Codex Review do HEAD exato depois de dois achados resolvidos e na auditoria separada. Foi mergeado por squash com autorização explícita como `6d7386b6abe35d279d03a19cd0eb136d3f710a20` (tree `e7da5a81959c133ca2111467a83f4f5860871c24`). O CI pós-merge passou (run 51182862291, tentativa 1).

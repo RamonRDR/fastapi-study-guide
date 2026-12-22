@@ -16,7 +16,7 @@
 - 11 · OpenAPI, Contracts & Versioning: completed ([spec](specs/openapi-versioning/README.md))
 - 12 · Practical Projects: completed ([spec](specs/practical-projects/README.md))
 - 13 · FastAPI Reference: completed ([spec](specs/fastapi-reference/README.md))
-- 14 · Quizzes & Challenges: in progress ([spec](specs/quizzes-and-challenges/README.md))
+- 14 · Quizzes & Challenges: completed ([spec](specs/quizzes-and-challenges/README.md))
 - 15 · Technical Interviews: in progress ([spec](specs/technical-questions/README.md))
 - 16 · Mock Interviews: in progress ([spec](specs/mock-interviews/README.md))
 - 17 · Learning Hub Foundation: planned
