@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI(title="Input and output models")
@@ -38,5 +38,7 @@ def create_product(product: ProductCreate) -> ProductRead:
 
 @app.put("/products/{product_id}")
 def replace_product(product_id: int, product: ProductUpdate) -> ProductRead:
+    if product_id not in rows:
+        raise HTTPException(404, "Product not found.")
     rows[product_id].update(product.model_dump())
     return ProductRead(**rows[product_id])

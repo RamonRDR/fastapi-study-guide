@@ -25,7 +25,7 @@ La fila guardada tiene un costo que ningún modelo de salida declara:
 El ejemplo es el archivo `inventory-service/steps/m02/examples/input_output_models.py`:
 
 ```python
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI(title="Input and output models")
@@ -65,6 +65,8 @@ def create_product(product: ProductCreate) -> ProductRead:
 
 @app.put("/products/{product_id}")
 def replace_product(product_id: int, product: ProductUpdate) -> ProductRead:
+    if product_id not in rows:
+        raise HTTPException(404, "Product not found.")
     rows[product_id].update(product.model_dump())
     return ProductRead(**rows[product_id])
 ```
@@ -128,7 +130,7 @@ Estos son el estado, el media type y el cuerpo de cada respuesta, en el mismo or
 {"id":1,"sku":"CBL-002","name":"HDMI cable 2 m, black","price_cents":2590}
 ```
 
-El cliente recibió un id que no eligió, y el costo nunca apareció. El intento de elegir el id se rechazó con `extra_forbidden`. El PUT conservó el id y el SKU, porque `ProductUpdate` no los tiene.
+El cliente recibió un id que no eligió, y el costo nunca apareció. El intento de elegir el id se rechazó con `extra_forbidden`. El PUT conservó el id y el SKU, porque `ProductUpdate` no los tiene. El PUT a un producto que no existe recibió 404.
 
 ## Errores comunes
 

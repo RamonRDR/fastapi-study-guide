@@ -25,7 +25,7 @@ The stored row has a cost that no output model declares:
 The example is the file `inventory-service/steps/m02/examples/input_output_models.py`:
 
 ```python
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI(title="Input and output models")
@@ -65,6 +65,8 @@ def create_product(product: ProductCreate) -> ProductRead:
 
 @app.put("/products/{product_id}")
 def replace_product(product_id: int, product: ProductUpdate) -> ProductRead:
+    if product_id not in rows:
+        raise HTTPException(404, "Product not found.")
     rows[product_id].update(product.model_dump())
     return ProductRead(**rows[product_id])
 ```
@@ -128,7 +130,7 @@ These are the status, the media type and the body of each response, in the same 
 {"id":1,"sku":"CBL-002","name":"HDMI cable 2 m, black","price_cents":2590}
 ```
 
-The client received an id that it did not choose, and the cost never appeared. The attempt to choose the id was refused with `extra_forbidden`. The PUT kept the id and the SKU, because `ProductUpdate` does not have them.
+The client received an id that it did not choose, and the cost never appeared. The attempt to choose the id was refused with `extra_forbidden`. The PUT kept the id and the SKU, because `ProductUpdate` does not have them. The PUT to a product that does not exist received 404.
 
 ## Common errors
 
