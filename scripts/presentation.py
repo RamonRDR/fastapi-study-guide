@@ -43,12 +43,12 @@ GITHUB = "https://github.com/RamonRDR"
 REPO = GITHUB + "/fastapi-study-guide"
 ACTIONS = REPO + "/actions/workflows/quality.yml"
 # Evidence of the static counts: a successful run on main, read from its job logs.
-RUN = "51197246081"
+RUN = "51201905181"
 RUN_URL = f"{REPO}/actions/runs/{RUN}"
-TREE = "10b03619"
-MAIN = "7799a14"
+TREE = "8caa1d6f"
+MAIN = "022fcc1"
 DAY = ("2026", "12", "22")
-UNIT_TESTS, RUNTIME_TESTS = 107, 33
+UNIT_TESTS, RUNTIME_TESTS = 122, 33
 BADGE_SIZE = 'width="207" height="34"'
 LABELS = {
     "en": {
