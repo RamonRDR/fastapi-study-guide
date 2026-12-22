@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Sprint 12 candidate: eight M10 practical projects in three languages (24 files), with start and solution folders, fixed tests, rubrics and a project smoke; no new dependency.
+- Sprint 11 merged (`4622ec2`).
 - Sprint 11 candidate: seven M09 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.
 - Sprint 10 merged (`8755314`).
 - Sprint 10 candidate: seven M08 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.

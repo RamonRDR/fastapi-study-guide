@@ -5,6 +5,7 @@
 ## Não lançado
 
 - Candidato da Sprint 12: oito projetos práticos do M10 em três idiomas (24 arquivos), com pastas start e solution, testes fixos, rubricas e um smoke de projetos; nenhuma dependência nova.
+- Sprint 11 mergeada (`4622ec2`).
 - Candidato da Sprint 11: sete lições do M09 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência nova.
 - Sprint 10 mergeada (`8755314`).
 - Candidato da Sprint 10: sete lições do M08 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência nova.

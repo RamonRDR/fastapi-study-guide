@@ -13,7 +13,7 @@
 - 08 · Authentication, Authorization & Security: completed ([spec](specs/authentication-security/README.md))
 - 09 · Testing FastAPI Apps: completed ([spec](specs/testing-applications/README.md))
 - 10 · Async, Background Tasks & Performance: completed ([spec](specs/async-performance/README.md))
-- 11 · OpenAPI, Contracts & Versioning: in progress ([spec](specs/openapi-versioning/README.md))
+- 11 · OpenAPI, Contracts & Versioning: completed ([spec](specs/openapi-versioning/README.md))
 - 12 · Practical Projects: in progress ([spec](specs/practical-projects/README.md))
 - 13 · FastAPI Reference: planned
 - 14 · Quizzes & Challenges: planned
