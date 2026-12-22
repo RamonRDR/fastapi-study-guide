@@ -70,7 +70,7 @@ The dictionary has the key priceCents, not price. The marker line under the code
 
 ## Common errors
 
-Looking for the cause in the curl output: the client only gets a generic text, and the cause is in the server terminal. Reading only the first line of the traceback: start from the last one. Nothing reloads: the file is outside --reload-dir or was not saved. A syntax error during reload: fix and save the file, and Uvicorn tries again.
+Looking for the cause in the curl output: the client only gets a generic text, and the cause is in the server terminal. Reading only the first line of the traceback: start from the last one. Nothing reloads: the file is outside --reload-dir or was not saved. A syntax error during reload: requests wait without an answer until you fix and save the file, and then Uvicorn tries again.
 
 ## Safety
 

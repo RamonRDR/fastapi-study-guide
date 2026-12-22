@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 03: ocho lecciones del M01 en tres idiomas (24 archivos), con carpetas de ejemplos, start y solution y casos fijos; un smoke de lecciones único para todos los módulos a partir del M01.
+- Sprint 02 fusionado (`421aa35`).
 - Candidato del Sprint 02: ocho lecciones del M00 en tres idiomas (24 archivos), carpetas start y solution del M00, smoke fijo del M00 con urllib y curl, pruebas de publicación y de las lecciones; estado de la guía in-progress.
 - Sprint 01D fusionado (`5f7b009`); Sprint 01 completado.
 - Candidato del Sprint 01D: manifiesto planificado del currículo (13 módulos, 106 entradas), schema, validador del currículo y fixtures negativas, contratos preliminares, esqueleto de solo lectura del Inventory Service 0.1.0 con casos fijos de contrato.

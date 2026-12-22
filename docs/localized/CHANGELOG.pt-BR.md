@@ -4,6 +4,8 @@
 
 ## Não lançado
 
+- Candidato da Sprint 03: oito lições do M01 em três idiomas (24 arquivos), com pastas de exemplos, start e solution e casos fixos; um smoke de lições único para todos os módulos a partir do M01.
+- Sprint 02 mergeada (`421aa35`).
 - Candidato da Sprint 02: oito lições do M00 em três idiomas (24 arquivos), pastas start e solution do M00, smoke fixo do M00 com urllib e curl, testes de publicação e das lições; status do guia in-progress.
 - Sprint 01D mergeada (`5f7b009`); Sprint 01 concluída.
 - Candidato da Sprint 01D: manifesto planejado do currículo (13 módulos, 106 entradas), schema, validador do currículo e fixtures negativas, contratos preliminares, esqueleto só de leitura do Inventory Service 0.1.0 com casos fixos de contrato.

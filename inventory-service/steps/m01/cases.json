@@ -1,0 +1,320 @@
+{
+  "path-operations": [
+    {
+      "server": "python -m uvicorn path_operations:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/counter",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"value\":0,\"reviewed\":false}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/counter/entries",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"value\":1,\"reviewed\":false}"
+        },
+        {
+          "curl": "curl -X PUT http://127.0.0.1:8000/counter",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"value\":100,\"reviewed\":false}"
+        },
+        {
+          "curl": "curl -X PATCH http://127.0.0.1:8000/counter",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"value\":100,\"reviewed\":true}"
+        },
+        {
+          "curl": "curl -X DELETE http://127.0.0.1:8000/counter",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"value\":0,\"reviewed\":false}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/counter/entries",
+          "status": 405,
+          "type": "application/json",
+          "body": "{\"detail\":\"Method Not Allowed\"}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m01/start --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "path-parameters": [
+    {
+      "server": "python -m uvicorn path_parameters:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/7",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"productId\":7,\"next\":8}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/abc",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/categories/lighting",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"category\":\"lighting\",\"isLighting\":true}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/categories/food",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"enum\",\"loc\":[\"path\",\"category\"],\"msg\":\"Input should be 'cables' or 'lighting'\",\"input\":\"food\",\"ctx\":{\"expected\":\"'cables' or 'lighting'\"}}]}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/files/manuals/lamp.pdf",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"filePath\":\"manuals/lamp.pdf\"}"
+        }
+      ]
+    }
+  ],
+  "query-parameters": [
+    {
+      "server": "python -m uvicorn query_parameters:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?category=cables\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"category\":\"cables\",\"limit\":10,\"inStock\":null}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?category=cables&limit=5&in_stock=yes\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"category\":\"cables\",\"limit\":5,\"inStock\":true}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"category\"],\"msg\":\"Field required\",\"input\":null}]}"
+        },
+        {
+          "curl": "curl -i \"http://127.0.0.1:8000/products?category=cables&limit=five\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"five\"}]}"
+        }
+      ]
+    }
+  ],
+  "parameter-validation": [
+    {
+      "server": "python -m uvicorn parameter_validation:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/cbl-1",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"path\",\"sku\"],\"msg\":\"String should match pattern '^[A-Z]{3}-[0-9]{3}$'\",\"input\":\"cbl-1\",\"ctx\":{\"pattern\":\"^[A-Z]{3}-[0-9]{3}$\"}}]}"
+        },
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?limit=5&max-price=2000&tag=new&tag=usb\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"limit\":5,\"maxPrice\":2000,\"tags\":[\"new\",\"usb\"]}"
+        },
+        {
+          "curl": "curl -i \"http://127.0.0.1:8000/products?limit=500\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 50\",\"input\":\"500\",\"ctx\":{\"le\":50}}]}"
+        }
+      ]
+    }
+  ],
+  "request-body-basics": [
+    {
+      "server": "python -m uvicorn request_body_basics:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -X POST \"http://127.0.0.1:8000/warehouses/3/entries?dry_run=true\" -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m01/requests/entry.json\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"warehouseId\":3,\"dryRun\":true,\"entry\":{\"sku\":\"CBL-001\",\"quantity\":25,\"note\":null},\"boxes\":2}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/warehouses/3/entries -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m01/requests/entry-invalid.json\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"quantity\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"many\"}]}"
+        }
+      ]
+    }
+  ],
+  "status-codes": [
+    {
+      "server": "python -m uvicorn status_codes:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/tasks",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"id\":2,\"title\":\"New task\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/reports",
+          "status": 202,
+          "type": "application/json",
+          "body": "{\"message\":\"The report was requested.\"}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/tasks/1",
+          "status": 204,
+          "type": "application/json",
+          "body": ""
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/tasks",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"2\":\"New task\"}"
+        }
+      ]
+    }
+  ],
+  "headers-and-cookies": [
+    {
+      "server": "python -m uvicorn headers_and_cookies:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/context -H \"X-Request-ID: abc-123\" -H \"Accept-Language: pt-BR\" -b \"theme=dark\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"requestId\":\"abc-123\",\"language\":\"pt-BR\",\"theme\":\"dark\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/context",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"requestId\":null,\"language\":\"en\",\"theme\":\"light\"}"
+        }
+      ]
+    }
+  ],
+  "route-order-and-methods": [
+    {
+      "server": "python -m uvicorn route_order_and_methods:app --app-dir inventory-service/steps/m01/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/drafts/latest",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"read_draft\",\"name\":\"latest\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/latest",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"latest_product\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"read_product\",\"sku\":\"CBL-001\"}"
+        },
+        {
+          "curl": "curl -X PUT \"http://127.0.0.1:8000/stock/CBL-001?quantity=50\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":50}"
+        },
+        {
+          "curl": "curl -X PUT \"http://127.0.0.1:8000/stock/CBL-001?quantity=50\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":50}"
+        },
+        {
+          "curl": "curl -X POST \"http://127.0.0.1:8000/stock/CBL-001/arrivals?quantity=50\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":100}"
+        },
+        {
+          "curl": "curl -X POST \"http://127.0.0.1:8000/stock/CBL-001/arrivals?quantity=50\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":150}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m01/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl \"http://127.0.0.1:8000/products?category=cables\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"category\":\"cables\",\"priceCents\":1290,\"quantity\":120}]"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/cheapest",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"category\":\"cables\",\"priceCents\":1290,\"quantity\":120}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/LMP-001 -H \"X-Request-ID: abc-123\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"category\":\"lighting\",\"priceCents\":8990,\"quantity\":15,\"requestId\":\"abc-123\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m01/requests/new-product.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"name\":\"HDMI cable 2 m\",\"category\":\"cables\",\"priceCents\":2490,\"quantity\":40,\"sku\":\"CBL-002\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m01/requests/new-product.json\"",
+          "status": 409,
+          "type": "application/json",
+          "body": "{\"detail\":\"This SKU already exists.\"}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/products/CBL-002",
+          "status": 204,
+          "type": "application/json",
+          "body": ""
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/CBL-002",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        }
+      ]
+    }
+  ]
+}

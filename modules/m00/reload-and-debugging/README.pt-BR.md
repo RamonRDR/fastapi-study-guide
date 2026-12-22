@@ -70,7 +70,7 @@ O dicionário tem a chave priceCents, e não price. A linha de marcação abaixo
 
 ## Erros comuns
 
-Procurar a causa na saída do curl: o cliente só recebe um texto genérico, e a causa está no terminal do servidor. Ler só a primeira linha do traceback: comece pela última. Nada recarrega: o arquivo está fora do --reload-dir ou não foi salvo. Um erro de sintaxe durante a recarga: corrija e salve o arquivo, e o Uvicorn tenta de novo.
+Procurar a causa na saída do curl: o cliente só recebe um texto genérico, e a causa está no terminal do servidor. Ler só a primeira linha do traceback: comece pela última. Nada recarrega: o arquivo está fora do --reload-dir ou não foi salvo. Um erro de sintaxe durante a recarga: as requisições ficam esperando sem resposta até você corrigir e salvar o arquivo, e então o Uvicorn tenta de novo.
 
 ## Segurança
 
