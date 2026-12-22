@@ -6,4 +6,6 @@ Status: proposed in the bootstrap PR; accepted only after its authorized squash.
 
 Python 3.12 is the version verified in CI on Ubuntu, Windows and macOS. Python 3.11 is the declared floor, because the pinned FastAPI requires it, and stays unverified until CI covers it. Commands are shown for Bash/Zsh and PowerShell where they differ (virtual environment activation, environment variables and paths). A platform, Python version or package version is supported only with CI evidence; anything else is marked unverified.
 
+Revision of 2026-12-22, accepted only after its authorized squash: Ubuntu and Windows are verified and required on every pull request and on `main`. macOS is verified by a weekly run on `main` and by a manual run before each release, and is not a required check. Reason: GitHub often had no macOS runner available, and the jobs waited much longer than they ran. Consequence: an error that happens only on macOS may be found after a merge. A release needs a manual run of its exact commit that passed on the three systems.
+
 Revisit through a reviewed ADR; preserve prior revisions.

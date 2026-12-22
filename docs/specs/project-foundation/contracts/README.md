@@ -41,7 +41,7 @@ The [fixed contract cases](../../../../tests/fixtures/inventory-service/contract
 
 ## 6. Compatibility
 
-Python 3.12 with the hashed lock (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4). CI runs on Ubuntu, Windows and macOS; other versions and platforms stay unverified until there is evidence.
+Python 3.12 with the hashed lock (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4). CI runs on Ubuntu and Windows, and weekly on macOS; other versions and platforms stay unverified until there is evidence.
 
 ## 7. Runtime boundaries
 
@@ -53,4 +53,4 @@ An independent trusted consumer with a versioned contract and an exact approved 
 
 ## Verification
 
-CI adds the curriculum contract to `Repository Quality` and the Inventory Service contract cases to `FastAPI Smoke`, on the three runners. Negative fixtures are synthetic mutations, not curriculum. Each PR still needs review on its exact HEAD, a separate audit, explicit squash authorization and post-merge verification.
+CI adds the curriculum contract to `Repository Quality` and the Inventory Service contract cases to `FastAPI Smoke` on every runner. Negative fixtures are synthetic mutations, not curriculum. Each PR still needs review on its exact HEAD, a separate audit, explicit squash authorization and post-merge verification.
