@@ -263,4 +263,4 @@ python -m scripts.challenge signed-webhook
 
 ## Navegación
 
-[Guía](../docs/localized/README.es.md) · [Anterior: Quiz Senior](../quizzes/senior/README.es.md)
+[Guía](../docs/localized/README.es.md) · [Anterior: Quiz Senior](../quizzes/senior/README.es.md) · [Siguiente: Preguntas de entrevista técnica](../interviews/questions/README.es.md)

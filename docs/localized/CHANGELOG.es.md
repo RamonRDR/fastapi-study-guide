@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 15: 24 preguntas de entrevista técnica con respuestas de ejemplo, rúbricas para autoevaluación y preguntas de seguimiento, en tres idiomas; ninguna dependencia nueva.
+- Sprint 14 fusionado (`6d7386b`).
 - Candidato del Sprint 14: 36 preguntas de quiz con corrección determinista y 12 desafíos comprobados con casos fijos, en tres idiomas; ninguna dependencia nueva.
 - Sprint 13 fusionado (`9b31daf`).
 - Candidato del Sprint 13: la referencia de FastAPI del M11, con 100 entradas en 12 categorías y tres idiomas (36 archivos), generada de un solo catálogo, con ejemplos ejecutados; ninguna dependencia nueva.

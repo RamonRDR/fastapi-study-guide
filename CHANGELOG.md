@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 15 candidate: 24 technical interview questions with sample answers, rubrics for self-assessment and follow-up questions, in three languages; no new dependency.
+- Sprint 14 merged (`6d7386b`).
 - Sprint 14 candidate: 36 quiz questions with deterministic grading and 12 challenges checked by fixed cases, in three languages; no new dependency.
 - Sprint 13 merged (`9b31daf`).
 - Sprint 13 candidate: the M11 FastAPI reference, 100 entries in 12 categories and three languages (36 files), generated from one catalog, with executed examples; no new dependency.

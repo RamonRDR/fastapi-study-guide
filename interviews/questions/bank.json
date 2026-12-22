@@ -1,0 +1,916 @@
+{
+ "questions": [
+  {
+   "id": "question.framework-roles",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m00.what-is-fastapi",
+   "question": {
+    "en": "What does FastAPI do, and what is the part of Starlette, Pydantic and Uvicorn?",
+    "pt-BR": "O que o FastAPI faz, e qual é o papel do Starlette, do Pydantic e do Uvicorn?",
+    "es": "¿Qué hace FastAPI, y cuál es el papel de Starlette, Pydantic y Uvicorn?"
+   },
+   "answer": {
+    "en": "Uvicorn is the server: it receives the connections and speaks ASGI with the application. Starlette gives FastAPI the routes, requests, responses and middleware. Pydantic validates and converts the data. FastAPI joins them: from the types of my function, it validates the request, resolves the dependencies and writes the OpenAPI document.",
+    "pt-BR": "O Uvicorn é o servidor: recebe as conexões e fala ASGI com a aplicação. O Starlette dá ao FastAPI as rotas, requisições, respostas e middleware. O Pydantic valida e converte os dados. O FastAPI junta tudo: a partir dos tipos da minha função, ele valida a requisição, resolve as dependências e escreve o documento OpenAPI.",
+    "es": "Uvicorn es el servidor: recibe las conexiones y habla ASGI con la aplicación. Starlette le da a FastAPI las rutas, solicitudes, respuestas y middleware. Pydantic valida y convierte los datos. FastAPI une todo: a partir de los tipos de mi función, valida la solicitud, resuelve las dependencias y escribe el documento OpenAPI."
+   },
+   "criteria": [
+    {
+     "en": "Separates the server from the application and names ASGI between them",
+     "pt-BR": "Separa o servidor da aplicação e cita o ASGI entre eles",
+     "es": "Separa el servidor de la aplicación y menciona ASGI entre ellos"
+    },
+    {
+     "en": "Says that Pydantic validates data and Starlette handles HTTP",
+     "pt-BR": "Diz que o Pydantic valida dados e o Starlette cuida do HTTP",
+     "es": "Dice que Pydantic valida datos y Starlette se ocupa de HTTP"
+    },
+    {
+     "en": "Explains that the types of the function create the validation and the documentation",
+     "pt-BR": "Explica que os tipos da função criam a validação e a documentação",
+     "es": "Explica que los tipos de la función crean la validación y la documentación"
+    }
+   ],
+   "followUp": {
+    "en": "What happens if you start the application without a server like Uvicorn?",
+    "pt-BR": "O que acontece se você iniciar a aplicação sem um servidor como o Uvicorn?",
+    "es": "¿Qué ocurre si inicias la aplicación sin un servidor como Uvicorn?"
+   }
+  },
+  {
+   "id": "question.parameter-sources",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.request-body-basics",
+   "question": {
+    "en": "How does FastAPI decide whether a parameter comes from the path, the query string or the body?",
+    "pt-BR": "Como o FastAPI decide se um parâmetro vem do caminho, da query string ou do corpo?",
+    "es": "¿Cómo decide FastAPI si un parámetro viene de la ruta, de la query string o del cuerpo?"
+   },
+   "answer": {
+    "en": "If the name is in the path of the route, it is a path parameter. If the type is simple, such as int or str, it comes from the query string. If the type is a Pydantic model, it comes from the JSON body. When I need something else, I say it with Annotated and Query, Header, Cookie, Form or Body.",
+    "pt-BR": "Se o nome está no caminho da rota, é um path parameter. Se o tipo é simples, como int ou str, vem da query string. Se o tipo é um modelo do Pydantic, vem do corpo JSON. Quando preciso de outra coisa, digo isso com Annotated e Query, Header, Cookie, Form ou Body.",
+    "es": "Si el nombre está en la ruta, es un path parameter. Si el tipo es simple, como int o str, viene de la query string. Si el tipo es un modelo de Pydantic, viene del cuerpo JSON. Cuando necesito otra cosa, lo digo con Annotated y Query, Header, Cookie, Form o Body."
+   },
+   "criteria": [
+    {
+     "en": "Gives the rule of the name in the path",
+     "pt-BR": "Dá a regra do nome no caminho",
+     "es": "Da la regla del nombre en la ruta"
+    },
+    {
+     "en": "Distinguishes simple types from Pydantic models",
+     "pt-BR": "Distingue tipos simples de modelos do Pydantic",
+     "es": "Distingue tipos simples de modelos de Pydantic"
+    },
+    {
+     "en": "Shows how to change the source with Annotated",
+     "pt-BR": "Mostra como mudar a origem com Annotated",
+     "es": "Muestra cómo cambiar el origen con Annotated"
+    }
+   ],
+   "followUp": {
+    "en": "How do you make a query parameter required?",
+    "pt-BR": "Como você torna um query parameter obrigatório?",
+    "es": "¿Cómo haces obligatorio un query parameter?"
+   }
+  },
+  {
+   "id": "question.client-error-statuses",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m02.validation-errors",
+   "question": {
+    "en": "When does an API answer 404, 409 and 422? Give an example of each one.",
+    "pt-BR": "Quando uma API responde 404, 409 e 422? Dê um exemplo de cada um.",
+    "es": "¿Cuándo responde una API 404, 409 y 422? Da un ejemplo de cada uno."
+   },
+   "answer": {
+    "en": "404: the address or the product does not exist. 409: the request is valid, but it conflicts with the current state, such as creating a SKU that exists. 422: the data does not follow the rules, such as a negative quantity. FastAPI sends 422 before my function runs; I raise 404 and 409 with HTTPException.",
+    "pt-BR": "404: o endereço ou o produto não existe. 409: a requisição é válida, mas conflita com o estado atual, como criar um SKU que já existe. 422: os dados não seguem as regras, como uma quantidade negativa. O FastAPI envia o 422 antes de a minha função rodar; eu lanço 404 e 409 com HTTPException.",
+    "es": "404: la dirección o el producto no existe. 409: la solicitud es válida, pero entra en conflicto con el estado actual, como crear un SKU que ya existe. 422: los datos no siguen las reglas, como una cantidad negativa. FastAPI envía el 422 antes de que se ejecute mi función; yo lanzo 404 y 409 con HTTPException."
+   },
+   "criteria": [
+    {
+     "en": "Gives a right example of each status",
+     "pt-BR": "Dá um exemplo certo de cada status",
+     "es": "Da un ejemplo correcto de cada estado"
+    },
+    {
+     "en": "Knows that the validation runs before the function",
+     "pt-BR": "Sabe que a validação roda antes da função",
+     "es": "Sabe que la validación se ejecuta antes de la función"
+    },
+    {
+     "en": "Says that these are errors that the client can correct, unlike 500",
+     "pt-BR": "Diz que esses são erros que o cliente pode corrigir, ao contrário do 500",
+     "es": "Dice que estos son errores que el cliente puede corregir, a diferencia de 500"
+    }
+   ],
+   "followUp": {
+    "en": "Why is 200 with an error message in the body a bad idea?",
+    "pt-BR": "Por que 200 com uma mensagem de erro no corpo é uma má ideia?",
+    "es": "¿Por qué es mala idea un 200 con un mensaje de error en el cuerpo?"
+   }
+  },
+  {
+   "id": "question.separate-models",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m02.input-output-models",
+   "question": {
+    "en": "Why would you use different models for the input and the output of the same resource?",
+    "pt-BR": "Por que você usaria modelos diferentes para a entrada e a saída do mesmo recurso?",
+    "es": "¿Por qué usarías modelos diferentes para la entrada y la salida del mismo recurso?"
+   },
+   "answer": {
+    "en": "The client should not choose fields such as the ID, and should not receive fields such as the cost or a password hash. With one model for creation and another for the answer, each one says exactly what is allowed. If the database changes, the public contract does not change by accident.",
+    "pt-BR": "O cliente não deve escolher campos como o ID, nem receber campos como o custo ou o hash de uma senha. Com um modelo para a criação e outro para a resposta, cada um diz exatamente o que é permitido. Se o banco mudar, o contrato público não muda por acidente.",
+    "es": "El cliente no debe elegir campos como el ID, ni recibir campos como el costo o el hash de una contraseña. Con un modelo para la creación y otro para la respuesta, cada uno dice exactamente lo que se permite. Si la base de datos cambia, el contrato público no cambia por accidente."
+   },
+   "criteria": [
+    {
+     "en": "Protects fields that the client must not write",
+     "pt-BR": "Protege campos que o cliente não pode escrever",
+     "es": "Protege campos que el cliente no debe escribir"
+    },
+    {
+     "en": "Protects fields that the client must not see",
+     "pt-BR": "Protege campos que o cliente não pode ver",
+     "es": "Protege campos que el cliente no debe ver"
+    },
+    {
+     "en": "Connects the output model with response_model or the return type",
+     "pt-BR": "Liga o modelo de saída ao response_model ou ao tipo de retorno",
+     "es": "Relaciona el modelo de salida con response_model o el tipo de retorno"
+    }
+   ],
+   "followUp": {
+    "en": "What happens to an extra field that your function returns?",
+    "pt-BR": "O que acontece com um campo a mais que a sua função devolve?",
+    "es": "¿Qué ocurre con un campo extra que devuelve tu función?"
+   }
+  },
+  {
+   "id": "question.put-and-patch",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m02.partial-updates",
+   "question": {
+    "en": "What is the difference between PUT and PATCH, and how do you write a PATCH with Pydantic?",
+    "pt-BR": "Qual é a diferença entre PUT e PATCH, e como você escreve um PATCH com o Pydantic?",
+    "es": "¿Cuál es la diferencia entre PUT y PATCH, y cómo escribes un PATCH con Pydantic?"
+   },
+   "answer": {
+    "en": "PUT replaces the whole resource, so the client sends all the fields. PATCH changes only what was sent. In the model of PATCH the fields are optional, and I use model_dump with exclude_unset=True, to separate a field that was not sent from one sent with a value.",
+    "pt-BR": "O PUT substitui o recurso inteiro, então o cliente envia todos os campos. O PATCH muda só o que foi enviado. No modelo do PATCH, os campos são opcionais, e eu uso model_dump com exclude_unset=True para separar um campo que não foi enviado de um enviado com um valor.",
+    "es": "PUT reemplaza todo el recurso, así que el cliente envía todos los campos. PATCH cambia solo lo que se envió. En el modelo de PATCH los campos son opcionales, y uso model_dump con exclude_unset=True para separar un campo que no se envió de uno enviado con un valor."
+   },
+   "criteria": [
+    {
+     "en": "Explains replacement and partial change",
+     "pt-BR": "Explica substituição e mudança parcial",
+     "es": "Explica reemplazo y cambio parcial"
+    },
+    {
+     "en": "Uses exclude_unset or an equivalent idea",
+     "pt-BR": "Usa exclude_unset ou uma ideia equivalente",
+     "es": "Usa exclude_unset o una idea equivalente"
+    },
+    {
+     "en": "Notices the difference between a missing field and null",
+     "pt-BR": "Percebe a diferença entre um campo ausente e null",
+     "es": "Nota la diferencia entre un campo ausente y null"
+    }
+   ],
+   "followUp": {
+    "en": "Is PUT idempotent? And PATCH?",
+    "pt-BR": "O PUT é idempotente? E o PATCH?",
+    "es": "¿Es PUT idempotente? ¿Y PATCH?"
+   }
+  },
+  {
+   "id": "question.dependency-injection",
+   "level": "junior",
+   "difficulty": "intermediate",
+   "lesson": "m03.dependency-injection",
+   "question": {
+    "en": "What is a dependency in FastAPI, and why not simply call the function inside the route?",
+    "pt-BR": "O que é uma dependência no FastAPI, e por que não simplesmente chamar a função dentro da rota?",
+    "es": "¿Qué es una dependencia en FastAPI, y por qué no simplemente llamar a la función dentro de la ruta?"
+   },
+   "answer": {
+    "en": "It is a function that FastAPI calls before the route, with parameters read from the request. The route only declares what it needs. The rule is written once, its parameters appear in the documentation, a resource can be closed with yield, and the tests can replace it with dependency_overrides.",
+    "pt-BR": "É uma função que o FastAPI chama antes da rota, com parâmetros lidos da requisição. A rota só declara o que precisa. A regra é escrita uma vez, os parâmetros dela aparecem na documentação, um recurso pode ser fechado com yield, e os testes podem substituí-la com dependency_overrides.",
+    "es": "Es una función que FastAPI llama antes de la ruta, con parámetros leídos de la solicitud. La ruta solo declara lo que necesita. La regla se escribe una vez, sus parámetros aparecen en la documentación, un recurso se puede cerrar con yield, y las pruebas pueden sustituirla con dependency_overrides."
+   },
+   "criteria": [
+    {
+     "en": "Says that FastAPI calls the function and reads its parameters",
+     "pt-BR": "Diz que o FastAPI chama a função e lê os parâmetros dela",
+     "es": "Dice que FastAPI llama a la función y lee sus parámetros"
+    },
+    {
+     "en": "Gives a real use, such as a session or the current user",
+     "pt-BR": "Dá um uso real, como uma sessão ou o usuário atual",
+     "es": "Da un uso real, como una sesión o el usuario actual"
+    },
+    {
+     "en": "Mentions an advantage over a direct call",
+     "pt-BR": "Cita uma vantagem sobre a chamada direta",
+     "es": "Menciona una ventaja sobre la llamada directa"
+    }
+   ],
+   "followUp": {
+    "en": "What happens when two dependencies of the same request need the same third one?",
+    "pt-BR": "O que acontece quando duas dependências da mesma requisição precisam da mesma terceira?",
+    "es": "¿Qué ocurre cuando dos dependencias de la misma solicitud necesitan la misma tercera?"
+   }
+  },
+  {
+   "id": "question.create-and-delete",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m01.status-codes",
+   "question": {
+    "en": "Which status, header and body would you send after creating a product? And after deleting it?",
+    "pt-BR": "Qual status, header e corpo você enviaria depois de criar um produto? E depois de apagá-lo?",
+    "es": "¿Qué estado, header y cuerpo enviarías después de crear un producto? ¿Y después de borrarlo?"
+   },
+   "answer": {
+    "en": "After the creation: 201, the header Location with the address of the new product, and the product in the body, with the fields created by the server. After the deletion: 204 without a body. If the product does not exist, 404.",
+    "pt-BR": "Depois da criação: 201, o header Location com o endereço do produto novo, e o produto no corpo, com os campos criados pelo servidor. Depois de apagar: 204 sem corpo. Se o produto não existe, 404.",
+    "es": "Después de la creación: 201, el header Location con la dirección del producto nuevo, y el producto en el cuerpo, con los campos creados por el servidor. Después de borrar: 204 sin cuerpo. Si el producto no existe, 404."
+   },
+   "criteria": [
+    {
+     "en": "Uses 201 and 204 in the right places",
+     "pt-BR": "Usa 201 e 204 nos lugares certos",
+     "es": "Usa 201 y 204 en los lugares correctos"
+    },
+    {
+     "en": "Mentions Location for the creation",
+     "pt-BR": "Cita Location para a criação",
+     "es": "Menciona Location para la creación"
+    },
+    {
+     "en": "Knows that 204 has no body and that FastAPI uses 200 by default",
+     "pt-BR": "Sabe que 204 não tem corpo e que o FastAPI usa 200 por padrão",
+     "es": "Sabe que 204 no tiene cuerpo y que FastAPI usa 200 de forma predeterminada"
+    }
+   ],
+   "followUp": {
+    "en": "What should happen when the client deletes the same product twice?",
+    "pt-BR": "O que deve acontecer quando o cliente apaga o mesmo produto duas vezes?",
+    "es": "¿Qué debería ocurrir cuando el cliente borra el mismo producto dos veces?"
+   }
+  },
+  {
+   "id": "question.generated-docs",
+   "level": "junior",
+   "difficulty": "foundational",
+   "lesson": "m00.interactive-docs",
+   "question": {
+    "en": "Where does the page /docs come from, and what can you do to improve it?",
+    "pt-BR": "De onde vem a página /docs, e o que você pode fazer para melhorá-la?",
+    "es": "¿De dónde viene la página /docs, y qué puedes hacer para mejorarla?"
+   },
+   "answer": {
+    "en": "FastAPI creates an OpenAPI document from the routes, types and models, and serves it at /openapi.json. Swagger UI only shows this document. I improve it with good names, a summary and a description, examples in the fields, tags, and the errors that each operation can send.",
+    "pt-BR": "O FastAPI cria um documento OpenAPI a partir das rotas, dos tipos e dos modelos, e o serve em /openapi.json. O Swagger UI só mostra esse documento. Eu o melhoro com bons nomes, um resumo e uma descrição, exemplos nos campos, tags e os erros que cada operação pode enviar.",
+    "es": "FastAPI crea un documento OpenAPI a partir de las rutas, los tipos y los modelos, y lo sirve en /openapi.json. Swagger UI solo muestra ese documento. Lo mejoro con buenos nombres, un resumen y una descripción, ejemplos en los campos, tags y los errores que puede enviar cada operación."
+   },
+   "criteria": [
+    {
+     "en": "Separates the OpenAPI document from the page that shows it",
+     "pt-BR": "Separa o documento OpenAPI da página que o mostra",
+     "es": "Separa el documento OpenAPI de la página que lo muestra"
+    },
+    {
+     "en": "Says that the document comes from the code",
+     "pt-BR": "Diz que o documento vem do código",
+     "es": "Dice que el documento viene del código"
+    },
+    {
+     "en": "Gives at least two concrete improvements",
+     "pt-BR": "Dá pelo menos duas melhorias concretas",
+     "es": "Da al menos dos mejoras concretas"
+    }
+   ],
+   "followUp": {
+    "en": "Does hiding /docs in production protect the API?",
+    "pt-BR": "Esconder o /docs em produção protege a API?",
+    "es": "¿Ocultar /docs en producción protege la API?"
+   }
+  },
+  {
+   "id": "question.async-or-def",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m08.sync-vs-async",
+   "question": {
+    "en": "When do you write a route with async def, and when with def?",
+    "pt-BR": "Quando você escreve uma rota com async def, e quando com def?",
+    "es": "¿Cuándo escribes una ruta con async def, y cuándo con def?"
+   },
+   "answer": {
+    "en": "With async def, the route runs in the event loop, so everything slow inside it must use await with an async library. With def, FastAPI runs it in a pool of threads, so a blocking call, such as a normal database session, does not stop the other requests. The worst case is a blocking call inside async def. For heavy calculation, neither helps: use another process.",
+    "pt-BR": "Com async def, a rota roda no event loop, então tudo que é lento dentro dela precisa usar await com uma biblioteca async. Com def, o FastAPI a roda em um pool de threads, então uma chamada bloqueante, como uma sessão comum de banco, não para as outras requisições. O pior caso é uma chamada bloqueante dentro de async def. Para cálculo pesado, nenhum dos dois ajuda: use outro processo.",
+    "es": "Con async def, la ruta se ejecuta en el event loop, así que todo lo lento dentro de ella debe usar await con una biblioteca async. Con def, FastAPI la ejecuta en un pool de hilos, así que una llamada bloqueante, como una sesión normal de base de datos, no detiene las otras solicitudes. El peor caso es una llamada bloqueante dentro de async def. Para cálculo pesado, ninguno ayuda: usa otro proceso."
+   },
+   "criteria": [
+    {
+     "en": "Says where each type of route runs",
+     "pt-BR": "Diz onde cada tipo de rota roda",
+     "es": "Dice dónde se ejecuta cada tipo de ruta"
+    },
+    {
+     "en": "Identifies the blocking call inside async def as the main error",
+     "pt-BR": "Identifica a chamada bloqueante dentro de async def como o erro principal",
+     "es": "Identifica la llamada bloqueante dentro de async def como el error principal"
+    },
+    {
+     "en": "Knows the limit of the threads or the case of heavy calculation",
+     "pt-BR": "Conhece o limite das threads ou o caso do cálculo pesado",
+     "es": "Conoce el límite de los hilos o el caso del cálculo pesado"
+    }
+   ],
+   "followUp": {
+    "en": "How would you discover that a route is blocking the event loop?",
+    "pt-BR": "Como você descobriria que uma rota está bloqueando o event loop?",
+    "es": "¿Cómo descubrirías que una ruta está bloqueando el event loop?"
+   }
+  },
+  {
+   "id": "question.request-session",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m05.session-per-request",
+   "question": {
+    "en": "How do you give a database session to each request, and why not share one session?",
+    "pt-BR": "Como você dá uma sessão de banco a cada requisição, e por que não compartilhar uma só?",
+    "es": "¿Cómo das una sesión de base de datos a cada solicitud, y por qué no compartir una sola?"
+   },
+   "answer": {
+    "en": "One engine lives for the whole application and has the pool of connections. A dependency with yield opens a Session for each request and closes it at the end. A session keeps the objects and the transaction of one unit of work and is not safe for several threads: if it is shared, one request sees or undoes the changes of another.",
+    "pt-BR": "Um engine vive durante toda a aplicação e tem o pool de conexões. Uma dependência com yield abre uma Session para cada requisição e a fecha no fim. Uma sessão guarda os objetos e a transação de uma unidade de trabalho e não é segura para várias threads: se for compartilhada, uma requisição vê ou desfaz as mudanças de outra.",
+    "es": "Un engine vive durante toda la aplicación y tiene el pool de conexiones. Una dependencia con yield abre una Session para cada solicitud y la cierra al final. Una sesión guarda los objetos y la transacción de una unidad de trabajo y no es segura para varios hilos: si se comparte, una solicitud ve o deshace los cambios de otra."
+   },
+   "criteria": [
+    {
+     "en": "Separates the engine from the session",
+     "pt-BR": "Separa o engine da sessão",
+     "es": "Separa el engine de la sesión"
+    },
+    {
+     "en": "Uses a dependency that closes the session also after an error",
+     "pt-BR": "Usa uma dependência que fecha a sessão também depois de um erro",
+     "es": "Usa una dependencia que cierra la sesión también después de un error"
+    },
+    {
+     "en": "Explains the risk of sharing the transaction or the objects",
+     "pt-BR": "Explica o risco de compartilhar a transação ou os objetos",
+     "es": "Explica el riesgo de compartir la transacción o los objetos"
+    }
+   ],
+   "followUp": {
+    "en": "Where do you call commit: in the route, in the service or in the dependency?",
+    "pt-BR": "Onde você chama commit: na rota, no serviço ou na dependência?",
+    "es": "¿Dónde llamas a commit: en la ruta, en el servicio o en la dependencia?"
+   }
+  },
+  {
+   "id": "question.n-plus-one-queries",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m05.relationships",
+   "question": {
+    "en": "A list becomes slow when the number of items grows. How do you find and correct an N+1 problem?",
+    "pt-BR": "Uma lista fica lenta quando o número de itens cresce. Como você encontra e corrige um problema de N+1?",
+    "es": "Una lista se vuelve lenta cuando crece el número de elementos. ¿Cómo encuentras y corriges un problema de N+1?"
+   },
+   "answer": {
+    "en": "I count the queries of one request, with the log of the engine or an event. If there is one query for the list and one more for each item, a relationship is being loaded inside the loop. I load it together with selectinload, or joinedload when it is a single object, and only the columns that the answer uses. Then I write a test that limits the number of queries.",
+    "pt-BR": "Conto as consultas de uma requisição, com o log do engine ou um evento. Se há uma consulta para a lista e mais uma para cada item, um relacionamento está sendo carregado dentro do loop. Eu o carrego junto com selectinload, ou joinedload quando é um só objeto, e só as colunas que a resposta usa. Depois escrevo um teste que limita o número de consultas.",
+    "es": "Cuento las consultas de una solicitud, con el log del engine o un evento. Si hay una consulta para la lista y otra para cada elemento, una relación se está cargando dentro del bucle. La cargo junto con selectinload, o joinedload cuando es un solo objeto, y solo las columnas que usa la respuesta. Después escribo una prueba que limita el número de consultas."
+   },
+   "criteria": [
+    {
+     "en": "Measures the number of queries before changing the code",
+     "pt-BR": "Mede o número de consultas antes de mudar o código",
+     "es": "Mide el número de consultas antes de cambiar el código"
+    },
+    {
+     "en": "Explains where the additional queries come from",
+     "pt-BR": "Explica de onde vêm as consultas a mais",
+     "es": "Explica de dónde vienen las consultas adicionales"
+    },
+    {
+     "en": "Corrects it with eager loading and prevents its return",
+     "pt-BR": "Corrige com carregamento antecipado e evita que volte",
+     "es": "Lo corrige con carga anticipada y evita que vuelva"
+    }
+   ],
+   "followUp": {
+    "en": "When can loading everything together be worse?",
+    "pt-BR": "Quando carregar tudo junto pode ser pior?",
+    "es": "¿Cuándo puede ser peor cargar todo junto?"
+   }
+  },
+  {
+   "id": "question.token-login",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m06.tokens",
+   "question": {
+    "en": "Describe the path of a login with a JWT, from the password to a protected route.",
+    "pt-BR": "Descreva o caminho de um login com JWT, da senha até uma rota protegida.",
+    "es": "Describe el camino de un login con JWT, desde la contraseña hasta una ruta protegida."
+   },
+   "answer": {
+    "en": "The client sends the username and the password in a form, with HTTPS. The server compares the password with the saved hash and signs a token with the user and a short expiration. The client sends it in Authorization: Bearer. A dependency verifies the signature, the algorithm and the expiration, loads the user, and answers 401 if something is wrong. Another one checks the permission and answers 403.",
+    "pt-BR": "O cliente envia o usuário e a senha em um formulário, com HTTPS. O servidor compara a senha com o hash salvo e assina um token com o usuário e uma expiração curta. O cliente o envia em Authorization: Bearer. Uma dependência verifica a assinatura, o algoritmo e a expiração, carrega o usuário e responde 401 se algo está errado. Outra confere a permissão e responde 403.",
+    "es": "El cliente envía el usuario y la contraseña en un formulario, con HTTPS. El servidor compara la contraseña con el hash guardado y firma un token con el usuario y una expiración corta. El cliente lo envía en Authorization: Bearer. Una dependencia verifica la firma, el algoritmo y la expiración, carga el usuario y responde 401 si algo está mal. Otra comprueba el permiso y responde 403."
+   },
+   "criteria": [
+    {
+     "en": "Describes the steps in the right order",
+     "pt-BR": "Descreve os passos na ordem certa",
+     "es": "Describe los pasos en el orden correcto"
+    },
+    {
+     "en": "Verifies signature, algorithm and expiration",
+     "pt-BR": "Verifica assinatura, algoritmo e expiração",
+     "es": "Verifica firma, algoritmo y expiración"
+    },
+    {
+     "en": "Separates authentication, 401, from authorization, 403",
+     "pt-BR": "Separa autenticação, 401, de autorização, 403",
+     "es": "Separa autenticación, 401, de autorización, 403"
+    }
+   ],
+   "followUp": {
+    "en": "How do you end the access of a user before the token expires?",
+    "pt-BR": "Como você encerra o acesso de um usuário antes de o token expirar?",
+    "es": "¿Cómo terminas el acceso de un usuario antes de que expire el token?"
+   }
+  },
+  {
+   "id": "question.testing-an-api",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m07.testing-strategy",
+   "question": {
+    "en": "How do you test an API that uses a database and authentication?",
+    "pt-BR": "Como você testa uma API que usa um banco de dados e autenticação?",
+    "es": "¿Cómo pruebas una API que usa una base de datos y autenticación?"
+   },
+   "answer": {
+    "en": "I use TestClient and look at the status and the body, as a client would. Each test receives its own database, through dependency_overrides on the session. For most tests, I replace the current user; a few use the real login, a wrong token and a user without permission. The business rules have direct tests, without HTTP. I also test the errors, not only the success.",
+    "pt-BR": "Uso o TestClient e olho o status e o corpo, como um cliente faria. Cada teste recebe o seu próprio banco, com dependency_overrides na sessão. Na maioria dos testes, substituo o usuário atual; alguns usam o login real, um token errado e um usuário sem permissão. As regras de negócio têm testes diretos, sem HTTP. Também testo os erros, não só o sucesso.",
+    "es": "Uso TestClient y miro el estado y el cuerpo, como lo haría un cliente. Cada prueba recibe su propia base de datos, con dependency_overrides en la sesión. En la mayoría de las pruebas, sustituyo al usuario actual; algunas usan el login real, un token incorrecto y un usuario sin permiso. Las reglas de negocio tienen pruebas directas, sin HTTP. También pruebo los errores, no solo el éxito."
+   },
+   "criteria": [
+    {
+     "en": "Isolates the data of each test",
+     "pt-BR": "Isola os dados de cada teste",
+     "es": "Aísla los datos de cada prueba"
+    },
+    {
+     "en": "Uses overrides, but keeps some tests with the real authentication",
+     "pt-BR": "Usa overrides, mas mantém alguns testes com a autenticação real",
+     "es": "Usa overrides, pero mantiene algunas pruebas con la autenticación real"
+    },
+    {
+     "en": "Tests errors and permissions, not only the success",
+     "pt-BR": "Testa erros e permissões, não só o sucesso",
+     "es": "Prueba errores y permisos, no solo el éxito"
+    }
+   ],
+   "followUp": {
+    "en": "What can a test with SQLite hide when production uses PostgreSQL?",
+    "pt-BR": "O que um teste com SQLite pode esconder quando a produção usa PostgreSQL?",
+    "es": "¿Qué puede ocultar una prueba con SQLite cuando producción usa PostgreSQL?"
+   }
+  },
+  {
+   "id": "question.one-error-format",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m04.error-contract",
+   "question": {
+    "en": "Clients complain that every error of your API has a different format. What do you do?",
+    "pt-BR": "Os clientes reclamam que cada erro da sua API tem um formato diferente. O que você faz?",
+    "es": "Los clientes se quejan de que cada error de tu API tiene un formato diferente. ¿Qué haces?"
+   },
+   "answer": {
+    "en": "I choose one format, such as application/problem+json from RFC 9457, with a stable code for programs and a text for people. Then I register handlers for the exceptions of my code, for HTTPException of Starlette, for the validation and for the unexpected ones. The last one does not show internal details. I document the errors and test each one. If the format changes for existing clients, it needs a new version or a transition.",
+    "pt-BR": "Escolho um formato, como application/problem+json da RFC 9457, com um código estável para programas e um texto para pessoas. Depois registro handlers para as exceções do meu código, para a HTTPException do Starlette, para a validação e para as inesperadas. O último não mostra detalhes internos. Documento os erros e testo cada um. Se o formato mudar para clientes existentes, é preciso uma versão nova ou uma transição.",
+    "es": "Elijo un formato, como application/problem+json de la RFC 9457, con un código estable para programas y un texto para personas. Después registro manejadores para las excepciones de mi código, para la HTTPException de Starlette, para la validación y para las inesperadas. El último no muestra detalles internos. Documento los errores y pruebo cada uno. Si el formato cambia para clientes existentes, hace falta una versión nueva o una transición."
+   },
+   "criteria": [
+    {
+     "en": "Defines one format with a stable field for programs",
+     "pt-BR": "Define um formato com um campo estável para programas",
+     "es": "Define un formato con un campo estable para programas"
+    },
+    {
+     "en": "Covers validation, framework and unexpected errors",
+     "pt-BR": "Cobre erros de validação, do framework e inesperados",
+     "es": "Cubre errores de validación, del framework e inesperados"
+    },
+    {
+     "en": "Protects internal details and existing clients",
+     "pt-BR": "Protege detalhes internos e clientes existentes",
+     "es": "Protege detalles internos y clientes existentes"
+    }
+   ],
+   "followUp": {
+    "en": "What do you record in the log that you do not send to the client?",
+    "pt-BR": "O que você registra no log e não envia ao cliente?",
+    "es": "¿Qué registras en el log que no envías al cliente?"
+   }
+  },
+  {
+   "id": "question.offset-or-cursor",
+   "level": "mid-level",
+   "difficulty": "advanced",
+   "lesson": "m04.pagination",
+   "question": {
+    "en": "Compare pagination with offset and pagination with a cursor.",
+    "pt-BR": "Compare a paginação com offset e a paginação com cursor.",
+    "es": "Compara la paginación con offset y la paginación con cursor."
+   },
+   "answer": {
+    "en": "Offset is simple and lets the client go to any page, but the database reads and discards all the previous rows, and an insertion between two requests repeats or hides items. A cursor keeps the position of the last item, such as the date and the ID, so each page costs the same and does not move. In exchange, there is no jump to page 50. Both need a unique order and a maximum limit.",
+    "pt-BR": "O offset é simples e permite ir a qualquer página, mas o banco lê e descarta todas as linhas anteriores, e uma inserção entre duas requisições repete ou esconde itens. Um cursor guarda a posição do último item, como a data e o ID, então cada página custa o mesmo e não se desloca. Em troca, não há como pular para a página 50. Os dois precisam de uma ordem única e de um limite máximo.",
+    "es": "Offset es simple y permite ir a cualquier página, pero la base de datos lee y descarta todas las filas anteriores, y una inserción entre dos solicitudes repite u oculta elementos. Un cursor guarda la posición del último elemento, como la fecha y el ID, así que cada página cuesta lo mismo y no se desplaza. A cambio, no se puede saltar a la página 50. Los dos necesitan un orden único y un límite máximo."
+   },
+   "criteria": [
+    {
+     "en": "Gives one advantage and one problem of each",
+     "pt-BR": "Dá uma vantagem e um problema de cada",
+     "es": "Da una ventaja y un problema de cada uno"
+    },
+    {
+     "en": "Requires a unique order",
+     "pt-BR": "Exige uma ordem única",
+     "es": "Exige un orden único"
+    },
+    {
+     "en": "Requires a maximum size for the page",
+     "pt-BR": "Exige um tamanho máximo para a página",
+     "es": "Exige un tamaño máximo para la página"
+    }
+   ],
+   "followUp": {
+    "en": "Would you always return the total number of items?",
+    "pt-BR": "Você devolveria sempre o número total de itens?",
+    "es": "¿Devolverías siempre el número total de elementos?"
+   }
+  },
+  {
+   "id": "question.password-storage",
+   "level": "mid-level",
+   "difficulty": "intermediate",
+   "lesson": "m06.password-hashing",
+   "question": {
+    "en": "How do you store passwords, and why is SHA-256 not enough?",
+    "pt-BR": "Como você guarda senhas, e por que SHA-256 não basta?",
+    "es": "¿Cómo guardas contraseñas, y por qué no basta con SHA-256?"
+   },
+   "answer": {
+    "en": "I store only a hash made for passwords, such as Argon2id, with a random salt for each one, through a known library. SHA-256 is fast, so someone with the leaked table can try billions of passwords. Argon2 is slow and uses memory on purpose. The parameters are saved with the hash, so I can make them stronger later, at the next login.",
+    "pt-BR": "Guardo só um hash feito para senhas, como o Argon2id, com um salt aleatório para cada uma, por meio de uma biblioteca conhecida. SHA-256 é rápido, então quem tem a tabela vazada pode tentar bilhões de senhas. O Argon2 é lento e usa memória de propósito. Os parâmetros ficam salvos com o hash, então posso reforçá-los depois, no próximo login.",
+    "es": "Guardo solo un hash hecho para contraseñas, como Argon2id, con un salt aleatorio para cada una, mediante una biblioteca conocida. SHA-256 es rápido, así que quien tenga la tabla filtrada puede probar miles de millones de contraseñas. Argon2 es lento y usa memoria a propósito. Los parámetros se guardan con el hash, así que puedo reforzarlos después, en el siguiente login."
+   },
+   "criteria": [
+    {
+     "en": "Uses a slow hash made for passwords, with a salt",
+     "pt-BR": "Usa um hash lento feito para senhas, com salt",
+     "es": "Usa un hash lento hecho para contraseñas, con salt"
+    },
+    {
+     "en": "Explains the attack after a leak",
+     "pt-BR": "Explica o ataque depois de um vazamento",
+     "es": "Explica el ataque después de una filtración"
+    },
+    {
+     "en": "Uses a library and never writes the password in a log",
+     "pt-BR": "Usa uma biblioteca e nunca escreve a senha em um log",
+     "es": "Usa una biblioteca y nunca escribe la contraseña en un log"
+    }
+   ],
+   "followUp": {
+    "en": "What is the salt for, if it is saved next to the hash?",
+    "pt-BR": "Para que serve o salt, se ele fica salvo ao lado do hash?",
+    "es": "¿Para qué sirve el salt, si se guarda junto al hash?"
+   }
+  },
+  {
+   "id": "question.concurrent-stock",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.transactions-and-integrity",
+   "question": {
+    "en": "Two customers buy the last unit at the same time. How do you guarantee that only one succeeds?",
+    "pt-BR": "Dois clientes compram a última unidade ao mesmo tempo. Como você garante que só um consiga?",
+    "es": "Dos clientes compran la última unidad al mismo tiempo. ¿Cómo garantizas que solo uno lo consiga?"
+   },
+   "answer": {
+    "en": "Reading the quantity and saving the result later loses an update. I put the condition in the change: UPDATE with quantity >= n in the WHERE, and I check the number of rows. If it is zero, I answer 409. The order and the stock go in the same transaction, and a CHECK constraint stops a negative value. When the rule involves more rows, I use a lock or a version column. For repeated requests, I add an idempotency key.",
+    "pt-BR": "Ler a quantidade e salvar o resultado depois perde uma atualização. Coloco a condição na própria mudança: UPDATE com quantity >= n no WHERE, e confiro o número de linhas. Se for zero, respondo 409. O pedido e o estoque vão na mesma transação, e uma constraint CHECK impede um valor negativo. Quando a regra envolve mais linhas, uso um lock ou uma coluna de versão. Para requisições repetidas, acrescento uma chave de idempotência.",
+    "es": "Leer la cantidad y guardar el resultado después pierde una actualización. Pongo la condición en el propio cambio: UPDATE con quantity >= n en el WHERE, y compruebo el número de filas. Si es cero, respondo 409. El pedido y el stock van en la misma transacción, y una restricción CHECK impide un valor negativo. Cuando la regla involucra más filas, uso un lock o una columna de versión. Para solicitudes repetidas, añado una clave de idempotencia."
+   },
+   "criteria": [
+    {
+     "en": "Shows how the update is lost",
+     "pt-BR": "Mostra como a atualização se perde",
+     "es": "Muestra cómo se pierde la actualización"
+    },
+    {
+     "en": "Lets the database decide, in one step or with a lock",
+     "pt-BR": "Deixa o banco decidir, em um só passo ou com um lock",
+     "es": "Deja que la base de datos decida, en un solo paso o con un lock"
+    },
+    {
+     "en": "Keeps the order and the stock in one transaction",
+     "pt-BR": "Mantém o pedido e o estoque em uma transação",
+     "es": "Mantiene el pedido y el stock en una transacción"
+    }
+   ],
+   "followUp": {
+    "en": "Why does a lock in Python not solve it with four workers?",
+    "pt-BR": "Por que um lock em Python não resolve isso com quatro workers?",
+    "es": "¿Por qué un lock en Python no lo resuelve con cuatro workers?"
+   }
+  },
+  {
+   "id": "question.migration-without-stopping",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m05.data-evolution",
+   "question": {
+    "en": "You must divide the column name into first_name and last_name without stopping the service. What is your plan?",
+    "pt-BR": "Você precisa dividir a coluna name em first_name e last_name sem parar o serviço. Qual é o seu plano?",
+    "es": "Debes dividir la columna name en first_name y last_name sin parar el servicio. ¿Cuál es tu plan?"
+   },
+   "answer": {
+    "en": "First I add the two columns, accepting NULL. Then I publish code that writes the old and the new ones, and copy the old rows in small batches. After I verify the data, I publish code that reads the new ones. Only when no version uses the old column do I remove it. Each step works with the version before it, so I can go back. I also decide who corrects the names that cannot be divided automatically.",
+    "pt-BR": "Primeiro acrescento as duas colunas, aceitando NULL. Depois publico um código que grava na antiga e nas novas, e copio as linhas antigas em lotes pequenos. Depois de conferir os dados, publico um código que lê as novas. Só quando nenhuma versão usa a coluna antiga eu a removo. Cada passo funciona com a versão anterior, então posso voltar. Também decido quem corrige os nomes que não podem ser divididos automaticamente.",
+    "es": "Primero añado las dos columnas, aceptando NULL. Después publico un código que escribe en la antigua y en las nuevas, y copio las filas antiguas en lotes pequeños. Después de comprobar los datos, publico un código que lee las nuevas. Solo cuando ninguna versión usa la columna antigua la elimino. Cada paso funciona con la versión anterior, así que puedo volver atrás. También decido quién corrige los nombres que no se pueden dividir automáticamente."
+   },
+   "criteria": [
+    {
+     "en": "Separates the plan into steps compatible with two versions",
+     "pt-BR": "Separa o plano em passos compatíveis com duas versões",
+     "es": "Separa el plan en pasos compatibles con dos versiones"
+    },
+    {
+     "en": "Copies and verifies the old data",
+     "pt-BR": "Copia e confere os dados antigos",
+     "es": "Copia y comprueba los datos antiguos"
+    },
+    {
+     "en": "Says how to go back and when the old column can go",
+     "pt-BR": "Diz como voltar e quando a coluna antiga pode sair",
+     "es": "Dice cómo volver atrás y cuándo se puede quitar la columna antigua"
+    }
+   ],
+   "followUp": {
+    "en": "What is the risk of a downgrade that removes the new columns?",
+    "pt-BR": "Qual é o risco de um downgrade que remove as colunas novas?",
+    "es": "¿Cuál es el riesgo de un downgrade que elimina las columnas nuevas?"
+   }
+  },
+  {
+   "id": "question.public-contract-change",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m09.versioning-strategies",
+   "question": {
+    "en": "A field of a public API must change its type. How do you decide whether to create a version 2, and how do you retire version 1?",
+    "pt-BR": "Um campo de uma API pública precisa mudar de tipo. Como você decide se cria uma versão 2, e como aposenta a versão 1?",
+    "es": "Un campo de una API pública debe cambiar de tipo. ¿Cómo decides si creas una versión 2, y cómo retiras la versión 1?"
+   },
+   "answer": {
+    "en": "Changing a type breaks clients. First I try a compatible change: a new field next to the old one. If many things change, I create version 2, with the same business rules and only another layer of models. For version 1, I mark it as deprecated, send Deprecation, Sunset and Link, tell the clients, and measure who still uses it. I turn it off after the announced date, when the use is known.",
+    "pt-BR": "Mudar um tipo quebra clientes. Primeiro tento uma mudança compatível: um campo novo ao lado do antigo. Se muita coisa muda, crio a versão 2, com as mesmas regras de negócio e só outra camada de modelos. Na versão 1, marco como obsoleta, envio Deprecation, Sunset e Link, aviso os clientes e meço quem ainda a usa. Eu a desligo depois da data anunciada, quando o uso é conhecido.",
+    "es": "Cambiar un tipo rompe a los clientes. Primero intento un cambio compatible: un campo nuevo junto al antiguo. Si cambian muchas cosas, creo la versión 2, con las mismas reglas de negocio y solo otra capa de modelos. En la versión 1, la marco como obsoleta, envío Deprecation, Sunset y Link, aviso a los clientes y mido quién la usa todavía. La apago después de la fecha anunciada, cuando el uso es conocido."
+   },
+   "criteria": [
+    {
+     "en": "Recognizes the breaking change and tries a compatible one",
+     "pt-BR": "Reconhece a mudança que quebra e tenta uma compatível",
+     "es": "Reconoce el cambio que rompe e intenta uno compatible"
+    },
+    {
+     "en": "Does not duplicate the business rules between versions",
+     "pt-BR": "Não duplica as regras de negócio entre versões",
+     "es": "No duplica las reglas de negocio entre versiones"
+    },
+    {
+     "en": "Announces a date and measures the use before turning it off",
+     "pt-BR": "Anuncia uma data e mede o uso antes de desligar",
+     "es": "Anuncia una fecha y mide el uso antes de apagarla"
+    }
+   ],
+   "followUp": {
+    "en": "How does a test tell you that a change breaks the contract?",
+    "pt-BR": "Como um teste avisa que uma mudança quebra o contrato?",
+    "es": "¿Cómo te avisa una prueba de que un cambio rompe el contrato?"
+   }
+  },
+  {
+   "id": "question.slow-endpoint",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m08.measuring-performance",
+   "question": {
+    "en": "An endpoint has a good average time, but some customers wait five seconds. How do you investigate?",
+    "pt-BR": "Um endpoint tem um bom tempo médio, mas alguns clientes esperam cinco segundos. Como você investiga?",
+    "es": "Un endpoint tiene un buen tiempo promedio, pero algunos clientes esperan cinco segundos. ¿Cómo lo investigas?"
+   },
+   "answer": {
+    "en": "The average hides the slow cases, so I look at percentiles, such as p95 and p99, and at what the slow requests have in common: customer, size, hour. Then I divide the time of one request: waiting for a connection, queries, external calls, serialization. I check blocking calls in async def and a full pool. I change one thing, measure again with similar data, and define a limit and an alert.",
+    "pt-BR": "A média esconde os casos lentos, então olho percentis, como p95 e p99, e o que as requisições lentas têm em comum: cliente, tamanho, horário. Depois divido o tempo de uma requisição: espera por conexão, consultas, chamadas externas, serialização. Confiro chamadas bloqueantes em async def e um pool cheio. Mudo uma coisa, meço de novo com dados parecidos e defino um limite e um alerta.",
+    "es": "El promedio oculta los casos lentos, así que miro percentiles, como p95 y p99, y lo que tienen en común las solicitudes lentas: cliente, tamaño, hora. Después divido el tiempo de una solicitud: espera de conexión, consultas, llamadas externas, serialización. Compruebo llamadas bloqueantes en async def y un pool lleno. Cambio una cosa, mido otra vez con datos parecidos y defino un límite y una alerta."
+   },
+   "criteria": [
+    {
+     "en": "Uses percentiles and groups instead of the average",
+     "pt-BR": "Usa percentis e grupos em vez da média",
+     "es": "Usa percentiles y grupos en lugar del promedio"
+    },
+    {
+     "en": "Divides the time before proposing a correction",
+     "pt-BR": "Divide o tempo antes de propor uma correção",
+     "es": "Divide el tiempo antes de proponer una corrección"
+    },
+    {
+     "en": "Measures again after one change",
+     "pt-BR": "Mede de novo depois de uma mudança",
+     "es": "Mide otra vez después de un cambio"
+    }
+   ],
+   "followUp": {
+    "en": "When would you add a cache, and what new problem does it bring?",
+    "pt-BR": "Quando você acrescentaria um cache, e que problema novo ele traz?",
+    "es": "¿Cuándo añadirías una caché, y qué problema nuevo trae?"
+   }
+  },
+  {
+   "id": "question.work-after-response",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m08.background-tasks",
+   "question": {
+    "en": "After an order, the system must send an invoice. When is BackgroundTasks enough, and when do you need a queue?",
+    "pt-BR": "Depois de um pedido, o sistema precisa enviar uma fatura. Quando BackgroundTasks basta, e quando você precisa de uma fila?",
+    "es": "Después de un pedido, el sistema debe enviar una factura. ¿Cuándo basta BackgroundTasks, y cuándo necesitas una cola?"
+   },
+   "answer": {
+    "en": "BackgroundTasks runs in the same process, after the answer. It is enough for short work that can be lost, such as a metric. An invoice cannot be lost, so I save the pending item in the same transaction as the order, and another process reads it, tries again after an error and records the result. Because an attempt can repeat, the sending must be idempotent. I also watch the oldest pending item.",
+    "pt-BR": "BackgroundTasks roda no mesmo processo, depois da resposta. Basta para um trabalho curto que pode se perder, como uma métrica. Uma fatura não pode se perder, então salvo a pendência na mesma transação do pedido, e outro processo a lê, tenta de novo depois de um erro e registra o resultado. Como uma tentativa pode se repetir, o envio precisa ser idempotente. Também acompanho a pendência mais antiga.",
+    "es": "BackgroundTasks se ejecuta en el mismo proceso, después de la respuesta. Basta para un trabajo corto que se puede perder, como una métrica. Una factura no se puede perder, así que guardo el pendiente en la misma transacción del pedido, y otro proceso lo lee, reintenta después de un error y registra el resultado. Como un intento se puede repetir, el envío debe ser idempotente. También vigilo el pendiente más antiguo."
+   },
+   "criteria": [
+    {
+     "en": "Explains what is lost when the process stops",
+     "pt-BR": "Explica o que se perde quando o processo para",
+     "es": "Explica lo que se pierde cuando el proceso se detiene"
+    },
+    {
+     "en": "Saves the pending work together with the order",
+     "pt-BR": "Salva o trabalho pendente junto com o pedido",
+     "es": "Guarda el trabajo pendiente junto con el pedido"
+    },
+    {
+     "en": "Plans new attempts and repeated deliveries",
+     "pt-BR": "Planeja novas tentativas e entregas repetidas",
+     "es": "Planea reintentos y entregas repetidas"
+    }
+   ],
+   "followUp": {
+    "en": "What do you do with an invoice that fails in every attempt?",
+    "pt-BR": "O que você faz com uma fatura que falha em todas as tentativas?",
+    "es": "¿Qué haces con una factura que falla en todos los intentos?"
+   }
+  },
+  {
+   "id": "question.several-workers",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m08.workers-and-concurrency",
+   "question": {
+    "en": "The service goes from one to several workers and machines. What can stop working?",
+    "pt-BR": "O serviço passa de um para vários workers e máquinas. O que pode parar de funcionar?",
+    "es": "El servicio pasa de uno a varios workers y máquinas. ¿Qué puede dejar de funcionar?"
+   },
+   "answer": {
+    "en": "Everything in the memory of the process: caches, counters, rate limits, locks and sessions of users now have a copy in each one, so they go to a database or a shared service. Tasks in the lifespan run once per process, and migrations must run once, before. Local files are not shared. The connections multiply: workers times the size of the pool must fit in the database. The health check and the shutdown must also work for each process.",
+    "pt-BR": "Tudo que está na memória do processo: caches, contadores, limites de taxa, locks e sessões de usuários passam a ter uma cópia em cada um, então vão para um banco ou um serviço compartilhado. Tarefas no lifespan rodam uma vez por processo, e as migrations precisam rodar uma vez, antes. Arquivos locais não são compartilhados. As conexões se multiplicam: workers vezes o tamanho do pool precisa caber no banco. A verificação de saúde e o encerramento também precisam funcionar em cada processo.",
+    "es": "Todo lo que está en la memoria del proceso: cachés, contadores, límites de tasa, locks y sesiones de usuarios pasan a tener una copia en cada uno, así que van a una base de datos o un servicio compartido. Las tareas en el lifespan se ejecutan una vez por proceso, y las migraciones deben ejecutarse una vez, antes. Los archivos locales no se comparten. Las conexiones se multiplican: workers por el tamaño del pool debe caber en la base de datos. La comprobación de salud y el cierre también deben funcionar en cada proceso."
+   },
+   "criteria": [
+    {
+     "en": "Finds the state in memory and moves it",
+     "pt-BR": "Encontra o estado em memória e o move",
+     "es": "Encuentra el estado en memoria y lo mueve"
+    },
+    {
+     "en": "Calculates the total of database connections",
+     "pt-BR": "Calcula o total de conexões com o banco",
+     "es": "Calcula el total de conexiones con la base de datos"
+    },
+    {
+     "en": "Separates what runs once from what runs in each process",
+     "pt-BR": "Separa o que roda uma vez do que roda em cada processo",
+     "es": "Separa lo que se ejecuta una vez de lo que se ejecuta en cada proceso"
+    }
+   ],
+   "followUp": {
+    "en": "How do you replace the version without losing requests?",
+    "pt-BR": "Como você troca a versão sem perder requisições?",
+    "es": "¿Cómo cambias la versión sin perder solicitudes?"
+   }
+  },
+  {
+   "id": "question.service-layer-value",
+   "level": "senior",
+   "difficulty": "intermediate",
+   "lesson": "m03.service-layer",
+   "question": {
+    "en": "When is it worth separating routes, services and data access? When is it too much?",
+    "pt-BR": "Quando vale a pena separar rotas, serviços e acesso a dados? Quando é exagero?",
+    "es": "¿Cuándo vale la pena separar rutas, servicios y acceso a datos? ¿Cuándo es demasiado?"
+   },
+   "answer": {
+    "en": "I separate them when there are business rules used in more than one place, such as an API and a scheduled task, or when I want to test them without HTTP. The route translates HTTP, the service decides, and it raises its own exceptions. In a small CRUD without rules, a layer that only passes the call adds files and no value. I start simple and move the rule when it appears.",
+    "pt-BR": "Eu separo quando há regras de negócio usadas em mais de um lugar, como uma API e uma tarefa agendada, ou quando quero testá-las sem HTTP. A rota traduz o HTTP, o serviço decide e lança as suas próprias exceções. Em um CRUD pequeno sem regras, uma camada que só repassa a chamada acrescenta arquivos e nenhum valor. Começo simples e movo a regra quando ela aparece.",
+    "es": "Las separo cuando hay reglas de negocio usadas en más de un lugar, como una API y una tarea programada, o cuando quiero probarlas sin HTTP. La ruta traduce HTTP, el servicio decide y lanza sus propias excepciones. En un CRUD pequeño sin reglas, una capa que solo pasa la llamada añade archivos y ningún valor. Empiezo simple y muevo la regla cuando aparece."
+   },
+   "criteria": [
+    {
+     "en": "Gives a concrete reason to separate",
+     "pt-BR": "Dá um motivo concreto para separar",
+     "es": "Da un motivo concreto para separar"
+    },
+    {
+     "en": "Keeps HTTP out of the business rules",
+     "pt-BR": "Mantém o HTTP fora das regras de negócio",
+     "es": "Mantiene HTTP fuera de las reglas de negocio"
+    },
+    {
+     "en": "Recognizes the cost of a layer without a rule",
+     "pt-BR": "Reconhece o custo de uma camada sem regra",
+     "es": "Reconoce el costo de una capa sin regla"
+    }
+   ],
+   "followUp": {
+    "en": "How do you introduce this separation in a large project that already exists?",
+    "pt-BR": "Como você introduz essa separação em um projeto grande que já existe?",
+    "es": "¿Cómo introduces esta separación en un proyecto grande que ya existe?"
+   }
+  },
+  {
+   "id": "question.production-review",
+   "level": "senior",
+   "difficulty": "advanced",
+   "lesson": "m06.secrets-and-hardening",
+   "question": {
+    "en": "You review an API one week before it goes to production. What do you check first?",
+    "pt-BR": "Você revisa uma API uma semana antes de ela ir para produção. O que confere primeiro?",
+    "es": "Revisas una API una semana antes de que vaya a producción. ¿Qué compruebas primero?"
+   },
+   "answer": {
+    "en": "I start with what cannot be undone. Data: is there a tested backup, and are the migrations tested with a copy? Access: which routes work without authentication, and can one user read the data of another? Secrets: are they out of the repository, and different in each environment? Then limits of size and rate, timeouts, errors without internal details, logs without personal data, health, alerts, and how to go back. Each finding gets a priority and an owner.",
+    "pt-BR": "Começo pelo que não pode ser desfeito. Dados: existe um backup testado, e as migrations foram testadas com uma cópia? Acesso: quais rotas funcionam sem autenticação, e um usuário consegue ler os dados de outro? Segredos: estão fora do repositório e são diferentes em cada ambiente? Depois, limites de tamanho e de taxa, timeouts, erros sem detalhes internos, logs sem dados pessoais, saúde, alertas e como voltar. Cada achado recebe uma prioridade e um responsável.",
+    "es": "Empiezo por lo que no se puede deshacer. Datos: ¿existe un backup probado, y las migraciones se probaron con una copia? Acceso: ¿qué rutas funcionan sin autenticación, y puede un usuario leer los datos de otro? Secretos: ¿están fuera del repositorio y son diferentes en cada entorno? Después, límites de tamaño y de tasa, timeouts, errores sin detalles internos, logs sin datos personales, salud, alertas y cómo volver atrás. Cada hallazgo recibe una prioridad y un responsable."
+   },
+   "criteria": [
+    {
+     "en": "Orders the checks by risk, instead of a list without priority",
+     "pt-BR": "Ordena as verificações por risco, em vez de uma lista sem prioridade",
+     "es": "Ordena las comprobaciones por riesgo, en lugar de una lista sin prioridad"
+    },
+    {
+     "en": "Checks whether a user can reach the data of another",
+     "pt-BR": "Confere se um usuário alcança os dados de outro",
+     "es": "Comprueba si un usuario puede alcanzar los datos de otro"
+    },
+    {
+     "en": "Includes recovery: backup, alert and return to the previous version",
+     "pt-BR": "Inclui a recuperação: backup, alerta e volta à versão anterior",
+     "es": "Incluye la recuperación: backup, alerta y vuelta a la versión anterior"
+    }
+   ],
+   "followUp": {
+    "en": "What finding would make you delay the launch?",
+    "pt-BR": "Que achado faria você adiar o lançamento?",
+    "es": "¿Qué hallazgo te haría retrasar el lanzamiento?"
+   }
+  }
+ ]
+}

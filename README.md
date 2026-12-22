@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M11 and the quizzes and challenges of M12 are published, the interviews are planned.
+Status: in development. No release yet; modules M00 to M11 and the quizzes, challenges and technical questions of M12 are published, the mock interviews are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -148,6 +148,7 @@ Status: in development. No release yet; modules M00 to M11 and the quizzes and c
 2. [Mid-level Quiz](quizzes/mid/README.md)
 3. [Senior Quiz](quizzes/senior/README.md)
 4. [Challenges](challenges/README.md)
+5. [Technical Interview Questions](interviews/questions/README.md)
 
 ## Project
 
