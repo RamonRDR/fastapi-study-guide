@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 10 candidate: seven M08 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no new dependency.
+- Sprint 09 merged (`0dc1dd4`).
 - Sprint 09 candidate: seven M07 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; httpx2 2.18.1 and pytest 9.2.0 enter the hashed lock, and the lesson smoke runs the fixed test commands.
 - Sprint 08 merged (`f7797d0`).
 - Sprint 08 candidate: nine M06 lessons in three languages (27 files), with examples, start and solution folders and fixed cases; PyJWT 2.15.1, pwdlib 0.4.2 with argon2-cffi 25.1.0 and python-multipart 0.0.37 enter the hashed lock, and the lesson smoke follows the token of each login.

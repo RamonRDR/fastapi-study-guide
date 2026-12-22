@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M07 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M08 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -95,6 +95,16 @@ Status: in development. No release yet; modules M00 to M07 are published, the ot
 5. [Testing Authentication and Authorization](modules/m07/testing-auth/README.md)
 6. [Fixtures, Factories and Fictional Data](modules/m07/fixtures-and-factories/README.md)
 7. [Contract and Regression Tests](modules/m07/contract-regression-tests/README.md)
+
+## M08 · Async, Background Tasks & Performance
+
+1. [Sync or Async Path Operations](modules/m08/sync-vs-async/README.md)
+2. [The Event Loop and Blocking Calls](modules/m08/event-loop-and-blocking/README.md)
+3. [Background Tasks](modules/m08/background-tasks/README.md)
+4. [Streaming and Large Responses](modules/m08/streaming-responses/README.md)
+5. [Middleware and Request Timing](modules/m08/middleware/README.md)
+6. [Measuring Performance](modules/m08/measuring-performance/README.md)
+7. [Workers, Concurrency and Limits](modules/m08/workers-and-concurrency/README.md)
 
 ## Project
 

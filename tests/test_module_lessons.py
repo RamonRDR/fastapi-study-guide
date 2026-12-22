@@ -15,7 +15,7 @@ def shown_response(case):
     lines = [(str(case["status"]) + " " + case["type"]).strip()]
     lines += [name + ": " + value for name, value in case.get("headers", {}).items()]
     if case["body"]:
-        lines.append(case["body"].rstrip("\n"))
+        lines.append(case["body"].replace("\r\n", "\n").rstrip("\n"))
     return "\n".join(lines)
 
 

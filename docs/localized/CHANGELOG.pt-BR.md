@@ -4,6 +4,8 @@
 
 ## Não lançado
 
+- Candidato da Sprint 10: sete lições do M08 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; nenhuma dependência nova.
+- Sprint 09 mergeada (`0dc1dd4`).
 - Candidato da Sprint 09: sete lições do M07 em três idiomas (21 arquivos), com pastas de exemplos, start e solution e casos fixos; httpx2 2.18.1 e pytest 9.2.0 entram no lock com hashes, e o smoke de lições executa os comandos de teste fixos.
 - Sprint 08 mergeada (`f7797d0`).
 - Candidato da Sprint 08: nove lições do M06 em três idiomas (27 arquivos), com pastas de exemplos, start e solution e casos fixos; PyJWT 2.15.1, pwdlib 0.4.2 com argon2-cffi 25.1.0 e python-multipart 0.0.37 entram no lock com hashes, e o smoke de lições acompanha o token de cada login.

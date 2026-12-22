@@ -1,6 +1,8 @@
 """Runs only in the FastAPI Smoke job, after the hashed lock is installed."""
 import copy
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import closing
@@ -33,6 +35,15 @@ class LessonSmokeTests(unittest.TestCase):
         run = "python -m pytest -q inventory-service/steps/m07/examples/test_products.py"
         self.assertEqual(smoke.run_command(run, {}), ".... [100%]\n4 passed")
         self.assertIn("exit code 4", smoke.run_command(run.replace("test_products", "test_missing"), {}))
+
+    def test_measure_script_prints_the_latency(self):
+        steps = "inventory-service/steps/m08/examples"
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            command = "python -m uvicorn slow_queries:app --app-dir " + steps + " --host 127.0.0.1 --port 8000"
+            with smoke.Server(command, smoke.database_environment(folder)) as server:
+                source = (smoke.ROOT / steps / "measure.py").read_text(encoding="utf-8").replace(smoke.BASE, server.url)
+                result = subprocess.run([sys.executable, "-c", source, "/fast"], capture_output=True, text=True, timeout=60)
+        self.assertRegex(result.stdout, r"^/fast: median [0-9.]+ ms, p95 [0-9.]+ ms, maximum [0-9.]+ ms\n$", result.stderr)
 
     def test_contracting_fills_rows_written_by_an_old_server(self):
         run = "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade "

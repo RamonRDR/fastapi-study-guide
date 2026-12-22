@@ -1,0 +1,267 @@
+{
+  "sync-vs-async": [
+    {
+      "server": "python -m uvicorn sync_or_async:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/sync",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"thread pool\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/async",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"event loop\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/mixed",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"route\":\"event loop\",\"dependency\":\"thread pool\"}"
+        }
+      ]
+    }
+  ],
+  "event-loop-and-blocking": [
+    {
+      "server": "python -m uvicorn blocking:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/work/blocking",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"mode\":\"blocking\",\"loop_attended_others\":false}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/work/thread-pool",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"mode\":\"thread-pool\",\"loop_attended_others\":true}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/work/awaited",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"mode\":\"awaited\",\"loop_attended_others\":true}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m08/start --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001/delivery-days",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"days\":7}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "background-tasks": [
+    {
+      "server": "python -m uvicorn background:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/orders/7/confirmation",
+          "status": 202,
+          "type": "application/json",
+          "body": "{\"order_id\":7,\"message\":\"pending\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/orders/7/confirmation",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"order_id\":7,\"message\":\"sent\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/orders/13/confirmation",
+          "status": 202,
+          "type": "application/json",
+          "body": "{\"order_id\":13,\"message\":\"pending\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/orders/13/confirmation",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"order_id\":13,\"message\":\"failed\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/orders/8/confirmation",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"There is no message for this order.\"}"
+        }
+      ]
+    }
+  ],
+  "streaming-responses": [
+    {
+      "server": "python -m uvicorn streaming:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/movements.csv",
+          "status": 200,
+          "type": "text/csv",
+          "headers": {
+            "transfer-encoding": "chunked",
+            "content-disposition": "attachment; filename=\"movements.csv\""
+          },
+          "body": "id,sku,change\r\n1,CBL-002,-2\r\n2,CBL-003,-1\r\n3,CBL-001,0\r\n4,CBL-002,1\r\n"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/memory-comparison",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"rows\":20000,\"streaming_uses_at_least_10_times_less\":true}"
+        }
+      ]
+    }
+  ],
+  "middleware": [
+    {
+      "server": "python -m uvicorn request_id:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/stock -H \"X-Request-ID: practice-0001\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-request-id": "practice-0001"
+          },
+          "body": "{\"CBL-001\":120,\"used_the_received_id\":true}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/stock -H \"X-Request-ID: bad id!\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"CBL-001\":120,\"used_the_received_id\":false}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/stock",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"CBL-001\":120,\"used_the_received_id\":false}"
+        }
+      ]
+    }
+  ],
+  "measuring-performance": [
+    {
+      "server": "python -m uvicorn slow_queries:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/slow",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-query-count": "21"
+          },
+          "body": "{\"products\":20}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/fast",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-query-count": "1"
+          },
+          "body": "{\"products\":20}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/query-plan",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"by_name\":\"SCAN m08_product\",\"by_id\":\"SEARCH m08_product USING INTEGER PRIMARY KEY (rowid=?)\"}"
+        }
+      ]
+    }
+  ],
+  "workers-and-concurrency": [
+    {
+      "server": "python -m uvicorn workers:app --app-dir inventory-service/steps/m08/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/visits",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"visits_in_this_process\":1}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/visits",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"visits_in_this_process\":2}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/report",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"report\":\"ready\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/simulation?jobs=5",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"ready\":2,\"refused\":3}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m08/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products -H \"X-Request-ID: practice-0001\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-request-id": "practice-0001",
+            "x-query-count": "1"
+          },
+          "body": "[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"supplier\":\"Fictional Cables\"},{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"supplier\":\"Fictional Lights\"},{\"sku\":\"MSE-001\",\"name\":\"Wireless mouse\",\"supplier\":\"Fictional Devices\"}]"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products.csv",
+          "status": 200,
+          "type": "text/csv",
+          "headers": {
+            "transfer-encoding": "chunked"
+          },
+          "body": "sku,quantity\r\nCBL-001,120\r\nLMP-001,25\r\nMSE-001,60\r\n"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/CBL-001/delivery-days",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"days\":7}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products/LMP-001/alerts",
+          "status": 202,
+          "type": "application/json",
+          "body": "{\"sku\":\"LMP-001\",\"alert\":\"pending\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products/LMP-001/alerts",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"LMP-001\",\"alert\":\"sent\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/products/XXX-999/alerts",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
+        }
+      ]
+    }
+  ]
+}
