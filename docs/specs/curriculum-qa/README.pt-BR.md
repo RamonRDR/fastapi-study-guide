@@ -29,15 +29,19 @@ Não verificados: cada frase fora das seções acima, se a documentação extern
 
 ## Critérios de aceite
 
-- [ ] AC-18.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-18.02 · Especificação trilíngue com método, achados e limitações
-- [ ] AC-18.03 · Verificação somente leitura de todo arquivo Markdown versionado, no CI
-- [ ] AC-18.04 · Os três idiomas têm as mesmas linhas, títulos, blocos de código e código no texto do currículo
-- [ ] AC-18.05 · Endereços dentro da política e nenhum texto inacabado
-- [ ] AC-18.06 · Revisão humana registrada com a sua cobertura
-- [ ] AC-18.07 · Cada achado corrigido nos idiomas que ele afeta
-- [ ] AC-18.08 · IDs, caminhos, exemplos, casos fixos, dependências e lock de referência inalterados
-- [ ] AC-18.09 · Testes da verificação, com mutações
-- [ ] AC-18.10 · Execução manual no Ubuntu, no Windows e no macOS, com o resultado no pull request
-- [ ] AC-18.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
-- [ ] AC-18.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-18.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-18.02 · Especificação trilíngue com método, achados e limitações
+- [x] AC-18.03 · Verificação somente leitura de todo arquivo Markdown versionado, no CI
+- [x] AC-18.04 · Os três idiomas têm as mesmas linhas, títulos, blocos de código e código no texto do currículo
+- [x] AC-18.05 · Endereços dentro da política e nenhum texto inacabado
+- [x] AC-18.06 · Revisão humana registrada com a sua cobertura
+- [x] AC-18.07 · Cada achado corrigido nos idiomas que ele afeta
+- [x] AC-18.08 · IDs, caminhos, exemplos, casos fixos, dependências e lock de referência inalterados
+- [x] AC-18.09 · Testes da verificação, com mutações
+- [x] AC-18.10 · Execução manual no Ubuntu, no Windows e no macOS, com o resultado no pull request
+- [x] AC-18.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
+- [x] AC-18.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #20 (HEAD `6cd13ef`) passou nos checks obrigatórios (run 51198208980, tentativa 1), no Codex Review do HEAD exato sem achados e na auditoria separada. Foi mergeado por squash com autorização explícita como `022fcc185a918085db25e60609cf142e2479f980` (tree `8caa1d6f304ba3fa5241c3a910efc24ecf690e0f`). O CI pós-merge passou (run 51201905181, tentativa 1).
