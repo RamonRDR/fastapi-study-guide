@@ -13,10 +13,12 @@ import pytest
 HERE = Path(__file__).parent
 ERRORS = {
     "reserved units are ignored": ("service.py", "product.quantity - product.reserved", "product.quantity"),
-    "the last unit cannot be reserved": ("service.py", "if amount > available:", "if amount >= available:"),
+    "the last unit cannot be reserved": ("service.py", "Product.reserved >= amount", "Product.reserved > amount"),
     "the reservation is not saved": ("service.py", "        self.session.commit()\n", ""),
-    "the warning is late": ("service.py", "available - amount <= 5", "available - amount < 5"),
-    "the warning is never sent": ("service.py", "self.notifier.low_stock(sku, available - amount)", "pass"),
+    "a reservation made at the same time is lost": ("service.py", "values(reserved=Product.reserved + amount)",
+                                                    "values(reserved=self.session.get(Product, sku).reserved + amount)"),
+    "the warning is late": ("service.py", "if available <= 5", "if available < 5"),
+    "the warning is never sent": ("service.py", "self.notifier.low_stock(sku, available)", "pass"),
     "zero units are accepted": ("main.py", "Field(ge=1, le=1000)", "Field(ge=0, le=1000)"),
     "the unknown product is a conflict": ("main.py", "HTTPException(404,", "HTTPException(409,"),
     "the conflict is a bad request": ("main.py", "HTTPException(409,", "HTTPException(400,"),

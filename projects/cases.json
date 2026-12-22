@@ -4,7 +4,7 @@
   "persistent-catalog-sqlite": {"start": "2 failed, 5 passed", "solution": "7 passed"},
   "authenticated-inventory": {"start": "10 failed", "solution": "10 passed"},
   "migrations-data-evolution": {"start": "8 failed", "solution": "8 passed"},
-  "tested-service-layer": {"start": "8 failed, 2 passed", "solution": "20 passed"},
+  "tested-service-layer": {"start": "9 failed, 2 passed", "solution": "22 passed"},
   "versioned-public-contract": {"start": "6 failed, 2 passed", "solution": "8 passed"},
   "production-readiness-review": {"start": "11 failed", "solution": "11 passed"}
 }

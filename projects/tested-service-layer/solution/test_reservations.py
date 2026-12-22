@@ -73,6 +73,15 @@ def test_more_than_available_is_refused(service, engine):
     assert reserved(engine) == 4
 
 
+def test_reservations_at_the_same_time_are_not_lost(service, engine, notifier):
+    old = service.session.get(Product, "CBL-001")  # Without this variable, the session forgets what it read.
+    with Session(engine) as other:
+        ReservationService(other, notifier).reserve("CBL-001", 2)
+    assert old.reserved == 4
+    assert service.reserve("CBL-001", 3) == 11
+    assert reserved(engine) == 9
+
+
 def test_unknown_product(service):
     with pytest.raises(ProductNotFound):
         service.available("XXX-999")

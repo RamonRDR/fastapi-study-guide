@@ -1,5 +1,5 @@
 """Business rules of the reservations. This file is correct: the project is to write its tests."""
-from sqlalchemy import CheckConstraint, String
+from sqlalchemy import CheckConstraint, String, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -36,11 +36,15 @@ class ReservationService:
 
     def reserve(self, sku: str, amount: int) -> int:
         """Reserve and return what is still available. Warn when 5 units or fewer are left."""
-        available = self.available(sku)
-        if amount > available:
+        self.available(sku)
+        # The database checks and adds in one step, so two reservations at the same time are not lost.
+        change = (update(Product).where(Product.sku == sku, Product.quantity - Product.reserved >= amount)
+                  .values(reserved=Product.reserved + amount))
+        if self.session.execute(change).rowcount == 0:
+            self.session.rollback()
             raise NotEnoughStock(sku)
-        self.session.get(Product, sku).reserved += amount
         self.session.commit()
-        if available - amount <= 5:
-            self.notifier.low_stock(sku, available - amount)
-        return available - amount
+        available = self.available(sku)
+        if available <= 5:
+            self.notifier.low_stock(sku, available)
+        return available

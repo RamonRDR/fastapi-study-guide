@@ -6,7 +6,7 @@ Scope: the eight M10 practical projects (24 Markdown documents), published under
 
 ## Evidence scope
 
-`python -m scripts.project_smoke` runs the published test commands and compares the summary of pytest with `projects/cases.json`: in `start` the fixed tests must fail, and in `solution` all must pass. Tests require the same commands and results in the three languages, the same fixed files in both folders and rubrics that add up to 100. In the project about tests, the fixed tests put eight errors in a temporary copy of the application, one at a time, and require the learner's tests to notice each one. Project Markdown is never executed.
+`python -m scripts.project_smoke` runs the published test commands and compares the summary of pytest with `projects/cases.json`: in `start` the fixed tests must fail, and in `solution` all must pass. Tests require the same commands and results in the three languages, the same fixed files in both folders and rubrics that add up to 100. In the project about tests, the fixed tests put nine errors in a temporary copy of the application, one at a time, and require the learner's tests to notice each one. Project Markdown is never executed.
 
 Not verified: the learner's own projects; the written plan of the versioned contract and the written review of the last project, which are evaluated with the rubric; any real deployment; and the quality of the text, which the structure checks do not judge.
 

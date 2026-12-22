@@ -6,7 +6,7 @@ Alcance: los ocho proyectos prácticos del M10 (24 documentos Markdown), publica
 
 ## Alcance de la evidencia
 
-El comando `python -m scripts.project_smoke` ejecuta los comandos de prueba publicados y compara el resumen de pytest con `projects/cases.json`: en `start` las pruebas fijas deben fallar, y en `solution` todas deben pasar. Las pruebas exigen los mismos comandos y resultados en los tres idiomas, los mismos archivos fijos en las dos carpetas y rúbricas que suman 100. En el proyecto sobre pruebas, las pruebas fijas ponen ocho errores en una copia temporal de la aplicación, uno cada vez, y exigen que las pruebas de quien estudia noten cada uno. El Markdown de los proyectos nunca se ejecuta.
+El comando `python -m scripts.project_smoke` ejecuta los comandos de prueba publicados y compara el resumen de pytest con `projects/cases.json`: en `start` las pruebas fijas deben fallar, y en `solution` todas deben pasar. Las pruebas exigen los mismos comandos y resultados en los tres idiomas, los mismos archivos fijos en las dos carpetas y rúbricas que suman 100. En el proyecto sobre pruebas, las pruebas fijas ponen nueve errores en una copia temporal de la aplicación, uno cada vez, y exigen que las pruebas de quien estudia noten cada uno. El Markdown de los proyectos nunca se ejecuta.
 
 Sin verificar: los proyectos de quien estudia; el plan escrito del contrato versionado y la revisión escrita del último proyecto, evaluados con la rúbrica; cualquier despliegue real; y la calidad del texto, que las comprobaciones de estructura no juzgan.
 

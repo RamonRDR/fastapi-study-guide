@@ -6,7 +6,7 @@ Escopo: os oito projetos práticos do M10 (24 documentos Markdown), publicados s
 
 ## Escopo da evidência
 
-O comando `python -m scripts.project_smoke` roda os comandos de teste publicados e compara o resumo do pytest com `projects/cases.json`: em `start` os testes fixos precisam falhar, e em `solution` todos precisam passar. Os testes exigem os mesmos comandos e resultados nos três idiomas, os mesmos arquivos fixos nas duas pastas e rubricas que somam 100. No projeto sobre testes, os testes fixos colocam oito erros em uma cópia temporária da aplicação, um por vez, e exigem que os testes de quem estuda percebam cada um. O Markdown dos projetos nunca é executado.
+O comando `python -m scripts.project_smoke` roda os comandos de teste publicados e compara o resumo do pytest com `projects/cases.json`: em `start` os testes fixos precisam falhar, e em `solution` todos precisam passar. Os testes exigem os mesmos comandos e resultados nos três idiomas, os mesmos arquivos fixos nas duas pastas e rubricas que somam 100. No projeto sobre testes, os testes fixos colocam nove erros em uma cópia temporária da aplicação, um por vez, e exigem que os testes de quem estuda percebam cada um. O Markdown dos projetos nunca é executado.
 
 Não verificados: os projetos de quem estuda; o plano escrito do contrato versionado e a revisão escrita do último projeto, avaliados com a rubrica; qualquer deploy real; e a qualidade do texto, que as verificações de estrutura não julgam.
 

@@ -24,25 +24,26 @@ Work in the folder `projects/tested-service-layer/start`. The file `test_project
 4. Test the service directly, with a fake notifier that keeps the warnings it receives.
 5. Test the routes with `TestClient` and `dependency_overrides`. Clean the overrides at the end.
 6. Look for the limits: the last unit, one unit more, zero, and the exact point where the warning starts.
-7. Run the fixed tests. They copy the application to a temporary folder, put one error in it at a time and check that your tests fail.
+7. Test two reservations at the same time, without threads: one session reads the product and keeps it in a variable, another session reserves, and then the first one reserves.
+8. Run the fixed tests. They copy the application to a temporary folder, put one error in it at a time and check that your tests fail.
 
 ## Expected results
 
 Before the work, the fixed tests end with this summary:
 
 ```text
-8 failed, 2 passed
+9 failed, 2 passed
 ```
 
-The two tests that pass at the start only say that the example test works. The other eight are errors that no test notices yet.
+The two tests that pass at the start only say that the example test works. The other nine are errors that no test notices yet.
 
 When the project is ready, all of them pass. The reference solution ends with this summary:
 
 ```text
-20 passed
+22 passed
 ```
 
-Your own tests change this number: the nine fixed tests must pass, plus yours.
+Your own tests change this number: the ten fixed tests must pass, plus yours.
 
 ## Validation
 

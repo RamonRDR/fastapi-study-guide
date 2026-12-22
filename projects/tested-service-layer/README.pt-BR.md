@@ -24,25 +24,26 @@ Trabalhe na pasta `projects/tested-service-layer/start`. O arquivo `test_project
 4. Teste o serviço diretamente, com um notificador falso que guarda os avisos que recebe.
 5. Teste as rotas com `TestClient` e `dependency_overrides`. Limpe as substituições no fim.
 6. Procure os limites: a última unidade, uma unidade a mais, zero e o ponto exato em que o aviso começa.
-7. Rode os testes fixos. Eles copiam a aplicação para uma pasta temporária, colocam um erro por vez e conferem se os seus testes falham.
+7. Teste duas reservas ao mesmo tempo, sem threads: uma sessão lê o produto e o guarda em uma variável, outra sessão reserva, e então a primeira reserva.
+8. Rode os testes fixos. Eles copiam a aplicação para uma pasta temporária, colocam um erro por vez e conferem se os seus testes falham.
 
 ## Resultados esperados
 
 Antes do trabalho, os testes fixos terminam com este resumo:
 
 ```text
-8 failed, 2 passed
+9 failed, 2 passed
 ```
 
-Os dois testes que passam no começo só dizem que o teste de exemplo funciona. Os outros oito são erros que nenhum teste percebe ainda.
+Os dois testes que passam no começo só dizem que o teste de exemplo funciona. Os outros nove são erros que nenhum teste percebe ainda.
 
 Quando o projeto estiver pronto, todos passam. A solução de referência termina com este resumo:
 
 ```text
-20 passed
+22 passed
 ```
 
-Os seus testes mudam esse número: os nove testes fixos precisam passar, mais os seus.
+Os seus testes mudam esse número: os dez testes fixos precisam passar, mais os seus.
 
 ## Validação
 

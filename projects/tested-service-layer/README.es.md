@@ -24,25 +24,26 @@ Trabaja en la carpeta `projects/tested-service-layer/start`. El archivo `test_pr
 4. Prueba el servicio directamente, con un notificador falso que guarda los avisos que recibe.
 5. Prueba las rutas con `TestClient` y `dependency_overrides`. Limpia las sustituciones al final.
 6. Busca los límites: la última unidad, una unidad de más, cero y el punto exacto en que empieza el aviso.
-7. Ejecuta las pruebas fijas. Copian la aplicación a una carpeta temporal, ponen un error cada vez y comprueban que tus pruebas fallan.
+7. Prueba dos reservas al mismo tiempo, sin hilos: una sesión lee el producto y lo guarda en una variable, otra sesión reserva, y entonces la primera reserva.
+8. Ejecuta las pruebas fijas. Copian la aplicación a una carpeta temporal, ponen un error cada vez y comprueban que tus pruebas fallan.
 
 ## Resultados esperados
 
 Antes del trabajo, las pruebas fijas terminan con este resumen:
 
 ```text
-8 failed, 2 passed
+9 failed, 2 passed
 ```
 
-Las dos pruebas que pasan al principio solo dicen que la prueba de ejemplo funciona. Las otras ocho son errores que ninguna prueba nota todavía.
+Las dos pruebas que pasan al principio solo dicen que la prueba de ejemplo funciona. Las otras nueve son errores que ninguna prueba nota todavía.
 
 Cuando el proyecto esté listo, todas pasan. La solución de referencia termina con este resumen:
 
 ```text
-20 passed
+22 passed
 ```
 
-Tus pruebas cambian ese número: las nueve pruebas fijas deben pasar, además de las tuyas.
+Tus pruebas cambian ese número: las diez pruebas fijas deben pasar, además de las tuyas.
 
 ## Validación
 
