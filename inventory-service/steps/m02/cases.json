@@ -113,6 +113,12 @@
           "status": 200,
           "type": "application/json",
           "body": "{\"id\":1,\"sku\":\"CBL-002\",\"name\":\"HDMI cable 2 m, black\",\"price_cents\":2590}"
+        },
+        {
+          "curl": "curl -i -X PUT http://127.0.0.1:8000/products/9 -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m02/requests/replace.json\"",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
         }
       ]
     }
