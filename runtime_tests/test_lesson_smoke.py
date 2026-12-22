@@ -17,6 +17,14 @@ class LessonSmokeTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("unexpected body", errors[0])
 
+    def test_unexpected_migration_output_is_reported_once(self):
+        run = "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini current"
+        cases = {"alembic-migrations": [{"commands": [{"run": run, "output": "wrong"}]}]}
+        with patch.object(smoke, "load_cases", return_value=cases):
+            checks, errors = smoke.run(["m05"], require_curl=False)
+        self.assertEqual((checks, len(errors)), (1, 1))
+        self.assertIn("unexpected output", errors[0])
+
     def test_required_curl_and_empty_selection_fail_closed(self):
         with patch.object(smoke, "curl_path", return_value=None):
             self.assertEqual(smoke.run(["m01"], require_curl=True), (0, ["curl not found but required"]))

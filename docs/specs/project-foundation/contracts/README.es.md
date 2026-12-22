@@ -41,7 +41,7 @@ Los [casos fijos de contrato](../../../../tests/fixtures/inventory-service/contr
 
 ## 6. Compatibilidad
 
-Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4). El CI se ejecuta en Ubuntu, Windows y macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
+Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1). El CI se ejecuta en Ubuntu, Windows y macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
 
 ## 7. Límites de ejecución
 

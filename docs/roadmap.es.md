@@ -9,7 +9,7 @@
 - 04 · Modelos Pydantic y validación: en curso ([especificación](specs/pydantic-models/README.es.md))
 - 05 · Dependencias y estructura de la aplicación: en curso ([especificación](specs/dependencies-structure/README.es.md))
 - 06 · Errores y respuestas: en curso ([especificación](specs/errors-responses/README.es.md))
-- 07 · Persistencia, ORM y migraciones: planificado
+- 07 · Persistencia, ORM y migraciones: en curso ([especificación](specs/persistence-migrations/README.es.md))
 - 08 · Autenticación, autorización y seguridad: planificado
 - 09 · Pruebas de aplicaciones FastAPI: planificado
 - 10 · Async, tareas en segundo plano y rendimiento: planificado

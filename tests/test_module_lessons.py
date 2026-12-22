@@ -43,7 +43,7 @@ class ModuleLessonTests(unittest.TestCase):
         for (module, slug, suffix), fences in self.fences.items():
             shown = [line for language, body in fences if language == "bash"
                      for line in body.splitlines() if line.startswith("curl")]
-            expected = [case["curl"] for group in self.groups(module, slug) for case in group["requests"]]
+            expected = [case["curl"] for group in self.groups(module, slug) for case in group.get("requests", [])]
             with self.subTest(module=module, slug=slug, suffix=suffix):
                 self.assertEqual(sorted(shown), sorted(expected))
 
@@ -51,19 +51,31 @@ class ModuleLessonTests(unittest.TestCase):
         for (module, slug, suffix), fences in self.fences.items():
             shown = {line for language, body in fences if language == "bash"
                      for line in body.splitlines() if "uvicorn" in line}
-            checked = {g["server"] for groups in self.cases[module].values() for g in groups}
+            checked = {g["server"] for groups in self.cases[module].values() for g in groups if "server" in g}
             # A learner may create a package in start/ that has the same layout as the checked solution.
             checked |= {command.replace("/solution ", "/start ") for command in checked if "/solution " in command}
             with self.subTest(module=module, slug=slug, suffix=suffix):
-                self.assertLessEqual({g["server"] for g in self.groups(module, slug)}, shown)
+                self.assertLessEqual({g["server"] for g in self.groups(module, slug) if "server" in g}, shown)
                 self.assertLessEqual(shown, checked)
                 self.assertTrue(any("/start " in command for command in shown))
+
+    def test_migration_commands_and_outputs_are_the_cases(self):
+        for (module, slug, suffix), fences in self.fences.items():
+            shown = [line for language, body in fences if language == "bash"
+                     for line in body.splitlines() if "alembic" in line]
+            text = [body for language, body in fences if language == "text"]
+            steps = [step for group in self.groups(module, slug) for step in group.get("commands", [])]
+            with self.subTest(module=module, slug=slug, suffix=suffix):
+                # Commands on start/ change the learner's own files, so the smoke does not run them.
+                self.assertEqual([line for line in shown if "/start/" not in line], [step["run"] for step in steps])
+                for step in steps:
+                    self.assertTrue(not step["output"] or any(step["output"] in body for body in text), step["run"])
 
     def test_responses_are_shown(self):
         for (module, slug, suffix), fences in self.fences.items():
             text = "\n\n".join(body for language, body in fences if language == "text")
             for group in self.groups(module, slug):
-                if "/start " in group["server"]:
+                if "/start " in group.get("server", "/start "):
                     continue
                 expected = "\n\n".join(shown_response(case) for case in group["requests"])
                 with self.subTest(module=module, slug=slug, suffix=suffix, server=group["server"]):
@@ -74,7 +86,8 @@ class ModuleLessonTests(unittest.TestCase):
             folder = ROOT / smoke.STEPS / module
             sources = {"python": [p.read_text(encoding="utf-8").strip("\n")
                                   for name in ("examples", "solution") for p in folder.glob(name + "/**/*.py")],
-                       "json": [p.read_text(encoding="utf-8").strip("\n") for p in folder.glob("requests/*.json")]}
+                       "json": [p.read_text(encoding="utf-8").strip("\n") for p in folder.glob("requests/*.json")],
+                       "ini": [p.read_text(encoding="utf-8").strip("\n") for p in folder.glob("**/*.ini")]}
             for language, body in fences:
                 if language in sources:
                     with self.subTest(module=module, slug=slug, suffix=suffix, body=body[:40]):
@@ -127,6 +140,14 @@ class LessonSmokeParserTests(unittest.TestCase):
                     good.replace("start", "../start"), good.replace("uvicorn", "http.server")):
             with self.subTest(command=bad), self.assertRaises(ValueError):
                 smoke.check_server("m01", bad)
+
+    def test_migration_commands_are_fixed(self):
+        good = "python -m alembic -c inventory-service/steps/m05/examples/migrations/alembic.ini upgrade head"
+        smoke.check_migration("m05", good)
+        for bad in (good.replace("m05", "m04"), good.replace("examples", "start"), good + " --sql",
+                    good.replace("upgrade head", "revision -m x"), good.replace("alembic -c", "pip -c")):
+            with self.subTest(command=bad), self.assertRaises(ValueError):
+                smoke.check_migration("m05", bad)
 
     def test_compare_reports_each_difference(self):
         case = {"status": 201, "type": "application/json", "headers": {"location": "/x"}, "body": "{}"}

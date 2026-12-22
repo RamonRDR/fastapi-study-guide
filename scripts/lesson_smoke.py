@@ -1,10 +1,12 @@
 """Fixed lesson examples from M01 on, run as published.
 
 Requires the hashed lock in requirements/runtime.txt. Each module keeps its
-cases in inventory-service/steps/mNN/cases.json: lesson slug -> list of server
-commands, each with its ordered curl requests and expected responses. Every
+cases in inventory-service/steps/mNN/cases.json: lesson slug -> list of groups.
+A group has a server command with its ordered curl requests and expected
+responses, migration commands with their expected output, or both. Every
 server starts on 127.0.0.1 with an ephemeral port, once per client, so that
-in-memory state is always the same. Lesson Markdown is never executed.
+in-memory state is always the same. Databases are SQLite files in a temporary
+folder that is deleted after each group. Lesson Markdown is never executed.
 
     python -m scripts.lesson_smoke [m01 ...]
 """
@@ -14,9 +16,11 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from scripts.m00_smoke import BASE, ROOT, TIMEOUT, Server, curl_path
 
@@ -37,10 +41,16 @@ def load_cases(module, root=ROOT):
     cases = json.loads((root / STEPS / module / "cases.json").read_text(encoding="utf-8"))
     for slug, groups in cases.items():
         for group in groups:
-            if set(group) != {"server", "requests"} or not group["requests"]:
-                raise ValueError(slug + ": a group needs a server and requests")
-            check_server(module, group["server"])
-            for case in group["requests"]:
+            if set(group) - {"server", "requests", "commands"} or not any(group.values()) or \
+                    bool(group.get("server")) != bool(group.get("requests")):
+                raise ValueError(slug + ": a group needs commands or a server with requests")
+            for step in group.get("commands", []):
+                if set(step) != {"run", "output"}:
+                    raise ValueError(slug + ": unexpected command fields")
+                check_migration(module, step["run"])
+            if "server" in group:
+                check_server(module, group["server"])
+            for case in group.get("requests", []):
                 if set(case) - CASE_KEYS or not {"curl", "status", "type", "body"} <= set(case):
                     raise ValueError(slug + ": unexpected case fields")
                 parse_curl(case["curl"], module, root)
@@ -52,6 +62,13 @@ def check_server(module, command):
     if not re.fullmatch(r"python -m uvicorn [a-z_][a-z0-9_.]*:app --app-dir " + folder +
                         r"/(?:examples|start|solution) --host 127\.0\.0\.1 --port 8000", command):
         raise ValueError("unsupported server command: " + command)
+
+
+def check_migration(module, command):
+    folder = re.escape(STEPS + "/" + module)
+    if not re.fullmatch(r"python -m alembic -c " + folder + r"/(?:examples|solution)/migrations/alembic\.ini "
+                        r"(?:(?:upgrade|downgrade) (?:head|base|-1|[0-9]{4})|current|history|check)", command):
+        raise ValueError("unsupported migration command: " + command)
 
 
 def request_file(argument, module, command, root):
@@ -154,13 +171,34 @@ def compare(label, case, actual):
     return errors
 
 
+def database_environment(folder):
+    url = "sqlite:///" + (Path(folder) / "lesson.db").as_posix()
+    return {"PRACTICE_DATABASE_URL": url, "INVENTORY_DATABASE_URL": url}
+
+
+def run_command(command, extra):
+    """Return the combined output of a fixed migration command."""
+    environment = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", **extra)
+    result = subprocess.run([sys.executable] + shlex.split(command)[1:], cwd=ROOT, env=environment, text=True,
+                            encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=TIMEOUT * 3)
+    output = "\n".join(line.rstrip() for line in result.stdout.strip().splitlines())
+    return output + ("\nexit code %d" % result.returncode if result.returncode else "")
+
+
 def run_group(module, slug, group, client, call):
     errors = []
-    with Server(group["server"]) as server:
-        for case in group["requests"]:
-            label = "%s/%s %s %s" % (module, slug, client, case["curl"])
-            errors.extend(compare(label, case, call(server.url, *parse_curl(case["curl"], module))))
-    return len(group["requests"]), errors
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        extra = database_environment(folder)
+        for step in group.get("commands", []):
+            output = run_command(step["run"], extra)
+            if output != step["output"]:
+                errors.append("%s/%s %s: unexpected output %r" % (module, slug, step["run"], output))
+        if "server" in group:
+            with Server(group["server"], extra) as server:
+                for case in group["requests"]:
+                    label = "%s/%s %s %s" % (module, slug, client, case["curl"])
+                    errors.extend(compare(label, case, call(server.url, *parse_curl(case["curl"], module))))
+    return len(group.get("commands", [])) + len(group.get("requests", [])), errors
 
 
 def run(selected=None, require_curl=None):
@@ -174,7 +212,8 @@ def run(selected=None, require_curl=None):
     else:
         print("curl: unverified (not found)")
     jobs = [(module, slug, group, name, call) for module in (selected or modules())
-            for slug, groups in load_cases(module).items() for group in groups for name, call in clients]
+            for slug, groups in load_cases(module).items() for group in groups
+            for name, call in (clients if "server" in group else clients[:1])]
     if not jobs:
         return 0, ["no lesson cases found"]
     checks, errors = 0, []

@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 07: nueve lecciones del M05 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; SQLAlchemy 2.1.10 y Alembic 1.20.1 entran en el lock con hashes, y el smoke de lecciones ejecuta comandos fijos de migración en archivos SQLite desechables.
 - Candidato del Sprint 06: siete lecciones del M04 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; el smoke de lecciones también lee valores de headers desde archivos de solicitud. Ninguna dependencia cambia.
 - Candidato del Sprint 05: siete lecciones del M03 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia cambia.
 - Candidato del Sprint 04: nueve lecciones del M02 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia cambia.
