@@ -181,6 +181,8 @@ def tree_entries(git, tree, limits):
             raise Rejected("path is not UTF-8")
         if mode != "100644" or kind != "blob":
             raise Rejected("only regular files are allowed, found mode %s at %s" % (mode, path))
+        if not size.isdigit():      # Git writes BAD when the object is not in this repository
+            raise Rejected("file missing from the repository: " + path)
         size = int(size)
         if size > limits["blob"]:
             raise Rejected("file too large: %s" % path)
@@ -253,7 +255,15 @@ def validate(repository, lock_bytes, limits=LIMITS, tooling=ROOT):
     """Return a summary of an accepted snapshot, or raise Rejected."""
     lock = read_lock(lock_bytes, parse_json((tooling / LOCK_SCHEMA).read_text(encoding="utf-8")))
     trusted_schema = (tooling / SCHEMA).read_bytes()
-    git = Git(repository, limits)
+    try:
+        return snapshot(Git(repository, limits), lock, trusted_schema, limits)
+    except (OSError, ValueError, LookupError, RecursionError) as exc:
+        # An incomplete repository or a full disk is one more reason to refuse, never a crash.
+        raise Rejected("the snapshot could not be read or staged: %s" % (getattr(exc, "strerror", None) or exc))
+
+
+def snapshot(git, lock, trusted_schema, limits):
+    """Check the locked commit step by step; see validate()."""
     if git.run("cat-file", "-t", lock["revision"]).strip() != b"commit":
         raise Rejected("revision is not a commit")
     tree = git.run("rev-parse", "--verify", "--end-of-options", lock["revision"] + "^{tree}").strip().decode("ascii")
@@ -269,8 +279,6 @@ def validate(repository, lock_bytes, limits=LIMITS, tooling=ROOT):
         os.chmod(folder, 0o700)
         files = stage(git, entries, folder)
         manifest = check_content(files, folder, lock, trusted_schema)
-    except OSError as exc:      # a snapshot that cannot be written or read back is not acceptable
-        raise Rejected("the snapshot could not be staged: %s" % (exc.strerror or type(exc).__name__))
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     digest = hashlib.sha256("".join("%s %s\n" % (p, ids[p]) for p in sorted(ids)).encode()).hexdigest()
