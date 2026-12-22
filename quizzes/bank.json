@@ -257,6 +257,9 @@
     "es": "El cliente envía `{\"quantity\": 0}`. ¿Qué ocurre?"
    },
    "code": [
+    "calls = []",
+    "",
+    "",
     "class Movement(BaseModel):",
     "    quantity: int = Field(ge=1)",
     "",
@@ -314,6 +317,10 @@
     "    sku: str",
     "",
     "",
+    "class ProductWithCost(ProductOut):",
+    "    cost_cents: int",
+    "",
+    "",
     "@app.get(\"/product\")",
     "def read_product() -> ProductOut:",
     "    return ProductWithCost(sku=\"CBL-001\", cost_cents=700)"
@@ -347,10 +354,6 @@
     "es": "`ProductWithCost` hereda de `ProductOut`. El tipo de retorno filtra la respuesta, así que el campo extra se queda en el servidor."
    },
    "check": [
-    "class ProductWithCost(ProductOut):",
-    "    cost_cents: int",
-    "",
-    "",
     "assert client.get(\"/product\").json() == {\"sku\": \"CBL-001\"}"
    ]
   },
@@ -604,6 +607,9 @@
     "es": "La ruta lanza una excepción. ¿Qué ocurre con la conexión?"
    },
    "code": [
+    "events = []",
+    "",
+    "",
     "def get_connection():",
     "    events.append(\"open\")",
     "    try:",
@@ -1647,6 +1653,7 @@
     "es": "¿Qué middleware recibe la solicitud primero?"
    },
    "code": [
+    "# Note is a middleware class of the application.",
     "app.add_middleware(Note, name=\"A\")",
     "app.add_middleware(Note, name=\"B\")",
     "app.add_middleware(Note, name=\"C\")"

@@ -93,6 +93,7 @@ Una StreamingResponse ya envió la primera parte cuando falla el generador. ¿Qu
 ¿Qué middleware recibe la solicitud primero?
 
 ```python
+# Note is a middleware class of the application.
 app.add_middleware(Note, name="A")
 app.add_middleware(Note, name="B")
 app.add_middleware(Note, name="C")

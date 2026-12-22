@@ -21,6 +21,9 @@ python -m scripts.quiz mid ABCDABCDABCD
 A rota lança uma exceção. O que acontece com a conexão?
 
 ```python
+events = []
+
+
 def get_connection():
     events.append("open")
     try:

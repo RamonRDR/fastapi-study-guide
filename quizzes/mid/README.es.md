@@ -21,6 +21,9 @@ python -m scripts.quiz mid ABCDABCDABCD
 La ruta lanza una excepción. ¿Qué ocurre con la conexión?
 
 ```python
+events = []
+
+
 def get_connection():
     events.append("open")
     try:

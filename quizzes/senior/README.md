@@ -93,6 +93,7 @@ A StreamingResponse has already sent the first part when the generator fails. Wh
 Which middleware receives the request first?
 
 ```python
+# Note is a middleware class of the application.
 app.add_middleware(Note, name="A")
 app.add_middleware(Note, name="B")
 app.add_middleware(Note, name="C")

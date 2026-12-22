@@ -105,6 +105,9 @@ def create_product():
 El cliente envía `{"quantity": 0}`. ¿Qué ocurre?
 
 ```python
+calls = []
+
+
 class Movement(BaseModel):
     quantity: int = Field(ge=1)
 
@@ -127,6 +130,10 @@ def create_movement(movement: Movement):
 ```python
 class ProductOut(BaseModel):
     sku: str
+
+
+class ProductWithCost(ProductOut):
+    cost_cents: int
 
 
 @app.get("/product")

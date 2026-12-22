@@ -1,4 +1,6 @@
 """Quiz and challenge catalogs, their pages and the deterministic grading."""
+import ast
+import builtins
 import copy
 import re
 import unittest
@@ -32,6 +34,19 @@ class AssessmentTests(unittest.TestCase):
             for pattern in (r"(?ms)^```.*?^```$", r"(?m)^\*\*\d+\. [A-D]\*\*"):
                 found = [re.findall(pattern, text) for text in shown]
                 self.assertEqual(found, [found[0]] * 3)
+
+    def test_shown_code_defines_its_names(self):
+        # The page says that only app and the imports were left out, so nothing else may come from the hidden parts.
+        given = {"app", "Annotated", "Depends", "Field", "Header", "HTTPException", "BaseModel"} | set(dir(builtins))
+        for record in self.questions:
+            tree = ast.parse("\n".join(record.get("code", [])))
+            nodes = list(ast.walk(tree))
+            defined = {node.name for node in nodes if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+            defined |= {node.arg for node in nodes if isinstance(node, ast.arg)}
+            defined |= {node.id for node in nodes if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
+            used = {node.id for node in nodes if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)}
+            with self.subTest(question=record["id"]):
+                self.assertEqual(used - defined - given, {"Note"} if "setup" in record else set())
 
     def test_answers_are_balanced(self):
         for level in assessment.LEVELS:
