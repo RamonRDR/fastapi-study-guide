@@ -21,6 +21,6 @@ Not verified: the learner's own answers to the guided activities, except through
 - [ ] AC-07.07 · Examples, start and solution folders separate and consistent with the lessons
 - [ ] AC-07.08 · Loopback-only practice with fictional data and no real credentials
 - [ ] AC-07.09 · Negative tests of the smoke, the parser and publication
-- [ ] AC-07.10 · Six required checks pass with actual logs
+- [ ] AC-07.10 · The required checks pass with actual logs
 - [ ] AC-07.11 · Codex Review on exact HEAD and separate audit
 - [ ] AC-07.12 · Authorized squash and post-merge closure

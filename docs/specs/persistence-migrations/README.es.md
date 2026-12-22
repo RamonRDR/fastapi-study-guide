@@ -21,6 +21,6 @@ Sin verificar: las respuestas de quien estudia a las actividades guiadas, salvo 
 - [ ] AC-07.07 · Carpetas examples, start y solution separadas y coherentes con las lecciones
 - [ ] AC-07.08 · Práctica solo en loopback, con datos ficticios y sin credenciales reales
 - [ ] AC-07.09 · Pruebas negativas del smoke, del parser y de la publicación
-- [ ] AC-07.10 · Seis checks obligatorios aprobados con logs reales
+- [ ] AC-07.10 · Checks obligatorios aprobados con logs reales
 - [ ] AC-07.11 · Codex Review en el HEAD exacto y auditoría separada
 - [ ] AC-07.12 · Squash autorizado y cierre posterior al merge

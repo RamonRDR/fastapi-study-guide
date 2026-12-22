@@ -21,6 +21,6 @@ Não verificados: as respostas de quem estuda às atividades guiadas, exceto pel
 - [ ] AC-07.07 · Pastas examples, start e solution separadas e coerentes com as lições
 - [ ] AC-07.08 · Prática só em loopback, com dados fictícios e sem credenciais reais
 - [ ] AC-07.09 · Testes negativos do smoke, do parser e da publicação
-- [ ] AC-07.10 · Seis checks obrigatórios aprovados com logs reais
+- [ ] AC-07.10 · Checks obrigatórios aprovados com logs reais
 - [ ] AC-07.11 · Codex Review no HEAD exato e auditoria separada
 - [ ] AC-07.12 · Squash autorizado e encerramento pós-merge
