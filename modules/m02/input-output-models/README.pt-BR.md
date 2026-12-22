@@ -113,6 +113,7 @@ Envie estas requisições de um segundo terminal (no Windows, escreva curl.exe n
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/create.json"
 curl -i -X POST http://127.0.0.1:8000/products -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/create-extra.json"
 curl -X PUT http://127.0.0.1:8000/products/1 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/replace.json"
+curl -i -X PUT http://127.0.0.1:8000/products/9 -H "Content-Type: application/json" -d "@inventory-service/steps/m02/requests/replace.json"
 ```
 
 ## Resultados esperados
@@ -128,6 +129,9 @@ Estes são o status, o media type e o corpo de cada resposta, na mesma ordem:
 
 200 application/json
 {"id":1,"sku":"CBL-002","name":"HDMI cable 2 m, black","price_cents":2590}
+
+404 application/json
+{"detail":"Product not found."}
 ```
 
 O cliente recebeu um id que não escolheu, e o custo nunca apareceu. A tentativa de escolher o id foi recusada com `extra_forbidden`. O PUT manteve o id e o SKU, porque `ProductUpdate` não os tem. O PUT em um produto que não existe recebeu 404.
