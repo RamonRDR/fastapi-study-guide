@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Sprint 19 candidate: visual identity V1, with a pink lightning bolt chosen by the maintainer, 22 original files, 21 shared badges and an offline check of files, origin and card numbers; no new dependency.
+- Sprint 18 merged (`022fcc1`).
 - Sprint 18 candidate: final review of the curriculum in three languages, with four corrections in the lessons (one of them about CORS with credentials), and a read-only check of languages, addresses and unfinished text in CI; no new dependency.
 - Sprint 17 merged (`7799a14`).
 - Sprint 17 candidate: Learning Hub integration contract 1.0.0, revision lock schema, a read-only consumer that checks a pinned commit without running it, and local rollback tests; no change in the curriculum and no new dependency.
