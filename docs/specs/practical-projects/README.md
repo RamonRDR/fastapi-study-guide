@@ -12,15 +12,19 @@ Not verified: the learner's own projects; the written plan of the versioned cont
 
 ## Acceptance criteria
 
-- [ ] AC-12.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-12.02 · Trilingual specification and evidence scope
-- [ ] AC-12.03 · Exactly eight M10 projects, 24 localized files, in the approved levels
-- [ ] AC-12.04 · Controlled project structure and navigation validated
-- [ ] AC-12.05 · 106 IDs, paths and dependencies preserved; 20 entries planned
-- [ ] AC-12.06 · Published commands and results match the fixed cases
-- [ ] AC-12.07 · Fixed tests fail in start and pass in solution, with identical fixed files
-- [ ] AC-12.08 · Fictional data, no real credentials and no real deployment
-- [ ] AC-12.09 · Negative tests of the project structure and of the smoke
-- [ ] AC-12.10 · The required checks pass with actual logs
-- [ ] AC-12.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-12.12 · Authorized squash and post-merge closure
+- [x] AC-12.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-12.02 · Trilingual specification and evidence scope
+- [x] AC-12.03 · Exactly eight M10 projects, 24 localized files, in the approved levels
+- [x] AC-12.04 · Controlled project structure and navigation validated
+- [x] AC-12.05 · 106 IDs, paths and dependencies preserved; 20 entries planned
+- [x] AC-12.06 · Published commands and results match the fixed cases
+- [x] AC-12.07 · Fixed tests fail in start and pass in solution, with identical fixed files
+- [x] AC-12.08 · Fictional data, no real credentials and no real deployment
+- [x] AC-12.09 · Negative tests of the project structure and of the smoke
+- [x] AC-12.10 · The required checks pass with actual logs
+- [x] AC-12.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-12.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #14 (HEAD `e219d71`) passed the required checks (run 51173952834, attempt 1), Codex Review on its exact HEAD after four resolved findings, and the separate audit. It was squashed with explicit authorization as `6644b473911f2d9633c80c62d2aca5d8db75f4c0` (tree `b392632c907a476cc774e11eedb3e421a080d33f`). Post-merge CI passed (run 51175644332, attempt 1).

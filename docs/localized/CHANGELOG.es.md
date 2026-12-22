@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 13: la referencia de FastAPI del M11, con 100 entradas en 12 categorías y tres idiomas (36 archivos), generada de un solo catálogo, con ejemplos ejecutados; ninguna dependencia nueva.
+- Sprint 12 fusionado (`6644b47`).
 - Candidato del Sprint 12: ocho proyectos prácticos del M10 en tres idiomas (24 archivos), con carpetas start y solution, pruebas fijas, rúbricas y un smoke de proyectos; ninguna dependencia nueva.
 - Sprint 11 fusionado (`4622ec2`).
 - Candidato del Sprint 11: siete lecciones del M09 en tres idiomas (21 archivos), con carpetas de ejemplos, start y solution y casos fijos; ninguna dependencia nueva.

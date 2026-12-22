@@ -1,0 +1,2756 @@
+{
+ "entries": [
+  {
+   "id": "path-operation-parameters.path",
+   "name": "Path",
+   "object": "fastapi.Path",
+   "signature": "Path(title=..., ge=..., le=..., pattern=...)",
+   "lesson": "m01.parameter-validation",
+   "purpose": {
+    "en": "Validates a value that comes in the path. A path parameter is always required, so it has no default.",
+    "pt-BR": "Valida um valor que vem no caminho. Um path parameter é sempre obrigatório, então não tem valor padrão.",
+    "es": "Valida un valor que viene en la ruta. Un path parameter es siempre obligatorio, así que no tiene valor predeterminado."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Path",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/shelves/{number}\")",
+    "def read_shelf(number: Annotated[int, Path(ge=1, le=40)]):",
+    "    return {\"shelf\": number}",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/shelves/7\").json() == {\"shelf\": 7}",
+    "assert client.get(\"/shelves/41\").status_code == 422"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.query",
+   "name": "Query",
+   "object": "fastapi.Query",
+   "signature": "Query(alias=..., ge=..., le=..., max_length=..., deprecated=...)",
+   "lesson": "m01.query-parameters",
+   "purpose": {
+    "en": "Validates a value of the query string. With a default value, the parameter is optional.",
+    "pt-BR": "Valida um valor da query string. Com um valor padrão, o parâmetro é opcional.",
+    "es": "Valida un valor de la query string. Con un valor predeterminado, el parámetro es opcional."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Query",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(limit: Annotated[int, Query(ge=1, le=100)] = 20):",
+    "    return {\"limit\": limit}",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/products\").json() == {\"limit\": 20}",
+    "assert client.get(\"/products?limit=0\").status_code == 422"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.query-list",
+   "name": "Query with a list",
+   "object": "fastapi.Query",
+   "signature": "Query()",
+   "lesson": "m01.parameter-validation",
+   "purpose": {
+    "en": "Receives a parameter that is repeated in the address. Without Query, FastAPI expects the list in the body.",
+    "pt-BR": "Recebe um parâmetro repetido no endereço. Sem Query, o FastAPI espera a lista no corpo.",
+    "es": "Recibe un parámetro repetido en la dirección. Sin Query, FastAPI espera la lista en el cuerpo."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Query",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(tag: Annotated[list[str], Query()] = []):",
+    "    return tag",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products?tag=usb&tag=cable\").json() == [\"usb\", \"cable\"]"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.query-model",
+   "name": "Query with a model",
+   "object": "fastapi.Query",
+   "signature": "Query()",
+   "lesson": "m02.pydantic-basics",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Groups the query parameters in a Pydantic model. With `extra=\"forbid\"`, an unknown parameter is refused.",
+    "pt-BR": "Agrupa os query parameters em um modelo do Pydantic. Com `extra=\"forbid\"`, um parâmetro desconhecido é recusado.",
+    "es": "Agrupa los query parameters en un modelo de Pydantic. Con `extra=\"forbid\"`, un parámetro desconocido se rechaza."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Query",
+    "from fastapi.testclient import TestClient",
+    "from pydantic import BaseModel",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "class Filters(BaseModel):",
+    "    model_config = {\"extra\": \"forbid\"}",
+    "    limit: int = 20",
+    "    low_stock: bool = False",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(filters: Annotated[Filters, Query()]):",
+    "    return filters",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/products?low_stock=true\").json() == {\"limit\": 20, \"low_stock\": True}",
+    "assert client.get(\"/products?colour=red\").status_code == 422"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.body",
+   "name": "Body",
+   "object": "fastapi.Body",
+   "signature": "Body(embed=..., examples=..., media_type=...)",
+   "lesson": "m01.request-body-basics",
+   "purpose": {
+    "en": "Reads a single value from the JSON body. A Pydantic model does not need Body. With `embed=True`, the value comes inside a key.",
+    "pt-BR": "Lê um só valor do corpo JSON. Um modelo do Pydantic não precisa de Body. Com `embed=True`, o valor vem dentro de uma chave.",
+    "es": "Lee un solo valor del cuerpo JSON. Un modelo de Pydantic no necesita Body. Con `embed=True`, el valor viene dentro de una clave."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Body, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.put(\"/stock/{sku}\")",
+    "def change_stock(sku: str, quantity: Annotated[int, Body(ge=0, embed=True)]):",
+    "    return {sku: quantity}",
+    "",
+    "",
+    "assert TestClient(app).put(\"/stock/CBL-001\", json={\"quantity\": 5}).json() == {\"CBL-001\": 5}"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.header",
+   "name": "Header",
+   "object": "fastapi.Header",
+   "signature": "Header(alias=..., convert_underscores=...)",
+   "lesson": "m01.headers-and-cookies",
+   "purpose": {
+    "en": "Reads a request header. The underscores of the name become hyphens: `x_request_id` reads `X-Request-ID`.",
+    "pt-BR": "Lê um header da requisição. Os sublinhados do nome viram hífens: `x_request_id` lê `X-Request-ID`.",
+    "es": "Lee un header de la solicitud. Los guiones bajos del nombre se convierten en guiones: `x_request_id` lee `X-Request-ID`."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Header",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/echo\")",
+    "def echo(x_request_id: Annotated[str | None, Header()] = None):",
+    "    return x_request_id",
+    "",
+    "",
+    "assert TestClient(app).get(\"/echo\", headers={\"X-Request-ID\": \"abc\"}).json() == \"abc\""
+   ]
+  },
+  {
+   "id": "path-operation-parameters.cookie",
+   "name": "Cookie",
+   "object": "fastapi.Cookie",
+   "signature": "Cookie(alias=...)",
+   "lesson": "m01.headers-and-cookies",
+   "purpose": {
+    "en": "Reads a cookie of the request. Anyone can change a cookie, so validate it like any other input.",
+    "pt-BR": "Lê um cookie da requisição. Qualquer pessoa pode mudar um cookie, então valide-o como qualquer outra entrada.",
+    "es": "Lee una cookie de la solicitud. Cualquier persona puede cambiar una cookie, así que valídala como cualquier otra entrada."
+   },
+   "example": [
+    "from typing import Annotated, Literal",
+    "",
+    "from fastapi import Cookie, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/theme\")",
+    "def read_theme(theme: Annotated[Literal[\"light\", \"dark\"], Cookie()] = \"light\"):",
+    "    return theme",
+    "",
+    "",
+    "assert TestClient(app).get(\"/theme\").json() == \"light\"",
+    "assert TestClient(app, cookies={\"theme\": \"dark\"}).get(\"/theme\").json() == \"dark\""
+   ]
+  },
+  {
+   "id": "path-operation-parameters.form",
+   "name": "Form",
+   "object": "fastapi.Form",
+   "signature": "Form(min_length=..., max_length=...)",
+   "lesson": "m06.oauth2-password-flow",
+   "purpose": {
+    "en": "Reads a field of a form instead of JSON. It needs the package python-multipart.",
+    "pt-BR": "Lê um campo de formulário em vez de JSON. Precisa do pacote python-multipart.",
+    "es": "Lee un campo de formulario en lugar de JSON. Necesita el paquete python-multipart."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Form",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.post(\"/contact\")",
+    "def contact(message: Annotated[str, Form(max_length=200)]):",
+    "    return {\"received\": message}",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.post(\"/contact\", data={\"message\": \"Hello\"}).json() == {\"received\": \"Hello\"}",
+    "assert client.post(\"/contact\", json={\"message\": \"Hello\"}).status_code == 422"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.upload-file",
+   "name": "UploadFile",
+   "object": "fastapi.UploadFile",
+   "signature": "UploadFile",
+   "lesson": "m01.request-body-basics",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Receives a file sent in a form, without keeping a large file in memory. The name and the type come from the client: do not trust them.",
+    "pt-BR": "Recebe um arquivo enviado em um formulário, sem manter um arquivo grande na memória. O nome e o tipo vêm do cliente: não confie neles.",
+    "es": "Recibe un archivo enviado en un formulario, sin mantener un archivo grande en memoria. El nombre y el tipo vienen del cliente: no confíes en ellos."
+   },
+   "example": [
+    "from fastapi import FastAPI, UploadFile",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.post(\"/imports\")",
+    "def import_products(file: UploadFile):",
+    "    return {\"name\": file.filename, \"lines\": len(file.file.read().splitlines())}",
+    "",
+    "",
+    "files = {\"file\": (\"products.csv\", b\"sku\\nCBL-001\\n\", \"text/csv\")}",
+    "assert TestClient(app).post(\"/imports\", files=files).json() == {\"name\": \"products.csv\", \"lines\": 2}"
+   ]
+  },
+  {
+   "id": "path-operation-parameters.request",
+   "name": "Request",
+   "object": "fastapi.Request",
+   "signature": "Request",
+   "lesson": "m01.headers-and-cookies",
+   "purpose": {
+    "en": "Gives direct access to the request, for what the other parameters do not cover. What you read from it is not validated or documented.",
+    "pt-BR": "Dá acesso direto à requisição, para o que os outros parâmetros não cobrem. O que você lê dela não é validado nem documentado.",
+    "es": "Da acceso directo a la solicitud, para lo que los otros parámetros no cubren. Lo que lees de ella no se valida ni se documenta."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/where\")",
+    "def where(request: Request):",
+    "    return [request.method, request.url.path]",
+    "",
+    "",
+    "assert TestClient(app).get(\"/where\").json() == [\"GET\", \"/where\"]"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.numeric-limits",
+   "name": "ge, gt, le, lt",
+   "object": "pydantic.Field",
+   "signature": "Field(ge=..., gt=..., le=..., lt=...)",
+   "lesson": "m02.field-types-and-constraints",
+   "purpose": {
+    "en": "Limits a number. `ge` and `le` include the limit; `gt` and `lt` do not.",
+    "pt-BR": "Limita um número. `ge` e `le` incluem o limite; `gt` e `lt` não.",
+    "es": "Limita un número. `ge` y `le` incluyen el límite; `gt` y `lt` no."
+   },
+   "example": [
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Movement(BaseModel):",
+    "    quantity: int = Field(gt=0, le=1000)",
+    "",
+    "",
+    "assert Movement(quantity=1000).quantity == 1000",
+    "with pytest.raises(ValidationError):",
+    "    Movement(quantity=0)"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.text-length",
+   "name": "min_length, max_length",
+   "object": "pydantic.Field",
+   "signature": "Field(min_length=..., max_length=...)",
+   "lesson": "m02.field-types-and-constraints",
+   "purpose": {
+    "en": "Limits the size of a text or of a list. A text with only spaces still counts its characters.",
+    "pt-BR": "Limita o tamanho de um texto ou de uma lista. Um texto só com espaços ainda conta os seus caracteres.",
+    "es": "Limita el tamaño de un texto o de una lista. Un texto solo con espacios sigue contando sus caracteres."
+   },
+   "example": [
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    name: str = Field(min_length=1, max_length=80)",
+    "",
+    "",
+    "assert Product(name=\" \").name == \" \"",
+    "with pytest.raises(ValidationError):",
+    "    Product(name=\"\")"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.pattern",
+   "name": "pattern",
+   "object": "pydantic.Field",
+   "signature": "Field(pattern=...)",
+   "lesson": "m02.field-types-and-constraints",
+   "purpose": {
+    "en": "Requires a text to match a regular expression. Use `^` and `$`, or a part of the text is enough to match.",
+    "pt-BR": "Exige que um texto combine com uma expressão regular. Use `^` e `$`, ou basta uma parte do texto combinar.",
+    "es": "Exige que un texto coincida con una expresión regular. Usa `^` y `$`, o basta con que coincida una parte del texto."
+   },
+   "example": [
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    sku: str = Field(pattern=r\"^[A-Z]{3}-[0-9]{3}$\")",
+    "",
+    "",
+    "assert Product(sku=\"CBL-001\").sku == \"CBL-001\"",
+    "with pytest.raises(ValidationError):",
+    "    Product(sku=\"XCBL-0019\")"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.default-factory",
+   "name": "default_factory",
+   "object": "pydantic.Field",
+   "signature": "Field(default_factory=...)",
+   "lesson": "m02.pydantic-basics",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Creates the default value for each object, by calling a function. Use it for the current time and for new identifiers.",
+    "pt-BR": "Cria o valor padrão para cada objeto, chamando uma função. Use-o para a hora atual e para identificadores novos.",
+    "es": "Crea el valor predeterminado para cada objeto, llamando a una función. Úsalo para la hora actual y para identificadores nuevos."
+   },
+   "example": [
+    "from uuid import UUID, uuid4",
+    "",
+    "from pydantic import BaseModel, Field",
+    "",
+    "",
+    "class Movement(BaseModel):",
+    "    id: UUID = Field(default_factory=uuid4)",
+    "",
+    "",
+    "assert Movement().id != Movement().id"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.alias",
+   "name": "alias",
+   "object": "pydantic.Field",
+   "signature": "Field(alias=...)",
+   "lesson": "m02.serialization",
+   "purpose": {
+    "en": "Uses another name in the JSON. With `populate_by_name`, the Python name is accepted too.",
+    "pt-BR": "Usa outro nome no JSON. Com `populate_by_name`, o nome do Python também é aceito.",
+    "es": "Usa otro nombre en el JSON. Con `populate_by_name`, el nombre de Python también se acepta."
+   },
+   "example": [
+    "from pydantic import BaseModel, ConfigDict, Field",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    model_config = ConfigDict(populate_by_name=True)",
+    "    min_quantity: int = Field(alias=\"minQuantity\")",
+    "",
+    "",
+    "assert Product(minQuantity=3) == Product(min_quantity=3)",
+    "assert Product(minQuantity=3).model_dump(by_alias=True) == {\"minQuantity\": 3}"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.description-examples",
+   "name": "description, examples",
+   "object": "pydantic.Field",
+   "signature": "Field(title=..., description=..., examples=...)",
+   "lesson": "m09.documenting-operations",
+   "purpose": {
+    "en": "Explains the field in the generated documentation. It does not change the validation.",
+    "pt-BR": "Explica o campo na documentação gerada. Não muda a validação.",
+    "es": "Explica el campo en la documentación generada. No cambia la validación."
+   },
+   "example": [
+    "from pydantic import BaseModel, Field",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    sku: str = Field(description=\"Code of the product.\", examples=[\"CBL-001\"])",
+    "",
+    "",
+    "field = Product.model_json_schema()[\"properties\"][\"sku\"]",
+    "assert field[\"description\"] == \"Code of the product.\"",
+    "assert field[\"examples\"] == [\"CBL-001\"]"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.exclude",
+   "name": "exclude",
+   "object": "pydantic.Field",
+   "signature": "Field(exclude=...)",
+   "lesson": "m02.serialization",
+   "purpose": {
+    "en": "Leaves the field out of the output. For private data, a separate output model is safer.",
+    "pt-BR": "Deixa o campo fora da saída. Para dados privados, um modelo de saída separado é mais seguro.",
+    "es": "Deja el campo fuera de la salida. Para datos privados, un modelo de salida separado es más seguro."
+   },
+   "example": [
+    "from pydantic import BaseModel, Field",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    sku: str",
+    "    cost_cents: int = Field(exclude=True)",
+    "",
+    "",
+    "assert Product(sku=\"CBL-001\", cost_cents=700).model_dump() == {\"sku\": \"CBL-001\"}"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.strict",
+   "name": "strict",
+   "object": "pydantic.Field",
+   "signature": "Field(strict=...)",
+   "lesson": "m02.pydantic-basics",
+   "purpose": {
+    "en": "Refuses values of another type instead of converting them. Without it, the text \"5\" becomes the number 5.",
+    "pt-BR": "Recusa valores de outro tipo em vez de convertê-los. Sem ele, o texto \"5\" vira o número 5.",
+    "es": "Rechaza valores de otro tipo en lugar de convertirlos. Sin él, el texto \"5\" se convierte en el número 5."
+   },
+   "example": [
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Loose(BaseModel):",
+    "    quantity: int",
+    "",
+    "",
+    "class Strict(BaseModel):",
+    "    quantity: int = Field(strict=True)",
+    "",
+    "",
+    "assert Loose(quantity=\"5\").quantity == 5",
+    "with pytest.raises(ValidationError):",
+    "    Strict(quantity=\"5\")"
+   ]
+  },
+  {
+   "id": "pydantic-field-options.frozen",
+   "name": "frozen",
+   "object": "pydantic.Field",
+   "signature": "Field(frozen=...)",
+   "lesson": "m02.pydantic-basics",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Stops the field from changing after the object is created.",
+    "pt-BR": "Impede que o campo mude depois que o objeto é criado.",
+    "es": "Impide que el campo cambie después de crear el objeto."
+   },
+   "example": [
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Product(BaseModel):",
+    "    sku: str = Field(frozen=True)",
+    "",
+    "",
+    "product = Product(sku=\"CBL-001\")",
+    "with pytest.raises(ValidationError):",
+    "    product.sku = \"CBL-002\""
+   ]
+  },
+  {
+   "id": "pydantic-field-options.decimal-places",
+   "name": "max_digits, decimal_places",
+   "object": "pydantic.Field",
+   "signature": "Field(max_digits=..., decimal_places=...)",
+   "lesson": "m02.field-types-and-constraints",
+   "purpose": {
+    "en": "Limits the digits of a Decimal, which is exact for money. In JSON, a Decimal becomes a text.",
+    "pt-BR": "Limita os dígitos de um Decimal, que é exato para dinheiro. No JSON, um Decimal vira um texto.",
+    "es": "Limita los dígitos de un Decimal, que es exacto para dinero. En JSON, un Decimal se convierte en un texto."
+   },
+   "example": [
+    "from decimal import Decimal",
+    "",
+    "import pytest",
+    "from pydantic import BaseModel, Field, ValidationError",
+    "",
+    "",
+    "class Price(BaseModel):",
+    "    amount: Decimal = Field(max_digits=8, decimal_places=2)",
+    "",
+    "",
+    "assert Price(amount=\"12.90\").model_dump_json() == '{\"amount\":\"12.90\"}'",
+    "with pytest.raises(ValidationError):",
+    "    Price(amount=\"12.905\")"
+   ]
+  },
+  {
+   "id": "dependency-patterns.depends",
+   "name": "Depends",
+   "object": "fastapi.Depends",
+   "signature": "Depends(dependency, use_cache=...)",
+   "lesson": "m03.dependency-injection",
+   "purpose": {
+    "en": "Calls a function before the route and gives its result to the route. The parameters of the function are read from the request.",
+    "pt-BR": "Chama uma função antes da rota e entrega o resultado à rota. Os parâmetros da função são lidos da requisição.",
+    "es": "Llama a una función antes de la ruta y entrega el resultado a la ruta. Los parámetros de la función se leen de la solicitud."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "def page(limit: int = 20, offset: int = 0):",
+    "    return {\"limit\": limit, \"offset\": offset}",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(page: Annotated[dict, Depends(page)]):",
+    "    return page",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products?offset=40\").json() == {\"limit\": 20, \"offset\": 40}"
+   ]
+  },
+  {
+   "id": "dependency-patterns.annotated-alias",
+   "name": "Annotated alias",
+   "object": "typing.Annotated",
+   "signature": "Annotated[Type, Depends(function)]",
+   "lesson": "m03.sub-dependencies",
+   "purpose": {
+    "en": "Gives a name to a type with its dependency, so that the routes do not repeat it.",
+    "pt-BR": "Dá um nome a um tipo com a sua dependência, para que as rotas não a repitam.",
+    "es": "Da un nombre a un tipo con su dependencia, para que las rutas no la repitan."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "def get_warehouse() -> str:",
+    "    return \"main\"",
+    "",
+    "",
+    "Warehouse = Annotated[str, Depends(get_warehouse)]",
+    "",
+    "",
+    "@app.get(\"/warehouse\")",
+    "def read_warehouse(warehouse: Warehouse):",
+    "    return warehouse",
+    "",
+    "",
+    "assert TestClient(app).get(\"/warehouse\").json() == \"main\""
+   ]
+  },
+  {
+   "id": "dependency-patterns.yield-dependency",
+   "name": "Dependency with yield",
+   "signature": "yield resource",
+   "lesson": "m03.class-and-yield-dependencies",
+   "purpose": {
+    "en": "Opens a resource before the route and closes it after, even when there is an error. Use `finally` for the closing.",
+    "pt-BR": "Abre um recurso antes da rota e o fecha depois, mesmo quando há um erro. Use `finally` para fechar.",
+    "es": "Abre un recurso antes de la ruta y lo cierra después, incluso cuando hay un error. Usa `finally` para cerrar."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "events = []",
+    "",
+    "",
+    "def get_connection():",
+    "    events.append(\"open\")",
+    "    try:",
+    "        yield \"connection\"",
+    "    finally:",
+    "        events.append(\"close\")",
+    "",
+    "",
+    "@app.get(\"/stock\")",
+    "def read_stock(connection: Annotated[str, Depends(get_connection)]):",
+    "    events.append(\"route\")",
+    "",
+    "",
+    "TestClient(app).get(\"/stock\")",
+    "assert events == [\"open\", \"route\", \"close\"]"
+   ]
+  },
+  {
+   "id": "dependency-patterns.class-dependency",
+   "name": "Class as a dependency",
+   "object": "fastapi.Depends",
+   "signature": "Depends()",
+   "lesson": "m03.class-and-yield-dependencies",
+   "purpose": {
+    "en": "Creates an object of the class for each request. With empty parentheses, FastAPI uses the type of the parameter.",
+    "pt-BR": "Cria um objeto da classe para cada requisição. Com os parênteses vazios, o FastAPI usa o tipo do parâmetro.",
+    "es": "Crea un objeto de la clase para cada solicitud. Con los paréntesis vacíos, FastAPI usa el tipo del parámetro."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "class Page:",
+    "    def __init__(self, number: int = 1, size: int = 20):",
+    "        self.offset = (number - 1) * size",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(page: Annotated[Page, Depends()]):",
+    "    return page.offset",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products?number=3\").json() == 40"
+   ]
+  },
+  {
+   "id": "dependency-patterns.parameterized-dependency",
+   "name": "Dependency with settings",
+   "signature": "Depends(factory(value))",
+   "lesson": "m06.scopes-and-roles",
+   "purpose": {
+    "en": "A function that receives a setting and returns the dependency. The same rule then works with different values.",
+    "pt-BR": "Uma função que recebe uma configuração e devolve a dependência. Assim, a mesma regra funciona com valores diferentes.",
+    "es": "Una función que recibe una configuración y devuelve la dependencia. Así, la misma regla funciona con valores diferentes."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI, Header, HTTPException",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "def require_version(minimum: int):",
+    "    def check(x_client_version: Annotated[int, Header()]):",
+    "        if x_client_version < minimum:",
+    "            raise HTTPException(426, \"Update the client.\")",
+    "",
+    "    return check",
+    "",
+    "",
+    "@app.get(\"/report\", dependencies=[Depends(require_version(2))])",
+    "def read_report():",
+    "    return \"ok\"",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/report\", headers={\"X-Client-Version\": \"2\"}).json() == \"ok\"",
+    "assert client.get(\"/report\", headers={\"X-Client-Version\": \"1\"}).status_code == 426"
+   ]
+  },
+  {
+   "id": "dependency-patterns.route-dependencies",
+   "name": "dependencies in the route or router",
+   "object": "fastapi.APIRouter",
+   "signature": "APIRouter(dependencies=[Depends(function)])",
+   "lesson": "m03.routers",
+   "purpose": {
+    "en": "Runs a dependency for all the routes of the router, when the routes do not need its result.",
+    "pt-BR": "Executa uma dependência para todas as rotas do router, quando as rotas não precisam do resultado.",
+    "es": "Ejecuta una dependencia para todas las rutas del router, cuando las rutas no necesitan el resultado."
+   },
+   "example": [
+    "from fastapi import APIRouter, Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "calls = []",
+    "router = APIRouter(prefix=\"/stock\", dependencies=[Depends(lambda: calls.append(\"checked\"))])",
+    "",
+    "",
+    "@router.get(\"\")",
+    "def read_stock():",
+    "    return []",
+    "",
+    "",
+    "app = FastAPI()",
+    "app.include_router(router)",
+    "assert TestClient(app).get(\"/stock\").json() == []",
+    "assert calls == [\"checked\"]"
+   ]
+  },
+  {
+   "id": "dependency-patterns.dependency-cache",
+   "name": "Cache of the dependency",
+   "object": "fastapi.Depends",
+   "signature": "Depends(dependency, use_cache=False)",
+   "lesson": "m03.sub-dependencies",
+   "purpose": {
+    "en": "In one request, the same dependency runs only once, even when used in many places. `use_cache=False` runs it each time.",
+    "pt-BR": "Em uma requisição, a mesma dependência roda só uma vez, mesmo usada em vários lugares. `use_cache=False` a executa todas as vezes.",
+    "es": "En una solicitud, la misma dependencia se ejecuta solo una vez, aunque se use en varios lugares. `use_cache=False` la ejecuta cada vez."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "calls = []",
+    "",
+    "",
+    "def number():",
+    "    calls.append(1)",
+    "    return len(calls)",
+    "",
+    "",
+    "@app.get(\"/cached\")",
+    "def cached(a: Annotated[int, Depends(number)], b: Annotated[int, Depends(number)]):",
+    "    return [a, b]",
+    "",
+    "",
+    "@app.get(\"/fresh\")",
+    "def fresh(a: Annotated[int, Depends(number)], b: Annotated[int, Depends(number, use_cache=False)]):",
+    "    return [a, b]",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/cached\").json() == [1, 1]",
+    "assert client.get(\"/fresh\").json() == [2, 3]"
+   ]
+  },
+  {
+   "id": "dependency-patterns.settings-dependency",
+   "name": "Settings with lru_cache",
+   "object": "functools.lru_cache",
+   "signature": "lru_cache",
+   "lesson": "m03.settings",
+   "purpose": {
+    "en": "Reads the settings once and shares the object. In the tests, clean the cache or replace the dependency.",
+    "pt-BR": "Lê as configurações uma vez e compartilha o objeto. Nos testes, limpe o cache ou substitua a dependência.",
+    "es": "Lee las configuraciones una vez y comparte el objeto. En las pruebas, limpia la caché o sustituye la dependencia."
+   },
+   "example": [
+    "import os",
+    "from functools import lru_cache",
+    "",
+    "",
+    "@lru_cache",
+    "def get_settings():",
+    "    return {\"page_size\": int(os.environ.get(\"INVENTORY_PAGE_SIZE\", \"20\"))}",
+    "",
+    "",
+    "assert get_settings() is get_settings()",
+    "get_settings.cache_clear()"
+   ]
+  },
+  {
+   "id": "response-classes.json-response",
+   "name": "JSONResponse",
+   "object": "fastapi.responses.JSONResponse",
+   "signature": "JSONResponse(content, status_code=..., headers=..., media_type=...)",
+   "lesson": "m04.exception-handlers",
+   "purpose": {
+    "en": "Sends JSON with a status and headers that you choose. The content is not validated by `response_model`.",
+    "pt-BR": "Envia JSON com o status e os headers que você escolhe. O conteúdo não é validado pelo `response_model`.",
+    "es": "Envía JSON con el estado y los headers que eliges. El contenido no lo valida `response_model`."
+   },
+   "example": [
+    "from fastapi.responses import JSONResponse",
+    "",
+    "response = JSONResponse({\"status\": \"busy\"}, status_code=503, headers={\"Retry-After\": \"30\"})",
+    "assert response.body == b'{\"status\":\"busy\"}'",
+    "assert response.headers[\"retry-after\"] == \"30\""
+   ]
+  },
+  {
+   "id": "response-classes.plain-text-response",
+   "name": "PlainTextResponse",
+   "object": "fastapi.responses.PlainTextResponse",
+   "signature": "PlainTextResponse(content)",
+   "lesson": "m04.response-classes",
+   "purpose": {
+    "en": "Sends plain text in UTF-8, without the quotes of JSON.",
+    "pt-BR": "Envia texto puro em UTF-8, sem as aspas do JSON.",
+    "es": "Envía texto plano en UTF-8, sin las comillas de JSON."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.responses import PlainTextResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/motto\", response_class=PlainTextResponse)",
+    "def motto():",
+    "    return \"Count twice.\"",
+    "",
+    "",
+    "response = TestClient(app).get(\"/motto\")",
+    "assert response.text == \"Count twice.\"",
+    "assert response.headers[\"content-type\"] == \"text/plain; charset=utf-8\""
+   ]
+  },
+  {
+   "id": "response-classes.html-response",
+   "name": "HTMLResponse",
+   "object": "fastapi.responses.HTMLResponse",
+   "signature": "HTMLResponse(content)",
+   "lesson": "m04.response-classes",
+   "purpose": {
+    "en": "Sends a page. Escape every value that comes from a user, or it can run a script in the browser.",
+    "pt-BR": "Envia uma página. Escape todo valor que vem de um usuário, ou ele pode executar um script no navegador.",
+    "es": "Envía una página. Escapa todo valor que viene de un usuario, o puede ejecutar un script en el navegador."
+   },
+   "example": [
+    "from html import escape",
+    "",
+    "from fastapi.responses import HTMLResponse",
+    "",
+    "name = \"<script>alert(1)</script>\"",
+    "response = HTMLResponse(f\"<h1>{escape(name)}</h1>\")",
+    "assert b\"<script>\" not in response.body",
+    "assert response.media_type == \"text/html\""
+   ]
+  },
+  {
+   "id": "response-classes.redirect-response",
+   "name": "RedirectResponse",
+   "object": "fastapi.responses.RedirectResponse",
+   "signature": "RedirectResponse(url, status_code=...)",
+   "lesson": "m04.response-classes",
+   "purpose": {
+    "en": "Sends the client to another address. The default 307 keeps the method. Do not redirect to an address given by the user.",
+    "pt-BR": "Envia o cliente para outro endereço. O padrão, 307, mantém o método. Não redirecione para um endereço dado pelo usuário.",
+    "es": "Envía al cliente a otra dirección. El valor predeterminado, 307, mantiene el método. No redirijas a una dirección dada por el usuario."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.responses import RedirectResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/items\")",
+    "def old_address():",
+    "    return RedirectResponse(\"/products\", status_code=308)",
+    "",
+    "",
+    "response = TestClient(app).get(\"/items\", follow_redirects=False)",
+    "assert (response.status_code, response.headers[\"location\"]) == (308, \"/products\")"
+   ]
+  },
+  {
+   "id": "response-classes.streaming-response",
+   "name": "StreamingResponse",
+   "object": "fastapi.responses.StreamingResponse",
+   "signature": "StreamingResponse(content, media_type=...)",
+   "lesson": "m08.streaming-responses",
+   "purpose": {
+    "en": "Sends the content in parts, without keeping everything in memory. After the first part, the status can no longer change.",
+    "pt-BR": "Envia o conteúdo em partes, sem manter tudo na memória. Depois da primeira parte, o status não pode mais mudar.",
+    "es": "Envía el contenido por partes, sin mantener todo en memoria. Después de la primera parte, el estado ya no puede cambiar."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.responses import StreamingResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/export\")",
+    "def export():",
+    "    return StreamingResponse((f\"line {n}\\n\" for n in range(3)), media_type=\"text/csv\")",
+    "",
+    "",
+    "assert TestClient(app).get(\"/export\").text == \"line 0\\nline 1\\nline 2\\n\""
+   ]
+  },
+  {
+   "id": "response-classes.file-response",
+   "name": "FileResponse",
+   "object": "fastapi.responses.FileResponse",
+   "signature": "FileResponse(path, media_type=..., filename=...)",
+   "lesson": "m04.response-classes",
+   "purpose": {
+    "en": "Sends a file from the disk. `filename` is the name of the download. Never build the path with text from the user.",
+    "pt-BR": "Envia um arquivo do disco. `filename` é o nome do download. Nunca monte o caminho com texto do usuário.",
+    "es": "Envía un archivo del disco. `filename` es el nombre de la descarga. Nunca construyas la ruta con texto del usuario."
+   },
+   "example": [
+    "import tempfile",
+    "from pathlib import Path",
+    "",
+    "from fastapi import FastAPI",
+    "from fastapi.responses import FileResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "folder = tempfile.TemporaryDirectory()",
+    "report = Path(folder.name) / \"report.csv\"",
+    "report.write_bytes(b\"sku\\nCBL-001\\n\")",
+    "",
+    "",
+    "@app.get(\"/report\")",
+    "def read_report():",
+    "    return FileResponse(report, media_type=\"text/csv\", filename=\"stock.csv\")",
+    "",
+    "",
+    "response = TestClient(app).get(\"/report\")",
+    "assert response.content == b\"sku\\nCBL-001\\n\"",
+    "assert response.headers[\"content-disposition\"] == 'attachment; filename=\"stock.csv\"'",
+    "folder.cleanup()"
+   ]
+  },
+  {
+   "id": "response-classes.response",
+   "name": "Response",
+   "object": "fastapi.Response",
+   "signature": "Response(content=..., status_code=..., headers=..., media_type=...)",
+   "lesson": "m04.conditional-responses",
+   "purpose": {
+    "en": "The base class: sends bytes or text as they are. Use it for an empty answer or for your own media type.",
+    "pt-BR": "A classe base: envia bytes ou texto como estão. Use-a para uma resposta vazia ou para um media type próprio.",
+    "es": "La clase base: envía bytes o texto tal como están. Úsala para una respuesta vacía o para un media type propio."
+   },
+   "example": [
+    "from fastapi import Response",
+    "",
+    "response = Response(status_code=304, headers={\"ETag\": '\"v1\"'})",
+    "assert response.body == b\"\"",
+    "assert response.headers[\"etag\"] == '\"v1\"'"
+   ]
+  },
+  {
+   "id": "response-classes.custom-response",
+   "name": "Your own response class",
+   "object": "fastapi.responses.JSONResponse",
+   "signature": "JSONResponse",
+   "lesson": "m04.error-contract",
+   "purpose": {
+    "en": "A subclass gives a name to a media type that is used in many places, such as the error format of RFC 9457.",
+    "pt-BR": "Uma subclasse dá nome a um media type usado em vários lugares, como o formato de erro da RFC 9457.",
+    "es": "Una subclase da nombre a un media type usado en varios lugares, como el formato de error de la RFC 9457."
+   },
+   "example": [
+    "from fastapi.responses import JSONResponse",
+    "",
+    "",
+    "class ProblemResponse(JSONResponse):",
+    "    media_type = \"application/problem+json\"",
+    "",
+    "",
+    "response = ProblemResponse({\"title\": \"Conflict\", \"status\": 409}, status_code=409)",
+    "assert response.headers[\"content-type\"] == \"application/problem+json\""
+   ]
+  },
+  {
+   "id": "status-helpers.status-constants",
+   "name": "Status constants",
+   "object": "fastapi.status",
+   "signature": "status.HTTP_201_CREATED",
+   "lesson": "m01.status-codes",
+   "purpose": {
+    "en": "Names for the status numbers. They are integers, so the name and the number are the same thing.",
+    "pt-BR": "Nomes para os números de status. São inteiros, então o nome e o número são a mesma coisa.",
+    "es": "Nombres para los números de estado. Son enteros, así que el nombre y el número son lo mismo."
+   },
+   "example": [
+    "from fastapi import status",
+    "",
+    "assert status.HTTP_201_CREATED == 201",
+    "assert status.HTTP_404_NOT_FOUND == 404"
+   ]
+  },
+  {
+   "id": "status-helpers.http-status",
+   "name": "HTTPStatus",
+   "object": "http.HTTPStatus",
+   "signature": "HTTPStatus(value)",
+   "lesson": "m04.error-contract",
+   "purpose": {
+    "en": "The standard library also has the numbers, with the official phrase of each one.",
+    "pt-BR": "A biblioteca padrão também tem os números, com a frase oficial de cada um.",
+    "es": "La biblioteca estándar también tiene los números, con la frase oficial de cada uno."
+   },
+   "example": [
+    "from http import HTTPStatus",
+    "",
+    "assert HTTPStatus(409).phrase == \"Conflict\"",
+    "assert HTTPStatus.NO_CONTENT == 204"
+   ]
+  },
+  {
+   "id": "status-helpers.status-code-option",
+   "name": "status_code in the route",
+   "object": "fastapi.FastAPI.post",
+   "signature": "post(path, status_code=...)",
+   "lesson": "m01.status-codes",
+   "purpose": {
+    "en": "Defines the status of a successful answer and documents it. The default is 200 for all the methods.",
+    "pt-BR": "Define o status de uma resposta de sucesso e o documenta. O padrão é 200 para todos os métodos.",
+    "es": "Define el estado de una respuesta exitosa y lo documenta. El valor predeterminado es 200 para todos los métodos."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.post(\"/products\", status_code=201)",
+    "def create_product():",
+    "    return {\"sku\": \"CBL-001\"}",
+    "",
+    "",
+    "assert TestClient(app).post(\"/products\").status_code == 201"
+   ]
+  },
+  {
+   "id": "status-helpers.dynamic-status",
+   "name": "response.status_code",
+   "object": "fastapi.Response",
+   "signature": "Response",
+   "lesson": "m01.status-codes",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Changes the status inside the route, for example when a PUT creates or replaces. The return value is still validated.",
+    "pt-BR": "Muda o status dentro da rota, por exemplo quando um PUT cria ou substitui. O valor devolvido ainda é validado.",
+    "es": "Cambia el estado dentro de la ruta, por ejemplo cuando un PUT crea o reemplaza. El valor devuelto se sigue validando."
+   },
+   "example": [
+    "from fastapi import FastAPI, Response",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "stock = {}",
+    "",
+    "",
+    "@app.put(\"/stock/{sku}\")",
+    "def put_stock(sku: str, quantity: int, response: Response):",
+    "    response.status_code = 200 if sku in stock else 201",
+    "    stock[sku] = quantity",
+    "    return stock",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.put(\"/stock/CBL-001?quantity=1\").status_code == 201",
+    "assert client.put(\"/stock/CBL-001?quantity=2\").status_code == 200"
+   ]
+  },
+  {
+   "id": "status-helpers.no-content",
+   "name": "204 without a body",
+   "object": "fastapi.FastAPI.delete",
+   "signature": "delete(path, status_code=...)",
+   "lesson": "m04.conditional-responses",
+   "purpose": {
+    "en": "Success without a body, common in DELETE. The route returns None and the client must not try to read JSON.",
+    "pt-BR": "Sucesso sem corpo, comum no DELETE. A rota devolve None, e o cliente não deve tentar ler JSON.",
+    "es": "Éxito sin cuerpo, común en DELETE. La ruta devuelve None, y el cliente no debe intentar leer JSON."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.delete(\"/products/{sku}\", status_code=204)",
+    "def delete_product(sku: str) -> None:",
+    "    pass",
+    "",
+    "",
+    "response = TestClient(app).delete(\"/products/CBL-001\")",
+    "assert (response.status_code, response.content) == (204, b\"\")"
+   ]
+  },
+  {
+   "id": "status-helpers.response-headers",
+   "name": "response.headers",
+   "object": "fastapi.Response",
+   "signature": "Response",
+   "lesson": "m04.response-headers",
+   "purpose": {
+    "en": "Adds a header to the normal answer of the route, without building a response.",
+    "pt-BR": "Acrescenta um header à resposta normal da rota, sem montar uma resposta.",
+    "es": "Añade un header a la respuesta normal de la ruta, sin construir una respuesta."
+   },
+   "example": [
+    "from fastapi import FastAPI, Response",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(response: Response):",
+    "    response.headers[\"Cache-Control\"] = \"max-age=60\"",
+    "    return []",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products\").headers[\"cache-control\"] == \"max-age=60\""
+   ]
+  },
+  {
+   "id": "status-helpers.set-cookie",
+   "name": "response.set_cookie",
+   "object": "fastapi.Response.set_cookie",
+   "signature": "set_cookie(key, value, max_age=..., httponly=..., secure=..., samesite=...)",
+   "lesson": "m04.response-headers",
+   "purpose": {
+    "en": "Sends a cookie. For a session, use `httponly`, `secure` and `samesite`.",
+    "pt-BR": "Envia um cookie. Para uma sessão, use `httponly`, `secure` e `samesite`.",
+    "es": "Envía una cookie. Para una sesión, usa `httponly`, `secure` y `samesite`."
+   },
+   "example": [
+    "from fastapi import Response",
+    "",
+    "response = Response()",
+    "response.set_cookie(\"theme\", \"dark\", max_age=3600, httponly=True, secure=True, samesite=\"lax\")",
+    "cookie = response.headers[\"set-cookie\"]",
+    "assert cookie.startswith(\"theme=dark\")",
+    "assert \"HttpOnly\" in cookie and \"Secure\" in cookie"
+   ]
+  },
+  {
+   "id": "status-helpers.url-for",
+   "name": "request.url_for",
+   "object": "fastapi.Request.url_for",
+   "signature": "url_for(name)",
+   "lesson": "m04.response-headers",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Builds the address of a route by its name, for example for `Location`. The host comes from the request, so use only the path when you do not trust it.",
+    "pt-BR": "Monta o endereço de uma rota pelo nome, por exemplo para o `Location`. O host vem da requisição, então use só o caminho quando não confiar nele.",
+    "es": "Construye la dirección de una ruta por su nombre, por ejemplo para `Location`. El host viene de la solicitud, así que usa solo la ruta cuando no confíes en él."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products/{sku}\")",
+    "def read_product(sku: str, request: Request):",
+    "    return request.url_for(\"read_product\", sku=sku).path",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products/CBL-001\").json() == \"/products/CBL-001\""
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.http-exception",
+   "name": "HTTPException",
+   "object": "fastapi.HTTPException",
+   "signature": "HTTPException(status_code, detail=..., headers=...)",
+   "lesson": "m04.http-exception",
+   "purpose": {
+    "en": "Stops the route and sends an error. Use `raise`, not `return`. `detail` can be any JSON value.",
+    "pt-BR": "Interrompe a rota e envia um erro. Use `raise`, não `return`. `detail` pode ser qualquer valor JSON.",
+    "es": "Detiene la ruta y envía un error. Usa `raise`, no `return`. `detail` puede ser cualquier valor JSON."
+   },
+   "example": [
+    "from fastapi import FastAPI, HTTPException",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products/{sku}\")",
+    "def read_product(sku: str):",
+    "    raise HTTPException(404, \"Product not found.\")",
+    "",
+    "",
+    "response = TestClient(app).get(\"/products/XXX-999\")",
+    "assert (response.status_code, response.json()) == (404, {\"detail\": \"Product not found.\"})"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.exception-headers",
+   "name": "HTTPException with headers",
+   "object": "fastapi.HTTPException",
+   "signature": "HTTPException(status_code, headers=...)",
+   "lesson": "m06.current-user",
+   "purpose": {
+    "en": "Some errors need a header: `WWW-Authenticate` in 401, `Retry-After` in 429 and 503.",
+    "pt-BR": "Alguns erros precisam de um header: `WWW-Authenticate` no 401, `Retry-After` no 429 e no 503.",
+    "es": "Algunos errores necesitan un header: `WWW-Authenticate` en 401, `Retry-After` en 429 y 503."
+   },
+   "example": [
+    "from fastapi import FastAPI, HTTPException",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/busy\")",
+    "def busy():",
+    "    raise HTTPException(503, \"Try again later.\", headers={\"Retry-After\": \"30\"})",
+    "",
+    "",
+    "assert TestClient(app).get(\"/busy\").headers[\"retry-after\"] == \"30\""
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.exception-handler",
+   "name": "exception_handler",
+   "object": "fastapi.FastAPI.exception_handler",
+   "signature": "exception_handler(exc_class_or_status_code)",
+   "lesson": "m04.exception-handlers",
+   "purpose": {
+    "en": "Converts an exception of your code into an answer, so that the business rules do not know HTTP.",
+    "pt-BR": "Converte uma exceção do seu código em uma resposta, para que as regras de negócio não conheçam o HTTP.",
+    "es": "Convierte una excepción de tu código en una respuesta, para que las reglas de negocio no conozcan HTTP."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.responses import JSONResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "class NotEnoughStock(Exception):",
+    "    pass",
+    "",
+    "",
+    "@app.exception_handler(NotEnoughStock)",
+    "async def not_enough_stock(request: Request, exc: NotEnoughStock):",
+    "    return JSONResponse({\"detail\": \"There is not enough stock.\"}, status_code=409)",
+    "",
+    "",
+    "@app.post(\"/exits\")",
+    "def register_exit():",
+    "    raise NotEnoughStock",
+    "",
+    "",
+    "assert TestClient(app).post(\"/exits\").status_code == 409"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.validation-exception",
+   "name": "RequestValidationError",
+   "object": "fastapi.exceptions.RequestValidationError",
+   "signature": "RequestValidationError(errors)",
+   "lesson": "m04.error-contract",
+   "purpose": {
+    "en": "Raised when the request is invalid. A handler for it changes the format of 422. Do not repeat the refused value in the answer.",
+    "pt-BR": "Lançada quando a requisição é inválida. Um handler para ela muda o formato do 422. Não repita o valor recusado na resposta.",
+    "es": "Se lanza cuando la solicitud es inválida. Un manejador para ella cambia el formato de 422. No repitas el valor rechazado en la respuesta."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.exceptions import RequestValidationError",
+    "from fastapi.responses import JSONResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.exception_handler(RequestValidationError)",
+    "async def invalid(request: Request, exc: RequestValidationError):",
+    "    return JSONResponse([error[\"loc\"][-1] for error in exc.errors()], status_code=422)",
+    "",
+    "",
+    "@app.get(\"/products\")",
+    "def list_products(limit: int):",
+    "    return []",
+    "",
+    "",
+    "assert TestClient(app).get(\"/products?limit=x\").json() == [\"limit\"]"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.starlette-exception",
+   "name": "HTTPException of Starlette",
+   "object": "starlette.exceptions.HTTPException",
+   "signature": "HTTPException(status_code, detail=...)",
+   "lesson": "m04.error-contract",
+   "purpose": {
+    "en": "Register the handler for this class to also catch the 404 of an unknown address and the 405, which FastAPI does not raise.",
+    "pt-BR": "Registre o handler para esta classe para também pegar o 404 de um endereço desconhecido e o 405, que não são lançados pelo FastAPI.",
+    "es": "Registra el manejador para esta clase para capturar también el 404 de una dirección desconocida y el 405, que FastAPI no lanza."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.responses import JSONResponse",
+    "from fastapi.testclient import TestClient",
+    "from starlette.exceptions import HTTPException",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.exception_handler(HTTPException)",
+    "async def http_error(request: Request, exc: HTTPException):",
+    "    return JSONResponse({\"error\": exc.status_code}, status_code=exc.status_code, headers=exc.headers)",
+    "",
+    "",
+    "assert TestClient(app).get(\"/unknown\").json() == {\"error\": 404}"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.unexpected-exception",
+   "name": "Handler for Exception",
+   "object": "fastapi.FastAPI.exception_handler",
+   "signature": "exception_handler(Exception)",
+   "lesson": "m04.error-contract",
+   "purpose": {
+    "en": "Gives the last 500 a safe text. The exception still reaches the server, which records it in the log.",
+    "pt-BR": "Dá ao último 500 um texto seguro. A exceção ainda chega ao servidor, que a registra no log.",
+    "es": "Da al último 500 un texto seguro. La excepción sigue llegando al servidor, que la registra en el log."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.responses import JSONResponse",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.exception_handler(Exception)",
+    "async def unexpected(request: Request, exc: Exception):",
+    "    return JSONResponse({\"detail\": \"Unexpected error.\"}, status_code=500)",
+    "",
+    "",
+    "@app.get(\"/fail\")",
+    "def fail():",
+    "    raise RuntimeError(\"private detail\")",
+    "",
+    "",
+    "response = TestClient(app, raise_server_exceptions=False).get(\"/fail\")",
+    "assert response.json() == {\"detail\": \"Unexpected error.\"}"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.documented-errors",
+   "name": "responses",
+   "object": "fastapi.FastAPI.get",
+   "signature": "get(path, responses=...)",
+   "lesson": "m09.documenting-operations",
+   "purpose": {
+    "en": "Documents the errors of the operation. It does not send them: the route still needs to raise the error.",
+    "pt-BR": "Documenta os erros da operação. Ela não os envia: a rota ainda precisa lançar o erro.",
+    "es": "Documenta los errores de la operación. No los envía: la ruta todavía tiene que lanzar el error."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/products/{sku}\", responses={404: {\"description\": \"Product not found.\"}})",
+    "def read_product(sku: str):",
+    "    return sku",
+    "",
+    "",
+    "responses = app.openapi()[\"paths\"][\"/products/{sku}\"][\"get\"][\"responses\"]",
+    "assert list(responses) == [\"200\", \"404\", \"422\"]"
+   ]
+  },
+  {
+   "id": "exceptions-and-handlers.response-validation",
+   "name": "ResponseValidationError",
+   "object": "fastapi.exceptions.ResponseValidationError",
+   "signature": "ResponseValidationError(errors)",
+   "lesson": "m02.response-model",
+   "purpose": {
+    "en": "Raised when the route returns data that does not match the response model. It is an error of the server, so the client receives 500.",
+    "pt-BR": "Lançada quando a rota devolve dados que não combinam com o modelo de resposta. É um erro do servidor, então o cliente recebe 500.",
+    "es": "Se lanza cuando la ruta devuelve datos que no coinciden con el modelo de respuesta. Es un error del servidor, así que el cliente recibe 500."
+   },
+   "example": [
+    "import pytest",
+    "from fastapi import FastAPI",
+    "from fastapi.exceptions import ResponseValidationError",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/count\")",
+    "def count() -> int:",
+    "    return \"many\"",
+    "",
+    "",
+    "with pytest.raises(ResponseValidationError):",
+    "    TestClient(app).get(\"/count\")",
+    "assert TestClient(app, raise_server_exceptions=False).get(\"/count\").status_code == 500"
+   ]
+  },
+  {
+   "id": "security-utilities.oauth2-password-bearer",
+   "name": "OAuth2PasswordBearer",
+   "object": "fastapi.security.OAuth2PasswordBearer",
+   "signature": "OAuth2PasswordBearer(tokenUrl, scopes=..., auto_error=...)",
+   "lesson": "m06.oauth2-password-flow",
+   "purpose": {
+    "en": "Reads the token of the `Authorization: Bearer` header. It only extracts the text: you must still verify the token.",
+    "pt-BR": "Lê o token do header `Authorization: Bearer`. Ele só extrai o texto: você ainda precisa verificar o token.",
+    "es": "Lee el token del header `Authorization: Bearer`. Solo extrae el texto: todavía tienes que verificar el token."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.security import OAuth2PasswordBearer",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "bearer = OAuth2PasswordBearer(tokenUrl=\"token\")",
+    "",
+    "",
+    "@app.get(\"/token-text\")",
+    "def token_text(token: Annotated[str, Depends(bearer)]):",
+    "    return token",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/token-text\", headers={\"Authorization\": \"Bearer abc\"}).json() == \"abc\"",
+    "assert client.get(\"/token-text\").status_code == 401"
+   ]
+  },
+  {
+   "id": "security-utilities.oauth2-form",
+   "name": "OAuth2PasswordRequestForm",
+   "object": "fastapi.security.OAuth2PasswordRequestForm",
+   "signature": "OAuth2PasswordRequestForm",
+   "lesson": "m06.oauth2-password-flow",
+   "purpose": {
+    "en": "Reads the login form: `username`, `password` and the list `scopes`. It does not check the password.",
+    "pt-BR": "Lê o formulário de login: `username`, `password` e a lista `scopes`. Ele não confere a senha.",
+    "es": "Lee el formulario de login: `username`, `password` y la lista `scopes`. No comprueba la contraseña."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.security import OAuth2PasswordRequestForm",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.post(\"/form\")",
+    "def read_form(form: Annotated[OAuth2PasswordRequestForm, Depends()]):",
+    "    return [form.username, form.scopes]",
+    "",
+    "",
+    "data = {\"username\": \"ana\", \"password\": \"practice-only\", \"scope\": \"stock:read stock:write\"}",
+    "assert TestClient(app).post(\"/form\", data=data).json() == [\"ana\", [\"stock:read\", \"stock:write\"]]"
+   ]
+  },
+  {
+   "id": "security-utilities.security-scopes",
+   "name": "Security and SecurityScopes",
+   "object": "fastapi.Security",
+   "signature": "Security(dependency, scopes=...)",
+   "lesson": "m06.scopes-and-roles",
+   "purpose": {
+    "en": "Like Depends, but with the scopes that the route requires. The dependency receives them in `SecurityScopes`.",
+    "pt-BR": "Como o Depends, mas com os scopes que a rota exige. A dependência os recebe em `SecurityScopes`.",
+    "es": "Como Depends, pero con los scopes que exige la ruta. La dependencia los recibe en `SecurityScopes`."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import FastAPI, Security",
+    "from fastapi.security import SecurityScopes",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "def required(scopes: SecurityScopes):",
+    "    return scopes.scopes",
+    "",
+    "",
+    "@app.get(\"/stock\")",
+    "def read_stock(scopes: Annotated[list, Security(required, scopes=[\"stock:read\"])]):",
+    "    return scopes",
+    "",
+    "",
+    "assert TestClient(app).get(\"/stock\").json() == [\"stock:read\"]"
+   ]
+  },
+  {
+   "id": "security-utilities.api-key-header",
+   "name": "APIKeyHeader",
+   "object": "fastapi.security.APIKeyHeader",
+   "signature": "APIKeyHeader(name=..., auto_error=...)",
+   "lesson": "m06.api-keys-and-security-headers",
+   "purpose": {
+    "en": "Reads a key from a header and documents it. Compare the key with `secrets.compare_digest`.",
+    "pt-BR": "Lê uma chave de um header e a documenta. Compare a chave com `secrets.compare_digest`.",
+    "es": "Lee una clave de un header y la documenta. Compara la clave con `secrets.compare_digest`."
+   },
+   "example": [
+    "import secrets",
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI, HTTPException",
+    "from fastapi.security import APIKeyHeader",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "KEY = secrets.token_urlsafe(32)",
+    "",
+    "",
+    "@app.get(\"/report\")",
+    "def read_report(key: Annotated[str, Depends(APIKeyHeader(name=\"X-API-Key\"))]):",
+    "    if not secrets.compare_digest(key.encode(), KEY.encode()):",
+    "        raise HTTPException(401, \"Invalid key.\")",
+    "    return \"ok\"",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/report\", headers={\"X-API-Key\": KEY}).json() == \"ok\"",
+    "assert client.get(\"/report\", headers={\"X-API-Key\": \"other\"}).status_code == 401"
+   ]
+  },
+  {
+   "id": "security-utilities.http-bearer",
+   "name": "HTTPBearer",
+   "object": "fastapi.security.HTTPBearer",
+   "signature": "HTTPBearer(auto_error=...)",
+   "lesson": "m06.current-user",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Reads a bearer token that comes from another system, when your API has no login route.",
+    "pt-BR": "Lê um bearer token que vem de outro sistema, quando a sua API não tem rota de login.",
+    "es": "Lee un bearer token que viene de otro sistema, cuando tu API no tiene ruta de login."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/scheme\")",
+    "def scheme(value: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]):",
+    "    return [value.scheme, value.credentials]",
+    "",
+    "",
+    "assert TestClient(app).get(\"/scheme\", headers={\"Authorization\": \"Bearer abc\"}).json() == [\"Bearer\", \"abc\"]"
+   ]
+  },
+  {
+   "id": "security-utilities.http-basic",
+   "name": "HTTPBasic",
+   "object": "fastapi.security.HTTPBasic",
+   "signature": "HTTPBasic(realm=...)",
+   "lesson": "m06.security-fundamentals",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Reads a username and password sent in each request. They are only encoded, not encrypted, so HTTPS is required.",
+    "pt-BR": "Lê usuário e senha enviados em cada requisição. Eles são só codificados, não cifrados, então o HTTPS é obrigatório.",
+    "es": "Lee usuario y contraseña enviados en cada solicitud. Solo están codificados, no cifrados, así que HTTPS es obligatorio."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.security import HTTPBasic, HTTPBasicCredentials",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/who\")",
+    "def who(user: Annotated[HTTPBasicCredentials, Depends(HTTPBasic())]):",
+    "    return user.username",
+    "",
+    "",
+    "client = TestClient(app)",
+    "assert client.get(\"/who\", auth=(\"ana\", \"practice-only\")).json() == \"ana\"",
+    "assert client.get(\"/who\").headers[\"www-authenticate\"] == \"Basic\""
+   ]
+  },
+  {
+   "id": "security-utilities.password-hash",
+   "name": "PasswordHash",
+   "object": "pwdlib.PasswordHash.recommended",
+   "signature": "PasswordHash.recommended()",
+   "lesson": "m06.password-hashing",
+   "purpose": {
+    "en": "Creates and verifies Argon2 hashes with the library pwdlib. The same password gives a different hash each time.",
+    "pt-BR": "Cria e verifica hashes Argon2 com a biblioteca pwdlib. A mesma senha dá um hash diferente a cada vez.",
+    "es": "Crea y verifica hashes Argon2 con la biblioteca pwdlib. La misma contraseña da un hash diferente cada vez."
+   },
+   "example": [
+    "from pwdlib import PasswordHash",
+    "",
+    "passwords = PasswordHash.recommended()",
+    "saved = passwords.hash(\"practice-only\")",
+    "assert saved.startswith(\"$argon2id$\")",
+    "assert passwords.verify(\"practice-only\", saved)",
+    "assert not passwords.verify(\"other\", saved)"
+   ]
+  },
+  {
+   "id": "security-utilities.jwt",
+   "name": "jwt.encode and jwt.decode",
+   "object": "jwt.decode",
+   "signature": "decode(jwt, key, algorithms=..., options=...)",
+   "lesson": "m06.tokens",
+   "purpose": {
+    "en": "Signs and verifies a token with the library PyJWT. Always fix the accepted algorithms and require the expiration.",
+    "pt-BR": "Assina e verifica um token com a biblioteca PyJWT. Sempre fixe os algoritmos aceitos e exija a expiração.",
+    "es": "Firma y verifica un token con la biblioteca PyJWT. Fija siempre los algoritmos aceptados y exige la expiración."
+   },
+   "example": [
+    "import secrets",
+    "from datetime import datetime, timedelta, timezone",
+    "",
+    "import jwt",
+    "import pytest",
+    "",
+    "key = secrets.token_urlsafe(32)",
+    "now = datetime.now(timezone.utc)",
+    "token = jwt.encode({\"sub\": \"ana\", \"exp\": now + timedelta(minutes=5)}, key, algorithm=\"HS256\")",
+    "assert jwt.decode(token, key, algorithms=[\"HS256\"], options={\"require\": [\"exp\"]})[\"sub\"] == \"ana\"",
+    "expired = jwt.encode({\"sub\": \"ana\", \"exp\": now - timedelta(minutes=5)}, key, algorithm=\"HS256\")",
+    "with pytest.raises(jwt.ExpiredSignatureError):",
+    "    jwt.decode(expired, key, algorithms=[\"HS256\"])"
+   ]
+  },
+  {
+   "id": "security-utilities.secrets-module",
+   "name": "secrets",
+   "object": "secrets.token_urlsafe",
+   "signature": "token_urlsafe(nbytes)",
+   "lesson": "m06.secrets-and-hardening",
+   "purpose": {
+    "en": "Creates random keys and compares them in constant time. Do not use the module `random` for security.",
+    "pt-BR": "Cria chaves aleatórias e as compara em tempo constante. Não use o módulo `random` para segurança.",
+    "es": "Crea claves aleatorias y las compara en tiempo constante. No uses el módulo `random` para seguridad."
+   },
+   "example": [
+    "import secrets",
+    "",
+    "key = secrets.token_urlsafe(32)",
+    "assert len(key) == 43",
+    "assert secrets.compare_digest(key, key)"
+   ]
+  },
+  {
+   "id": "app-and-router-options.app-metadata",
+   "name": "title, version, summary",
+   "object": "fastapi.FastAPI",
+   "signature": "FastAPI(title=..., version=..., summary=..., description=...)",
+   "lesson": "m09.customizing-openapi",
+   "purpose": {
+    "en": "Describes the API in the document. `version` is the version of your API, not of OpenAPI.",
+    "pt-BR": "Descreve a API no documento. `version` é a versão da sua API, não do OpenAPI.",
+    "es": "Describe la API en el documento. `version` es la versión de tu API, no de OpenAPI."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "",
+    "app = FastAPI(title=\"Inventory\", version=\"1.4.0\", summary=\"Stock of a fictional store.\")",
+    "assert app.openapi()[\"info\"] == {\"title\": \"Inventory\", \"summary\": \"Stock of a fictional store.\", \"version\": \"1.4.0\"}"
+   ]
+  },
+  {
+   "id": "app-and-router-options.lifespan",
+   "name": "lifespan",
+   "object": "fastapi.FastAPI",
+   "signature": "FastAPI(lifespan=...)",
+   "lesson": "m03.lifespan",
+   "purpose": {
+    "en": "Runs code before the first request and after the last one. In the tests, it runs only inside `with TestClient(app)`.",
+    "pt-BR": "Executa código antes da primeira requisição e depois da última. Nos testes, ele só roda dentro de `with TestClient(app)`.",
+    "es": "Ejecuta código antes de la primera solicitud y después de la última. En las pruebas, solo se ejecuta dentro de `with TestClient(app)`."
+   },
+   "example": [
+    "from contextlib import asynccontextmanager",
+    "",
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "events = []",
+    "",
+    "",
+    "@asynccontextmanager",
+    "async def lifespan(app: FastAPI):",
+    "    events.append(\"start\")",
+    "    yield",
+    "    events.append(\"stop\")",
+    "",
+    "",
+    "with TestClient(FastAPI(lifespan=lifespan)):",
+    "    assert events == [\"start\"]",
+    "assert events == [\"start\", \"stop\"]"
+   ]
+  },
+  {
+   "id": "app-and-router-options.docs-urls",
+   "name": "docs_url, redoc_url, openapi_url",
+   "object": "fastapi.FastAPI",
+   "signature": "FastAPI(docs_url=..., redoc_url=..., openapi_url=...)",
+   "lesson": "m00.interactive-docs",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Changes or turns off the documentation pages. Hiding them does not protect the routes.",
+    "pt-BR": "Muda ou desliga as páginas de documentação. Escondê-las não protege as rotas.",
+    "es": "Cambia o desactiva las páginas de documentación. Ocultarlas no protege las rutas."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "client = TestClient(FastAPI(docs_url=\"/help\", redoc_url=None))",
+    "assert client.get(\"/help\").status_code == 200",
+    "assert client.get(\"/docs\").status_code == 404",
+    "assert client.get(\"/redoc\").status_code == 404"
+   ]
+  },
+  {
+   "id": "app-and-router-options.router",
+   "name": "APIRouter",
+   "object": "fastapi.APIRouter",
+   "signature": "APIRouter(prefix=..., tags=..., dependencies=..., responses=..., deprecated=...)",
+   "lesson": "m03.routers",
+   "purpose": {
+    "en": "Groups routes in another file. The prefix starts with a slash and does not end with one.",
+    "pt-BR": "Agrupa rotas em outro arquivo. O prefixo começa com uma barra e não termina com uma.",
+    "es": "Agrupa rutas en otro archivo. El prefijo empieza con una barra y no termina con una."
+   },
+   "example": [
+    "from fastapi import APIRouter, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "router = APIRouter(prefix=\"/products\", tags=[\"products\"])",
+    "",
+    "",
+    "@router.get(\"/{sku}\")",
+    "def read_product(sku: str):",
+    "    return sku",
+    "",
+    "",
+    "app = FastAPI()",
+    "app.include_router(router)",
+    "assert TestClient(app).get(\"/products/CBL-001\").json() == \"CBL-001\""
+   ]
+  },
+  {
+   "id": "app-and-router-options.include-router",
+   "name": "include_router",
+   "object": "fastapi.FastAPI.include_router",
+   "signature": "include_router(router, prefix=..., tags=..., dependencies=...)",
+   "lesson": "m09.versioning-strategies",
+   "purpose": {
+    "en": "Adds the routes of the router to the application. Another prefix here is useful for versions.",
+    "pt-BR": "Acrescenta as rotas do router à aplicação. Outro prefixo aqui é útil para versões.",
+    "es": "Añade las rutas del router a la aplicación. Otro prefijo aquí es útil para versiones."
+   },
+   "example": [
+    "from fastapi import APIRouter, FastAPI",
+    "",
+    "router = APIRouter()",
+    "",
+    "",
+    "@router.get(\"/products\")",
+    "def list_products():",
+    "    return []",
+    "",
+    "",
+    "app = FastAPI()",
+    "app.include_router(router, prefix=\"/v1\")",
+    "app.include_router(router, prefix=\"/v2\")",
+    "assert list(app.openapi()[\"paths\"]) == [\"/v1/products\", \"/v2/products\"]"
+   ]
+  },
+  {
+   "id": "app-and-router-options.response-model",
+   "name": "response_model",
+   "object": "fastapi.FastAPI.get",
+   "signature": "get(path, response_model=..., response_model_exclude_unset=...)",
+   "lesson": "m02.response-model",
+   "purpose": {
+    "en": "Validates, filters and documents the answer. The return type does the same; use the option when the types differ.",
+    "pt-BR": "Valida, filtra e documenta a resposta. O tipo de retorno faz o mesmo; use a opção quando os tipos forem diferentes.",
+    "es": "Valida, filtra y documenta la respuesta. El tipo de retorno hace lo mismo; usa la opción cuando los tipos sean diferentes."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "from pydantic import BaseModel",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "class ProductOut(BaseModel):",
+    "    sku: str",
+    "",
+    "",
+    "@app.get(\"/product\", response_model=ProductOut)",
+    "def read_product():",
+    "    return {\"sku\": \"CBL-001\", \"cost_cents\": 700}",
+    "",
+    "",
+    "assert TestClient(app).get(\"/product\").json() == {\"sku\": \"CBL-001\"}"
+   ]
+  },
+  {
+   "id": "app-and-router-options.operation-docs",
+   "name": "summary, description, tags",
+   "object": "fastapi.FastAPI.get",
+   "signature": "get(path, summary=..., description=..., tags=..., operation_id=...)",
+   "lesson": "m09.documenting-operations",
+   "purpose": {
+    "en": "Describes the operation. Without them, FastAPI uses the name and the docstring of the function.",
+    "pt-BR": "Descreve a operação. Sem eles, o FastAPI usa o nome e a docstring da função.",
+    "es": "Describe la operación. Sin ellos, FastAPI usa el nombre y la docstring de la función."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/stock\", tags=[\"stock\"])",
+    "def read_stock():",
+    "    \"\"\"Units of each product.\"\"\"",
+    "",
+    "",
+    "operation = app.openapi()[\"paths\"][\"/stock\"][\"get\"]",
+    "assert (operation[\"summary\"], operation[\"description\"]) == (\"Read Stock\", \"Units of each product.\")"
+   ]
+  },
+  {
+   "id": "app-and-router-options.deprecated",
+   "name": "deprecated",
+   "object": "fastapi.FastAPI.get",
+   "signature": "get(path, deprecated=...)",
+   "lesson": "m09.deprecation",
+   "purpose": {
+    "en": "Marks the operation in the document. It still works: announce the end also in the headers.",
+    "pt-BR": "Marca a operação no documento. Ela ainda funciona: anuncie o fim também nos headers.",
+    "es": "Marca la operación en el documento. Todavía funciona: anuncia el fin también en los headers."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/old\", deprecated=True)",
+    "def old():",
+    "    return \"still works\"",
+    "",
+    "",
+    "assert app.openapi()[\"paths\"][\"/old\"][\"get\"][\"deprecated\"] is True",
+    "assert TestClient(app).get(\"/old\").json() == \"still works\""
+   ]
+  },
+  {
+   "id": "app-and-router-options.include-in-schema",
+   "name": "include_in_schema",
+   "object": "fastapi.FastAPI.get",
+   "signature": "get(path, include_in_schema=...)",
+   "lesson": "m09.openapi-generation",
+   "purpose": {
+    "en": "Leaves a route out of the document. Anyone who knows the address can still call it.",
+    "pt-BR": "Deixa uma rota fora do documento. Quem conhece o endereço ainda pode chamá-la.",
+    "es": "Deja una ruta fuera del documento. Quien conoce la dirección todavía puede llamarla."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/internal\", include_in_schema=False)",
+    "def internal():",
+    "    return \"visible to anyone\"",
+    "",
+    "",
+    "assert app.openapi()[\"paths\"] == {}",
+    "assert TestClient(app).get(\"/internal\").status_code == 200"
+   ]
+  },
+  {
+   "id": "middleware.http-middleware",
+   "name": "@app.middleware",
+   "object": "fastapi.FastAPI.middleware",
+   "signature": "middleware(\"http\")",
+   "lesson": "m08.middleware",
+   "purpose": {
+    "en": "Runs code around every request. Call `call_next` once and return the response.",
+    "pt-BR": "Executa código em volta de cada requisição. Chame `call_next` uma vez e devolva a resposta.",
+    "es": "Ejecuta código alrededor de cada solicitud. Llama a `call_next` una vez y devuelve la respuesta."
+   },
+   "example": [
+    "from fastapi import FastAPI, Request",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.middleware(\"http\")",
+    "async def add_header(request: Request, call_next):",
+    "    response = await call_next(request)",
+    "    response.headers[\"X-Content-Type-Options\"] = \"nosniff\"",
+    "    return response",
+    "",
+    "",
+    "assert TestClient(app).get(\"/any\").headers[\"x-content-type-options\"] == \"nosniff\""
+   ]
+  },
+  {
+   "id": "middleware.add-middleware",
+   "name": "add_middleware",
+   "object": "fastapi.FastAPI.add_middleware",
+   "signature": "add_middleware(middleware_class)",
+   "lesson": "m06.cors",
+   "purpose": {
+    "en": "Adds a middleware class with its options. The last one added is the first to receive the request.",
+    "pt-BR": "Acrescenta uma classe de middleware com as suas opções. A última acrescentada é a primeira a receber a requisição.",
+    "es": "Añade una clase de middleware con sus opciones. La última añadida es la primera en recibir la solicitud."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "order = []",
+    "",
+    "",
+    "class Note:",
+    "    def __init__(self, app, name):",
+    "        self.app, self.name = app, name",
+    "",
+    "    async def __call__(self, scope, receive, send):",
+    "        if scope[\"type\"] == \"http\":",
+    "            order.append(self.name)",
+    "        await self.app(scope, receive, send)",
+    "",
+    "",
+    "app.add_middleware(Note, name=\"first added\")",
+    "app.add_middleware(Note, name=\"last added\")",
+    "TestClient(app).get(\"/\")",
+    "assert order == [\"last added\", \"first added\"]"
+   ]
+  },
+  {
+   "id": "middleware.cors-middleware",
+   "name": "CORSMiddleware",
+   "object": "fastapi.middleware.cors.CORSMiddleware",
+   "signature": "CORSMiddleware(app, allow_origins=..., allow_methods=..., allow_headers=..., allow_credentials=...)",
+   "lesson": "m06.cors",
+   "purpose": {
+    "en": "Tells the browser which origins may read the answers. It does not replace authentication.",
+    "pt-BR": "Diz ao navegador quais origens podem ler as respostas. Ele não substitui a autenticação.",
+    "es": "Indica al navegador qué orígenes pueden leer las respuestas. No sustituye a la autenticación."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.middleware.cors import CORSMiddleware",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "app.add_middleware(CORSMiddleware, allow_origins=[\"https://shop.example\"], allow_methods=[\"GET\"])",
+    "client = TestClient(app)",
+    "name = \"access-control-allow-origin\"",
+    "assert client.get(\"/\", headers={\"Origin\": \"https://shop.example\"}).headers[name] == \"https://shop.example\"",
+    "assert name not in client.get(\"/\", headers={\"Origin\": \"https://other.example\"}).headers"
+   ]
+  },
+  {
+   "id": "middleware.gzip-middleware",
+   "name": "GZipMiddleware",
+   "object": "fastapi.middleware.gzip.GZipMiddleware",
+   "signature": "GZipMiddleware(app, minimum_size=..., compresslevel=...)",
+   "lesson": "m08.middleware",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Compresses large answers when the client accepts gzip. Small ones are not worth the work.",
+    "pt-BR": "Comprime respostas grandes quando o cliente aceita gzip. As pequenas não valem o trabalho.",
+    "es": "Comprime respuestas grandes cuando el cliente acepta gzip. Las pequeñas no merecen el trabajo."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.middleware.gzip import GZipMiddleware",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "app.add_middleware(GZipMiddleware, minimum_size=1000)",
+    "",
+    "",
+    "@app.get(\"/text\")",
+    "def text(size: int):",
+    "    return \"a\" * size",
+    "",
+    "",
+    "client = TestClient(app)",
+    "headers = {\"Accept-Encoding\": \"gzip\"}",
+    "assert client.get(\"/text?size=5000\", headers=headers).headers[\"content-encoding\"] == \"gzip\"",
+    "assert \"content-encoding\" not in client.get(\"/text?size=10\", headers=headers).headers"
+   ]
+  },
+  {
+   "id": "middleware.trusted-host-middleware",
+   "name": "TrustedHostMiddleware",
+   "object": "fastapi.middleware.trustedhost.TrustedHostMiddleware",
+   "signature": "TrustedHostMiddleware(app, allowed_hosts=...)",
+   "lesson": "m06.secrets-and-hardening",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Refuses requests with an unexpected `Host` header, which could change the links that the API builds.",
+    "pt-BR": "Recusa requisições com um header `Host` inesperado, que poderia mudar os links que a API monta.",
+    "es": "Rechaza solicitudes con un header `Host` inesperado, que podría cambiar los enlaces que construye la API."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.middleware.trustedhost import TrustedHostMiddleware",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "app.add_middleware(TrustedHostMiddleware, allowed_hosts=[\"api.example\"])",
+    "assert TestClient(app, base_url=\"http://api.example\").get(\"/docs\").status_code == 200",
+    "assert TestClient(app, base_url=\"http://other.example\").get(\"/docs\").status_code == 400"
+   ]
+  },
+  {
+   "id": "middleware.https-redirect-middleware",
+   "name": "HTTPSRedirectMiddleware",
+   "object": "fastapi.middleware.httpsredirect.HTTPSRedirectMiddleware",
+   "signature": "HTTPSRedirectMiddleware(app)",
+   "lesson": "m06.secrets-and-hardening",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Redirects HTTP to HTTPS. When a proxy already does this, leave it to the proxy.",
+    "pt-BR": "Redireciona HTTP para HTTPS. Quando um proxy já faz isso, deixe com o proxy.",
+    "es": "Redirige HTTP a HTTPS. Cuando un proxy ya lo hace, déjaselo al proxy."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "app.add_middleware(HTTPSRedirectMiddleware)",
+    "response = TestClient(app, base_url=\"http://api.example\").get(\"/docs\", follow_redirects=False)",
+    "assert response.headers[\"location\"] == \"https://api.example/docs\""
+   ]
+  },
+  {
+   "id": "testing-utilities.test-client",
+   "name": "TestClient",
+   "object": "fastapi.testclient.TestClient",
+   "signature": "TestClient(app, base_url=..., raise_server_exceptions=..., headers=...)",
+   "lesson": "m07.test-client",
+   "purpose": {
+    "en": "Calls the application without a server. It works in normal functions, also for async routes.",
+    "pt-BR": "Chama a aplicação sem um servidor. Funciona em funções normais, também para rotas async.",
+    "es": "Llama a la aplicación sin un servidor. Funciona en funciones normales, también para rutas async."
+   },
+   "example": [
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/health\")",
+    "async def health():",
+    "    return {\"status\": \"ok\"}",
+    "",
+    "",
+    "response = TestClient(app).get(\"/health\")",
+    "assert (response.status_code, response.json()) == (200, {\"status\": \"ok\"})"
+   ]
+  },
+  {
+   "id": "testing-utilities.dependency-overrides",
+   "name": "dependency_overrides",
+   "object": "fastapi.FastAPI",
+   "signature": "app.dependency_overrides[original] = replacement",
+   "lesson": "m07.dependency-overrides",
+   "purpose": {
+    "en": "Replaces a dependency in the tests. The key is the original function. Clean the dictionary after each test.",
+    "pt-BR": "Substitui uma dependência nos testes. A chave é a função original. Limpe o dicionário depois de cada teste.",
+    "es": "Sustituye una dependencia en las pruebas. La clave es la función original. Limpia el diccionario después de cada prueba."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "def get_user():",
+    "    return \"real user\"",
+    "",
+    "",
+    "@app.get(\"/me\")",
+    "def me(user: Annotated[str, Depends(get_user)]):",
+    "    return user",
+    "",
+    "",
+    "client = TestClient(app)",
+    "app.dependency_overrides[get_user] = lambda: \"test user\"",
+    "assert client.get(\"/me\").json() == \"test user\"",
+    "app.dependency_overrides.clear()",
+    "assert client.get(\"/me\").json() == \"real user\""
+   ]
+  },
+  {
+   "id": "testing-utilities.raise-server-exceptions",
+   "name": "raise_server_exceptions",
+   "object": "fastapi.testclient.TestClient",
+   "signature": "TestClient(app, raise_server_exceptions=...)",
+   "lesson": "m07.test-client",
+   "purpose": {
+    "en": "By default, an unexpected error appears in the test. With `False`, the test sees the 500 that the client would receive.",
+    "pt-BR": "Por padrão, um erro inesperado aparece no teste. Com `False`, o teste vê o 500 que o cliente receberia.",
+    "es": "De forma predeterminada, un error inesperado aparece en la prueba. Con `False`, la prueba ve el 500 que recibiría el cliente."
+   },
+   "example": [
+    "import pytest",
+    "from fastapi import FastAPI",
+    "from fastapi.testclient import TestClient",
+    "",
+    "app = FastAPI()",
+    "",
+    "",
+    "@app.get(\"/fail\")",
+    "def fail():",
+    "    raise RuntimeError(\"broken\")",
+    "",
+    "",
+    "with pytest.raises(RuntimeError):",
+    "    TestClient(app).get(\"/fail\")",
+    "assert TestClient(app, raise_server_exceptions=False).get(\"/fail\").status_code == 500"
+   ]
+  },
+  {
+   "id": "testing-utilities.pytest-fixture",
+   "name": "pytest.fixture",
+   "object": "pytest.fixture",
+   "signature": "@pytest.fixture",
+   "lesson": "m07.fixtures-and-factories",
+   "purpose": {
+    "en": "Prepares what a test needs and gives it by the name of the parameter. The code after `yield` cleans up.",
+    "pt-BR": "Prepara o que um teste precisa e o entrega pelo nome do parâmetro. O código depois do `yield` faz a limpeza.",
+    "es": "Prepara lo que una prueba necesita y lo entrega por el nombre del parámetro. El código después de `yield` hace la limpieza."
+   },
+   "example": [
+    "import pytest",
+    "",
+    "",
+    "@pytest.fixture",
+    "def stock():",
+    "    data = {\"CBL-001\": 5}",
+    "    yield data",
+    "    data.clear()",
+    "",
+    "",
+    "def test_stock(stock):",
+    "    assert stock[\"CBL-001\"] == 5"
+   ]
+  },
+  {
+   "id": "testing-utilities.pytest-parametrize",
+   "name": "pytest.mark.parametrize",
+   "object": "pytest.mark.parametrize",
+   "signature": "@pytest.mark.parametrize(names, values)",
+   "lesson": "m07.fixtures-and-factories",
+   "purpose": {
+    "en": "Runs the same test with several values. Each value appears as a separate test in the result.",
+    "pt-BR": "Roda o mesmo teste com vários valores. Cada valor aparece como um teste separado no resultado.",
+    "es": "Ejecuta la misma prueba con varios valores. Cada valor aparece como una prueba separada en el resultado."
+   },
+   "example": [
+    "import pytest",
+    "",
+    "",
+    "@pytest.mark.parametrize((\"quantity\", \"valid\"), [(0, False), (1, True), (1000, True)])",
+    "def test_quantity(quantity, valid):",
+    "    assert (0 < quantity <= 1000) == valid"
+   ]
+  },
+  {
+   "id": "testing-utilities.pytest-raises",
+   "name": "pytest.raises",
+   "object": "pytest.raises",
+   "signature": "raises(expected_exception, match=...)",
+   "lesson": "m07.testing-strategy",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Checks that the code raises an exception. The test fails when nothing is raised.",
+    "pt-BR": "Confere se o código lança uma exceção. O teste falha quando nada é lançado.",
+    "es": "Comprueba que el código lanza una excepción. La prueba falla cuando no se lanza nada."
+   },
+   "example": [
+    "import pytest",
+    "",
+    "",
+    "def reserve(available, amount):",
+    "    if amount > available:",
+    "        raise ValueError(\"not enough stock\")",
+    "",
+    "",
+    "with pytest.raises(ValueError, match=\"stock\"):",
+    "    reserve(available=2, amount=3)"
+   ]
+  },
+  {
+   "id": "testing-utilities.memory-database",
+   "name": "In-memory database",
+   "object": "sqlalchemy.create_engine",
+   "signature": "create_engine(\"sqlite://\", poolclass=StaticPool)",
+   "lesson": "m07.database-tests",
+   "purpose": {
+    "en": "Creates a database only for the test. StaticPool keeps one connection, because each new one would have an empty database.",
+    "pt-BR": "Cria um banco só para o teste. O StaticPool mantém uma conexão, porque cada conexão nova teria um banco vazio.",
+    "es": "Crea una base de datos solo para la prueba. StaticPool mantiene una conexión, porque cada conexión nueva tendría una base de datos vacía."
+   },
+   "example": [
+    "from sqlalchemy import create_engine, text",
+    "from sqlalchemy.pool import StaticPool",
+    "",
+    "engine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})",
+    "with engine.begin() as connection:",
+    "    connection.execute(text(\"CREATE TABLE product (sku TEXT)\"))",
+    "with engine.connect() as connection:",
+    "    assert connection.execute(text(\"SELECT count(*) FROM product\")).scalar() == 0",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "testing-utilities.monkeypatch",
+   "name": "monkeypatch",
+   "object": "pytest.MonkeyPatch",
+   "signature": "monkeypatch.setenv(name, value)",
+   "lesson": "m07.fixtures-and-factories",
+   "onlyHere": true,
+   "purpose": {
+    "en": "Changes an environment variable or an attribute during one test, and undoes it at the end.",
+    "pt-BR": "Muda uma variável de ambiente ou um atributo durante um teste e desfaz a mudança no fim.",
+    "es": "Cambia una variable de entorno o un atributo durante una prueba y deshace el cambio al final."
+   },
+   "example": [
+    "import os",
+    "",
+    "",
+    "def test_page_size(monkeypatch):",
+    "    monkeypatch.setenv(\"INVENTORY_PAGE_SIZE\", \"50\")",
+    "    assert os.environ[\"INVENTORY_PAGE_SIZE\"] == \"50\""
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.mapped-model",
+   "name": "DeclarativeBase and Mapped",
+   "object": "sqlalchemy.orm.mapped_column",
+   "signature": "mapped_column(type, primary_key=..., unique=..., index=...)",
+   "lesson": "m05.orm-models",
+   "purpose": {
+    "en": "Describes a table with a class. `Mapped[str]` is NOT NULL, and `Mapped[str | None]` accepts NULL.",
+    "pt-BR": "Descreve uma tabela com uma classe. `Mapped[str]` é NOT NULL, e `Mapped[str | None]` aceita NULL.",
+    "es": "Describe una tabla con una clase. `Mapped[str]` es NOT NULL, y `Mapped[str | None]` acepta NULL."
+   },
+   "example": [
+    "from sqlalchemy import String",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(String(7), primary_key=True)",
+    "    note: Mapped[str | None]",
+    "",
+    "",
+    "columns = Product.__table__.columns",
+    "assert (columns[\"sku\"].nullable, columns[\"note\"].nullable) == (False, True)"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.select-scalars",
+   "name": "select and scalars",
+   "object": "sqlalchemy.select",
+   "signature": "select(Model).where(condition).order_by(column)",
+   "lesson": "m05.crud-statements",
+   "purpose": {
+    "en": "Reads objects. Always define the order when the client sees a list or pages.",
+    "pt-BR": "Lê objetos. Sempre defina a ordem quando o cliente vê uma lista ou páginas.",
+    "es": "Lee objetos. Define siempre el orden cuando el cliente ve una lista o páginas."
+   },
+   "example": [
+    "from sqlalchemy import create_engine, select",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(primary_key=True)",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.add_all([Product(sku=\"LMP-001\"), Product(sku=\"CBL-001\")])",
+    "    session.commit()",
+    "    found = session.scalars(select(Product).order_by(Product.sku)).all()",
+    "    assert [product.sku for product in found] == [\"CBL-001\", \"LMP-001\"]",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.session-get",
+   "name": "session.get",
+   "object": "sqlalchemy.orm.Session.get",
+   "signature": "get(entity, ident, options=...)",
+   "lesson": "m07.database-tests",
+   "purpose": {
+    "en": "Reads one object by its primary key and returns None when it does not exist.",
+    "pt-BR": "Lê um objeto pela chave primária e devolve None quando ele não existe.",
+    "es": "Lee un objeto por su clave primaria y devuelve None cuando no existe."
+   },
+   "example": [
+    "from sqlalchemy import create_engine",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(primary_key=True)",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    assert session.get(Product, \"XXX-999\") is None",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.session-dependency",
+   "name": "Session per request",
+   "object": "sqlalchemy.orm.Session",
+   "signature": "Session(engine)",
+   "lesson": "m05.session-per-request",
+   "purpose": {
+    "en": "A dependency with `yield` gives one session to each request and closes it at the end.",
+    "pt-BR": "Uma dependência com `yield` dá uma sessão a cada requisição e a fecha no fim.",
+    "es": "Una dependencia con `yield` da una sesión a cada solicitud y la cierra al final."
+   },
+   "example": [
+    "from typing import Annotated",
+    "",
+    "from fastapi import Depends, FastAPI",
+    "from fastapi.testclient import TestClient",
+    "from sqlalchemy import create_engine, text",
+    "from sqlalchemy.orm import Session",
+    "from sqlalchemy.pool import StaticPool",
+    "",
+    "app = FastAPI()",
+    "engine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})",
+    "",
+    "",
+    "def get_session():",
+    "    with Session(engine) as session:",
+    "        yield session",
+    "",
+    "",
+    "@app.get(\"/one\")",
+    "def one(session: Annotated[Session, Depends(get_session)]):",
+    "    return session.scalar(text(\"SELECT 1\"))",
+    "",
+    "",
+    "assert TestClient(app).get(\"/one\").json() == 1",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.atomic-update",
+   "name": "update with an expression",
+   "object": "sqlalchemy.update",
+   "signature": "update(Model).where(condition).values(column=Model.column + n)",
+   "lesson": "m05.transactions-and-integrity",
+   "purpose": {
+    "en": "Calculates in the database, so that two requests at the same time do not lose a change. `rowcount` tells whether the condition was true.",
+    "pt-BR": "Calcula no banco, para que duas requisições ao mesmo tempo não percam uma mudança. `rowcount` diz se a condição era verdadeira.",
+    "es": "Calcula en la base de datos, para que dos solicitudes al mismo tiempo no pierdan un cambio. `rowcount` dice si la condición era verdadera."
+   },
+   "example": [
+    "from sqlalchemy import create_engine, update",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(primary_key=True)",
+    "    quantity: Mapped[int]",
+    "",
+    "",
+    "def take(session, amount):",
+    "    change = update(Product).where(Product.sku == \"CBL-001\", Product.quantity >= amount)",
+    "    return session.execute(change.values(quantity=Product.quantity - amount)).rowcount",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.add(Product(sku=\"CBL-001\", quantity=5))",
+    "    session.commit()",
+    "    assert take(session, 3) == 1",
+    "    assert take(session, 3) == 0",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.integrity-error",
+   "name": "IntegrityError",
+   "object": "sqlalchemy.exc.IntegrityError",
+   "signature": "IntegrityError",
+   "lesson": "m05.transactions-and-integrity",
+   "purpose": {
+    "en": "Raised when a constraint refuses the change. Undo the transaction with `rollback` and answer 409.",
+    "pt-BR": "Lançada quando uma constraint recusa a mudança. Desfaça a transação com `rollback` e responda 409.",
+    "es": "Se lanza cuando una restricción rechaza el cambio. Deshaz la transacción con `rollback` y responde 409."
+   },
+   "example": [
+    "import pytest",
+    "from sqlalchemy import create_engine, insert",
+    "from sqlalchemy.exc import IntegrityError",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    sku: Mapped[str] = mapped_column(primary_key=True)",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.execute(insert(Product).values(sku=\"CBL-001\"))",
+    "    with pytest.raises(IntegrityError):",
+    "        session.execute(insert(Product).values(sku=\"CBL-001\"))",
+    "    session.rollback()",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.selectinload",
+   "name": "selectinload",
+   "object": "sqlalchemy.orm.selectinload",
+   "signature": "selectinload(Model.relationship)",
+   "lesson": "m05.relationships",
+   "purpose": {
+    "en": "Loads the related objects of the whole list with one more query, instead of one query per item.",
+    "pt-BR": "Carrega os objetos relacionados da lista inteira com uma consulta a mais, em vez de uma consulta por item.",
+    "es": "Carga los objetos relacionados de toda la lista con una consulta más, en lugar de una consulta por elemento."
+   },
+   "example": [
+    "from sqlalchemy import ForeignKey, create_engine, event, select",
+    "from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload",
+    "",
+    "",
+    "class Base(DeclarativeBase):",
+    "    pass",
+    "",
+    "",
+    "class Product(Base):",
+    "    __tablename__ = \"product\"",
+    "    id: Mapped[int] = mapped_column(primary_key=True)",
+    "    tags: Mapped[list[\"Tag\"]] = relationship()",
+    "",
+    "",
+    "class Tag(Base):",
+    "    __tablename__ = \"tag\"",
+    "    id: Mapped[int] = mapped_column(primary_key=True)",
+    "    product_id: Mapped[int] = mapped_column(ForeignKey(\"product.id\"))",
+    "",
+    "",
+    "engine = create_engine(\"sqlite://\")",
+    "Base.metadata.create_all(engine)",
+    "with Session(engine) as session:",
+    "    session.add_all([Product(tags=[Tag(), Tag()]) for _ in range(5)])",
+    "    session.commit()",
+    "queries = []",
+    "event.listen(engine, \"before_cursor_execute\", lambda *args: queries.append(args[2]))",
+    "with Session(engine) as session:",
+    "    products = session.scalars(select(Product).options(selectinload(Product.tags))).all()",
+    "    assert sum(len(product.tags) for product in products) == 10",
+    "assert len(queries) == 2",
+    "engine.dispose()"
+   ]
+  },
+  {
+   "id": "sqlalchemy-patterns.from-attributes",
+   "name": "from_attributes",
+   "object": "pydantic.ConfigDict",
+   "signature": "ConfigDict(from_attributes=...)",
+   "lesson": "m05.orm-to-response-models",
+   "purpose": {
+    "en": "Lets a Pydantic model read the attributes of an ORM object. Only the fields of the output model leave.",
+    "pt-BR": "Permite que um modelo do Pydantic leia os atributos de um objeto do ORM. Só saem os campos do modelo de saída.",
+    "es": "Permite que un modelo de Pydantic lea los atributos de un objeto del ORM. Solo salen los campos del modelo de salida."
+   },
+   "example": [
+    "from types import SimpleNamespace",
+    "",
+    "from pydantic import BaseModel, ConfigDict",
+    "",
+    "",
+    "class ProductOut(BaseModel):",
+    "    model_config = ConfigDict(from_attributes=True)",
+    "    sku: str",
+    "",
+    "",
+    "row = SimpleNamespace(sku=\"CBL-001\", cost_cents=700)  # It stands for an ORM object.",
+    "assert ProductOut.model_validate(row).model_dump() == {\"sku\": \"CBL-001\"}"
+   ]
+  },
+  {
+   "id": "uvicorn-options.host-port",
+   "name": "--host and --port",
+   "signature": "--host TEXT --port INTEGER",
+   "lesson": "m00.asgi-and-uvicorn",
+   "options": {
+    "host": "127.0.0.1",
+    "port": "8000"
+   },
+   "purpose": {
+    "en": "Where the server listens. 127.0.0.1 accepts only your computer; 0.0.0.0 accepts the network.",
+    "pt-BR": "Onde o servidor escuta. 127.0.0.1 aceita só o seu computador; 0.0.0.0 aceita a rede.",
+    "es": "Dónde escucha el servidor. 127.0.0.1 acepta solo tu computadora; 0.0.0.0 acepta la red."
+   },
+   "example": [
+    "python -m uvicorn main:app --host 127.0.0.1 --port 8000"
+   ]
+  },
+  {
+   "id": "uvicorn-options.app-dir",
+   "name": "--app-dir",
+   "signature": "--app-dir TEXT",
+   "lesson": "m00.first-application",
+   "options": {
+    "app_dir": "inventory-service/app"
+   },
+   "purpose": {
+    "en": "The folder where the server looks for the module `main`. This guide uses it to run each step from the root.",
+    "pt-BR": "A pasta onde o servidor procura o módulo `main`. Este guia a usa para rodar cada etapa a partir da raiz.",
+    "es": "La carpeta donde el servidor busca el módulo `main`. Esta guía la usa para ejecutar cada paso desde la raíz."
+   },
+   "example": [
+    "python -m uvicorn main:app --app-dir inventory-service/app"
+   ]
+  },
+  {
+   "id": "uvicorn-options.reload",
+   "name": "--reload",
+   "signature": "--reload",
+   "lesson": "m00.reload-and-debugging",
+   "options": {
+    "reload": "True"
+   },
+   "purpose": {
+    "en": "Restarts when a file changes. Only for development: it does not work together with several workers.",
+    "pt-BR": "Reinicia quando um arquivo muda. Só para desenvolvimento: não funciona junto com vários workers.",
+    "es": "Reinicia cuando cambia un archivo. Solo para desarrollo: no funciona junto con varios workers."
+   },
+   "example": [
+    "python -m uvicorn main:app --reload"
+   ]
+  },
+  {
+   "id": "uvicorn-options.workers",
+   "name": "--workers",
+   "signature": "--workers INTEGER",
+   "lesson": "m08.workers-and-concurrency",
+   "options": {
+    "workers": "2"
+   },
+   "purpose": {
+    "en": "How many processes answer the requests. Each one has its own memory, so shared data must be in a database.",
+    "pt-BR": "Quantos processos respondem às requisições. Cada um tem a sua memória, então dados compartilhados precisam ficar em um banco.",
+    "es": "Cuántos procesos responden a las solicitudes. Cada uno tiene su memoria, así que los datos compartidos deben estar en una base de datos."
+   },
+   "example": [
+    "python -m uvicorn main:app --workers 2"
+   ]
+  },
+  {
+   "id": "uvicorn-options.log-level",
+   "name": "--log-level",
+   "signature": "--log-level LEVEL",
+   "lesson": "m00.reload-and-debugging",
+   "options": {
+    "log_level": "warning"
+   },
+   "onlyHere": true,
+   "purpose": {
+    "en": "How much the server writes. `--no-access-log` hides only the line of each request.",
+    "pt-BR": "Quanto o servidor escreve. `--no-access-log` esconde só a linha de cada requisição.",
+    "es": "Cuánto escribe el servidor. `--no-access-log` oculta solo la línea de cada solicitud."
+   },
+   "example": [
+    "python -m uvicorn main:app --log-level warning"
+   ]
+  },
+  {
+   "id": "uvicorn-options.limit-concurrency",
+   "name": "--limit-concurrency",
+   "signature": "--limit-concurrency INTEGER",
+   "lesson": "m08.workers-and-concurrency",
+   "options": {
+    "limit_concurrency": "100"
+   },
+   "purpose": {
+    "en": "Above this number of connections and tasks, the server answers 503 instead of waiting.",
+    "pt-BR": "Acima desse número de conexões e tarefas, o servidor responde 503 em vez de esperar.",
+    "es": "Por encima de este número de conexiones y tareas, el servidor responde 503 en lugar de esperar."
+   },
+   "example": [
+    "python -m uvicorn main:app --limit-concurrency 100"
+   ]
+  },
+  {
+   "id": "uvicorn-options.proxy-headers",
+   "name": "--forwarded-allow-ips",
+   "signature": "--proxy-headers --forwarded-allow-ips TEXT",
+   "lesson": "m06.secrets-and-hardening",
+   "options": {
+    "proxy_headers": "True",
+    "forwarded_allow_ips": "127.0.0.1"
+   },
+   "onlyHere": true,
+   "purpose": {
+    "en": "Trusts the address and protocol sent by a proxy, only from these IPs. Do not use `*` on an open network.",
+    "pt-BR": "Confia no endereço e no protocolo enviados por um proxy, só vindos destes IPs. Não use `*` em uma rede aberta.",
+    "es": "Confía en la dirección y el protocolo enviados por un proxy, solo desde estas IP. No uses `*` en una red abierta."
+   },
+   "example": [
+    "python -m uvicorn main:app --proxy-headers --forwarded-allow-ips 127.0.0.1"
+   ]
+  },
+  {
+   "id": "uvicorn-options.graceful-shutdown",
+   "name": "--timeout-graceful-shutdown",
+   "signature": "--timeout-graceful-shutdown INTEGER",
+   "lesson": "m03.lifespan",
+   "options": {
+    "timeout_graceful_shutdown": "20"
+   },
+   "onlyHere": true,
+   "purpose": {
+    "en": "How many seconds the server waits for the open requests before it stops.",
+    "pt-BR": "Quantos segundos o servidor espera pelas requisições abertas antes de parar.",
+    "es": "Cuántos segundos espera el servidor por las solicitudes abiertas antes de detenerse."
+   },
+   "example": [
+    "python -m uvicorn main:app --timeout-graceful-shutdown 20"
+   ]
+  }
+ ]
+}

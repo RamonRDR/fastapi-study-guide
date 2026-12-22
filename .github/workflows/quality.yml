@@ -41,6 +41,8 @@ jobs:
         run: python scripts/validate.py
       - name: Curriculum contract (standard library only)
         run: python -m scripts.validate_curriculum
+      - name: Reference pages match the catalog (standard library only)
+        run: python -m scripts.reference_pages
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 
@@ -94,3 +96,6 @@ jobs:
       - name: Practical projects (fixed tests on start and solution)
         shell: bash
         run: '"$PY" -m scripts.project_smoke'
+      - name: FastAPI reference examples
+        shell: bash
+        run: '"$PY" -m scripts.reference_smoke'

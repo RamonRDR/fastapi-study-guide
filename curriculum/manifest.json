@@ -3075,7 +3075,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/path-operation-parameters/README.md",
             "pt-BR": "reference/path-operation-parameters/README.pt-BR.md",
@@ -3107,7 +3107,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/pydantic-field-options/README.md",
             "pt-BR": "reference/pydantic-field-options/README.pt-BR.md",
@@ -3139,7 +3139,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/dependency-patterns/README.md",
             "pt-BR": "reference/dependency-patterns/README.pt-BR.md",
@@ -3171,7 +3171,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/response-classes/README.md",
             "pt-BR": "reference/response-classes/README.pt-BR.md",
@@ -3203,7 +3203,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/status-helpers/README.md",
             "pt-BR": "reference/status-helpers/README.pt-BR.md",
@@ -3235,7 +3235,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/exceptions-and-handlers/README.md",
             "pt-BR": "reference/exceptions-and-handlers/README.pt-BR.md",
@@ -3267,7 +3267,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/security-utilities/README.md",
             "pt-BR": "reference/security-utilities/README.pt-BR.md",
@@ -3299,7 +3299,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/app-and-router-options/README.md",
             "pt-BR": "reference/app-and-router-options/README.pt-BR.md",
@@ -3331,7 +3331,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/middleware/README.md",
             "pt-BR": "reference/middleware/README.pt-BR.md",
@@ -3363,7 +3363,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/testing-utilities/README.md",
             "pt-BR": "reference/testing-utilities/README.pt-BR.md",
@@ -3395,7 +3395,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/sqlalchemy-patterns/README.md",
             "pt-BR": "reference/sqlalchemy-patterns/README.pt-BR.md",
@@ -3427,7 +3427,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/uvicorn-options/README.md",
             "pt-BR": "reference/uvicorn-options/README.pt-BR.md",

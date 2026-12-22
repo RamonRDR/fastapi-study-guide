@@ -21,7 +21,7 @@ One semantic entry has three reserved paths; locales and platform variants do no
 
 ## 3. FastAPI reference
 
-12 reference categories with a planning budget of 100 logical entries: path operation parameters 10, Pydantic field options 10, dependency patterns 8, response classes 8, status codes and helpers 8, exceptions and handlers 8, security utilities 9, application and router options 9, middleware 6, testing utilities 8, SQLAlchemy patterns 8 and uvicorn options 8. Entry IDs and fields are defined in Sprint 13.
+12 reference categories with a planning budget of 100 logical entries: path operation parameters 10, Pydantic field options 10, dependency patterns 8, response classes 8, status codes and helpers 8, exceptions and handlers 8, security utilities 9, application and router options 9, middleware 6, testing utilities 8, SQLAlchemy patterns 8 and uvicorn options 8. Since Sprint 13, `reference/catalog.json` is the canonical source and the pages are generated from it. Each entry has a stable ID in the form `category.semantic-slug`, a name, a signature, a related lesson, an executable example and its purpose in the three languages; `object` names what the signature describes, `options` holds the values expected from a uvicorn command, and `onlyHere` marks an entry that no lesson teaches.
 
 ## 4. Assessment
 

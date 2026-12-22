@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M10 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M11 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -126,6 +126,21 @@ Status: in development. No release yet; modules M00 to M10 are published, the ot
 6. [Tested Service Layer](projects/tested-service-layer/README.md) · Mid-level
 7. [Versioned Public Contract](projects/versioned-public-contract/README.md) · Senior
 8. [Production Readiness Review](projects/production-readiness-review/README.md) · Senior
+
+## M11 · FastAPI Reference
+
+1. [Path Operation Parameters](reference/path-operation-parameters/README.md)
+2. [Pydantic Field Options](reference/pydantic-field-options/README.md)
+3. [Dependency Patterns](reference/dependency-patterns/README.md)
+4. [Response Classes](reference/response-classes/README.md)
+5. [Status Codes and Helpers](reference/status-helpers/README.md)
+6. [Exceptions and Handlers](reference/exceptions-and-handlers/README.md)
+7. [Security Utilities](reference/security-utilities/README.md)
+8. [Application and Router Options](reference/app-and-router-options/README.md)
+9. [Middleware](reference/middleware/README.md)
+10. [Testing Utilities](reference/testing-utilities/README.md)
+11. [SQLAlchemy Patterns](reference/sqlalchemy-patterns/README.md)
+12. [Uvicorn Options](reference/uvicorn-options/README.md)
 
 ## Project
 
