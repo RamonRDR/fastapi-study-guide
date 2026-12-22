@@ -194,6 +194,12 @@
             "set-cookie": "theme=dark; HttpOnly; Max-Age=3600; Path=/; SameSite=lax"
           },
           "body": "{\"theme\":\"dark\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products/9",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Product not found.\"}"
         }
       ]
     }
