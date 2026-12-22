@@ -6,7 +6,7 @@
 - 01 · Fundación y gobernanza del proyecto: completado
 - 02 · Primeros pasos y entorno: completado ([especificación](specs/getting-started/README.es.md))
 - 03 · Path operations y enrutamiento: completado ([especificación](specs/path-operations/README.es.md))
-- 04 · Modelos Pydantic y validación: en curso ([especificación](specs/pydantic-models/README.es.md))
+- 04 · Modelos Pydantic y validación: completado ([especificación](specs/pydantic-models/README.es.md))
 - 05 · Dependencias y estructura de la aplicación: en curso ([especificación](specs/dependencies-structure/README.es.md))
 - 06 · Errores y respuestas: planificado
 - 07 · Persistencia, ORM y migraciones: planificado

@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Sprint 05 candidate: seven M03 lessons in three languages (21 files), with examples, start and solution folders and fixed cases; no dependency changes.
+- Sprint 04 merged (`18a43f3`).
 - Sprint 04 candidate: nine M02 lessons in three languages (27 files), with examples, start and solution folders and fixed cases; no dependency changes.
 - Sprint 03 merged (`b95bb35`).
 - Sprint 03 candidate: eight M01 lessons in three languages (24 files), with examples, start and solution folders and fixed cases; one shared lesson smoke for every module from M01 on.
