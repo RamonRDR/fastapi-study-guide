@@ -7,7 +7,7 @@
 - 02 · Primeiros passos e ambiente: concluída ([especificação](specs/getting-started/README.pt-BR.md))
 - 03 · Path operations e roteamento: concluída ([especificação](specs/path-operations/README.pt-BR.md))
 - 04 · Modelos Pydantic e validação: concluída ([especificação](specs/pydantic-models/README.pt-BR.md))
-- 05 · Dependências e estrutura da aplicação: em andamento ([especificação](specs/dependencies-structure/README.pt-BR.md))
+- 05 · Dependências e estrutura da aplicação: concluída ([especificação](specs/dependencies-structure/README.pt-BR.md))
 - 06 · Erros e respostas: em andamento ([especificação](specs/errors-responses/README.pt-BR.md))
 - 07 · Persistência, ORM e migrations: planejada
 - 08 · Autenticação, autorização e segurança: planejada
