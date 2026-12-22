@@ -14,7 +14,7 @@ Criar um ambiente virtual e instalar a stack fixada a partir do lock com hashes
 
 Um ambiente virtual é uma pasta com seus próprios pacotes Python. Ele separa os pacotes deste guia dos que o seu sistema ou outros projetos usam.
 
-O arquivo requirements/runtime.in diz o que o guia pede: versões exatas do FastAPI e do Uvicorn. O arquivo requirements/runtime.txt é o lock: ele lista todos os pacotes instalados, inclusive os indiretos, com versão exata e hashes SHA-256.
+O arquivo requirements/runtime.in diz o que o guia pede: versões exatas do FastAPI, do Uvicorn e das outras bibliotecas das lições. O arquivo requirements/runtime.txt é o lock: ele lista todos os pacotes instalados, inclusive os indiretos, com versão exata e hashes SHA-256.
 
 Com a conferência de hashes ligada, o pip recusa um arquivo cujo conteúdo não bate com o lock. Você recebe os mesmos pacotes com que o guia foi testado, e não os mais novos do dia.
 

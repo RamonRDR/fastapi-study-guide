@@ -98,7 +98,7 @@ In the second answer, the text 8990 became a number: by default, Pydantic conver
 
 ## Common errors
 
-Changing a field afterwards and expecting validation: assignment is not checked by default. Using `dict(...)` or the old method `.dict()` from version 1: use `model_dump`. Forgetting the type hint: the attribute does not become a field.
+Changing a field afterwards and expecting validation: assignment is not checked by default. Using `dict(...)` or the old method `.dict()` from version 1: use `model_dump`. Forgetting the type hint, as in `quantity = 0`: Pydantic refuses to create the class.
 
 ## Safety
 

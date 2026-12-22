@@ -16,15 +16,19 @@ Twenty-two mutations, each one disabling a check, were tried: a test notices 20 
 
 ## Acceptance criteria
 
-- [ ] AC-17.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-17.02 · Trilingual specification and integration contract 1.0.0
-- [ ] AC-17.03 · Lock schema 1.0.0 with a strict shape, exact versions and eight locked files
-- [ ] AC-17.04 · Reference lock with the approved commit after Sprint 16, not active and not self-referential
-- [ ] AC-17.05 · Trusted tooling only; the content of the snapshot is never checked out, imported or executed
-- [ ] AC-17.06 · Git objects by full ID, without replacement objects, lazy fetch or network
-- [ ] AC-17.07 · Only regular files in safe paths, with limits of files, bytes, size and time
-- [ ] AC-17.08 · Private and disposable staging, exact inventory and unchanged repository
-- [ ] AC-17.09 · Curriculum, reference, assessment and interview checks on the staged bytes
-- [ ] AC-17.10 · Real positive case, negative cases and local rollback
-- [ ] AC-17.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
-- [ ] AC-17.12 · Authorized squash and post-merge closure, without a change in the registry, another guide, the website or a release
+- [x] AC-17.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-17.02 · Trilingual specification and integration contract 1.0.0
+- [x] AC-17.03 · Lock schema 1.0.0 with a strict shape, exact versions and eight locked files
+- [x] AC-17.04 · Reference lock with the approved commit after Sprint 16, not active and not self-referential
+- [x] AC-17.05 · Trusted tooling only; the content of the snapshot is never checked out, imported or executed
+- [x] AC-17.06 · Git objects by full ID, without replacement objects, lazy fetch or network
+- [x] AC-17.07 · Only regular files in safe paths, with limits of files, bytes, size and time
+- [x] AC-17.08 · Private and disposable staging, exact inventory and unchanged repository
+- [x] AC-17.09 · Curriculum, reference, assessment and interview checks on the staged bytes
+- [x] AC-17.10 · Real positive case, negative cases and local rollback
+- [x] AC-17.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
+- [x] AC-17.12 · Authorized squash and post-merge closure, without a change in the registry, another guide, the website or a release
+
+## Closure
+
+PR #19 (HEAD `4ca4ff8`) passed the required checks (run 51195323514, attempt 1), Codex Review on its exact HEAD after three resolved findings, and the separate audit. It was squashed with explicit authorization as `7799a14ce2938ba2375b1a54e23d80ab825072f5` (tree `10b036190dae7a4f810b1aa0652808c5114972df`). Post-merge CI passed (run 51197246081, attempt 1).

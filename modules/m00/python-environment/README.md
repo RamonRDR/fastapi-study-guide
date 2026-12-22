@@ -14,7 +14,7 @@ Create a virtual environment and install the pinned stack from the hashed lock
 
 A virtual environment is a folder with its own Python packages. It keeps the packages of this guide away from the ones your system or other projects use.
 
-The file requirements/runtime.in names what the guide asks for: exact versions of FastAPI and Uvicorn. The file requirements/runtime.txt is the lock: it lists every package that gets installed, including indirect ones, with an exact version and SHA-256 hashes.
+The file requirements/runtime.in names what the guide asks for: exact versions of FastAPI, Uvicorn and the other libraries of the lessons. The file requirements/runtime.txt is the lock: it lists every package that gets installed, including indirect ones, with an exact version and SHA-256 hashes.
 
 With hash checking on, pip refuses a file whose content does not match the lock. You get the same packages that the guide was tested with, not whatever is newest today.
 

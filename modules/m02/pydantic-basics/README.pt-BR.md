@@ -98,7 +98,7 @@ Na segunda resposta, o texto 8990 virou número: por padrão, o Pydantic convert
 
 ## Erros comuns
 
-Mudar um campo depois e esperar validação: a atribuição não é conferida por padrão. Usar `dict(...)` ou o antigo método `.dict()` da versão 1: use `model_dump`. Esquecer a anotação de tipo: o atributo não vira um campo.
+Mudar um campo depois e esperar validação: a atribuição não é conferida por padrão. Usar `dict(...)` ou o antigo método `.dict()` da versão 1: use `model_dump`. Esquecer a anotação de tipo, como em `quantity = 0`: o Pydantic se recusa a criar a classe.
 
 ## Segurança
 

@@ -16,15 +16,19 @@ Foram testadas 22 mutações, cada uma desligando uma verificação: um teste pe
 
 ## Critérios de aceite
 
-- [ ] AC-17.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-17.02 · Especificação trilíngue e contrato de integração 1.0.0
-- [ ] AC-17.03 · Schema do lock 1.0.0 com formato estrito, versões exatas e oito arquivos travados
-- [ ] AC-17.04 · Lock de referência com o commit aprovado depois da Sprint 16, não ativo e sem apontar para si mesmo
-- [ ] AC-17.05 · Só ferramentas confiáveis; o conteúdo do snapshot nunca é baixado como cópia de trabalho, importado ou executado
-- [ ] AC-17.06 · Objetos do Git por ID completo, sem objetos de substituição, busca tardia ou rede
-- [ ] AC-17.07 · Só arquivos regulares em caminhos seguros, com limites de arquivos, bytes, tamanho e tempo
-- [ ] AC-17.08 · Pasta temporária privada e descartável, inventário exato e repositório inalterado
-- [ ] AC-17.09 · Verificações de currículo, referência, avaliação e entrevistas nos bytes copiados
-- [ ] AC-17.10 · Caso real positivo, casos negativos e rollback local
-- [ ] AC-17.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
-- [ ] AC-17.12 · Squash autorizado e encerramento pós-merge, sem mudança no registro, em outro guia, no site ou em uma release
+- [x] AC-17.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-17.02 · Especificação trilíngue e contrato de integração 1.0.0
+- [x] AC-17.03 · Schema do lock 1.0.0 com formato estrito, versões exatas e oito arquivos travados
+- [x] AC-17.04 · Lock de referência com o commit aprovado depois da Sprint 16, não ativo e sem apontar para si mesmo
+- [x] AC-17.05 · Só ferramentas confiáveis; o conteúdo do snapshot nunca é baixado como cópia de trabalho, importado ou executado
+- [x] AC-17.06 · Objetos do Git por ID completo, sem objetos de substituição, busca tardia ou rede
+- [x] AC-17.07 · Só arquivos regulares em caminhos seguros, com limites de arquivos, bytes, tamanho e tempo
+- [x] AC-17.08 · Pasta temporária privada e descartável, inventário exato e repositório inalterado
+- [x] AC-17.09 · Verificações de currículo, referência, avaliação e entrevistas nos bytes copiados
+- [x] AC-17.10 · Caso real positivo, casos negativos e rollback local
+- [x] AC-17.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
+- [x] AC-17.12 · Squash autorizado e encerramento pós-merge, sem mudança no registro, em outro guia, no site ou em uma release
+
+## Encerramento
+
+O PR #19 (HEAD `4ca4ff8`) passou nos checks obrigatórios (run 51195323514, tentativa 1), no Codex Review do HEAD exato depois de três achados resolvidos e na auditoria separada. Foi mergeado por squash com autorização explícita como `7799a14ce2938ba2375b1a54e23d80ab825072f5` (tree `10b036190dae7a4f810b1aa0652808c5114972df`). O CI pós-merge passou (run 51197246081, tentativa 1).

@@ -89,7 +89,7 @@ A origem conhecida recebeu `access-control-allow-origin`. A outra também recebe
 
 ## Erros comuns
 
-Usar `*` para terminar rápido: isso abre a leitura a qualquer página e não funciona junto com credenciais. Escrever a origem com uma barra no fim ou sem a porta: ela não coincide. Um erro 500 que aparece como erro de CORS: olhe primeiro o log do servidor.
+Usar `*` para terminar rápido: isso abre a leitura a qualquer página. Junto com `allow_credentials=True` é perigoso: o middleware aceita a origem de quem pede, então qualquer página consegue ler respostas privadas com os cookies da pessoa. Escrever a origem com uma barra no fim ou sem a porta: ela não coincide. Um erro 500 que aparece como erro de CORS: olhe primeiro o log do servidor.
 
 ## Segurança
 
