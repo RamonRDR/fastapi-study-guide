@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M06 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M07 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -85,6 +85,16 @@ Status: in development. No release yet; modules M00 to M06 are published, the ot
 7. [API Keys and Security Headers](modules/m06/api-keys-and-security-headers/README.md)
 8. [CORS Configuration](modules/m06/cors/README.md)
 9. [Secrets, Rate Limits and Hardening](modules/m06/secrets-and-hardening/README.md)
+
+## M07 · Testing FastAPI Apps
+
+1. [A Testing Strategy for APIs](modules/m07/testing-strategy/README.md)
+2. [Testing with TestClient](modules/m07/test-client/README.md)
+3. [Dependency Overrides](modules/m07/dependency-overrides/README.md)
+4. [Testing with an Isolated Database](modules/m07/database-tests/README.md)
+5. [Testing Authentication and Authorization](modules/m07/testing-auth/README.md)
+6. [Fixtures, Factories and Fictional Data](modules/m07/fixtures-and-factories/README.md)
+7. [Contract and Regression Tests](modules/m07/contract-regression-tests/README.md)
 
 ## Project
 

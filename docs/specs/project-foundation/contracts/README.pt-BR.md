@@ -37,11 +37,11 @@ O [serviço](../../../../inventory-service/app/main.py) 0.1.0 usa a stack FastAP
 - Os erros usam `application/problem+json` com `type`, `title`, `status` e `detail`. Um SKU ou caminho desconhecido retorna `404`. Um SKU inválido retorna `422` com uma lista `errors` que tem só `loc` e `type`, porque as mensagens do Pydantic podem mudar entre versões. Outros métodos retornam `405` com um header `Allow` ordenado.
 - `GET /openapi.json` retorna um OpenAPI 3.1 só com operações de leitura.
 
-Os [casos fixos de contrato](../../../../tests/fixtures/inventory-service/contract-cases.json) são conferidos com o `urllib` contra o serviço em execução. Sprints futuras ampliam o contrato (escrita, persistência, paginação, autenticação, testes) com mudanças de versão revisadas. O `TestClient` precisa do `httpx`, que entra com aprovação própria no módulo de testes.
+Os [casos fixos de contrato](../../../../tests/fixtures/inventory-service/contract-cases.json) são conferidos com o `urllib` contra o serviço em execução. Sprints futuras ampliam o contrato (escrita, persistência, paginação, autenticação, testes) com mudanças de versão revisadas. O `TestClient` instalado usa o `httpx2`, que entrou com aprovação própria no módulo de testes.
 
 ## 6. Compatibilidade
 
-Python 3.12 com o lock com hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 com argon2-cffi 25.1.0, python-multipart 0.0.37). O CI roda no Ubuntu e no Windows, e semanalmente no macOS; outras versões e plataformas continuam sem verificação até haver evidência.
+Python 3.12 com o lock com hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 com argon2-cffi 25.1.0, python-multipart 0.0.37, httpx2 2.18.1, pytest 9.2.0). O CI roda no Ubuntu e no Windows, e semanalmente no macOS; outras versões e plataformas continuam sem verificação até haver evidência.
 
 ## 7. Limites de execução
 

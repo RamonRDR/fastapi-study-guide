@@ -1,0 +1,23 @@
+{
+  "responses": [
+    {
+      "path": "/reorder?quantity=5&minimum=30",
+      "status": 200,
+      "body": {"quantity_to_order": 30}
+    },
+    {
+      "path": "/reorder?quantity=29&minimum=30&pack_size=4",
+      "status": 200,
+      "body": {"quantity_to_order": 4}
+    }
+  ],
+  "openapi": {
+    "operations": {
+      "GET /reorder": {
+        "parameters": {"quantity": [true, "integer"], "minimum": [true, "integer"], "pack_size": [false, "integer"]},
+        "statuses": ["200", "422"]
+      }
+    },
+    "models": {"ReorderOut": ["quantity_to_order"]}
+  }
+}

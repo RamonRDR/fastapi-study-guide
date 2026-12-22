@@ -37,11 +37,11 @@ El [servicio](../../../../inventory-service/app/main.py) 0.1.0 usa el stack de F
 - Los errores usan `application/problem+json` con `type`, `title`, `status` y `detail`. Un SKU o una ruta desconocidos devuelven `404`. Un SKU inválido devuelve `422` con una lista `errors` que solo tiene `loc` y `type`, porque los mensajes de Pydantic pueden cambiar entre versiones. Otros métodos devuelven `405` con un header `Allow` ordenado.
 - `GET /openapi.json` devuelve un OpenAPI 3.1 solo con operaciones de lectura.
 
-Los [casos fijos de contrato](../../../../tests/fixtures/inventory-service/contract-cases.json) se comprueban con `urllib` contra el servicio en ejecución. Los sprints futuros amplían el contrato (escritura, persistencia, paginación, autenticación, pruebas) con cambios de versión revisados. `TestClient` necesita `httpx`, que entra con su propia aprobación en el módulo de pruebas.
+Los [casos fijos de contrato](../../../../tests/fixtures/inventory-service/contract-cases.json) se comprueban con `urllib` contra el servicio en ejecución. Los sprints futuros amplían el contrato (escritura, persistencia, paginación, autenticación, pruebas) con cambios de versión revisados. El `TestClient` instalado usa `httpx2`, que entró con su propia aprobación en el módulo de pruebas.
 
 ## 6. Compatibilidad
 
-Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 con argon2-cffi 25.1.0, python-multipart 0.0.37). El CI se ejecuta en Ubuntu y Windows, y semanalmente en macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
+Python 3.12 con el lock con hashes (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 con argon2-cffi 25.1.0, python-multipart 0.0.37, httpx2 2.18.1, pytest 9.2.0). El CI se ejecuta en Ubuntu y Windows, y semanalmente en macOS; otras versiones y plataformas siguen sin verificar hasta que haya evidencia.
 
 ## 7. Límites de ejecución
 

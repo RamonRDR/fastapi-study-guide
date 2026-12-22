@@ -3,7 +3,8 @@
 Requires the hashed lock in requirements/runtime.txt. Each module keeps its
 cases in inventory-service/steps/mNN/cases.json: lesson slug -> list of groups.
 A group has a server command with its ordered curl requests and expected
-responses, migration commands with their expected output, or both. Every
+responses, migration or pytest commands with their expected output, or both.
+The time and the alignment that pytest prints are not compared. Every
 server starts on 127.0.0.1 with an ephemeral port, once per client, so that
 in-memory state is always the same. Databases are SQLite files in a temporary
 folder that is deleted after each group. Access tokens change on every login:
@@ -50,7 +51,7 @@ def load_cases(module, root=ROOT):
             for step in group.get("commands", []):
                 if set(step) != {"run", "output"}:
                     raise ValueError(slug + ": unexpected command fields")
-                check_migration(module, step["run"])
+                check_command(module, step["run"])
             if "server" in group:
                 check_server(module, group["server"])
             for case in group.get("requests", []):
@@ -72,6 +73,16 @@ def check_migration(module, command):
     if not re.fullmatch(r"python -m alembic -c " + folder + r"/(?:examples|solution)/migrations/alembic\.ini "
                         r"(?:(?:upgrade|downgrade) (?:head|base|-1|[0-9]{4})|current|history|check)", command):
         raise ValueError("unsupported migration command: " + command)
+
+
+def check_tests(module, command):
+    folder = re.escape(STEPS + "/" + module)
+    if not re.fullmatch(r"python -m pytest -q " + folder + r"/(?:examples/test_[a-z_]+\.py|start|solution)", command):
+        raise ValueError("unsupported test command: " + command)
+
+
+def check_command(module, command):
+    (check_tests if " pytest " in command else check_migration)(module, command)
 
 
 def request_file(argument, module, command, root):
@@ -195,11 +206,14 @@ def database_environment(folder):
 
 
 def run_command(command, extra):
-    """Return the combined output of a fixed migration command."""
-    environment = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", **extra)
+    """Return the combined output of a fixed command, without the time and the alignment of pytest."""
+    environment = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
+                       PYTEST_ADDOPTS="-p no:cacheprovider", **extra)
     result = subprocess.run([sys.executable] + shlex.split(command)[1:], cwd=ROOT, env=environment, text=True,
                             encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=TIMEOUT * 3)
     output = "\n".join(line.rstrip() for line in result.stdout.strip().splitlines())
+    if " pytest " in command:
+        output = re.sub(r" in [0-9.]+s$", "", re.sub(r"(?m) +(\[ *[0-9]+%\])$", r" \1", output))
     return output + ("\nexit code %d" % result.returncode if result.returncode else "")
 
 

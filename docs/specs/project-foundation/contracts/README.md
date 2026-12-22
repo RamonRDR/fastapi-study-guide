@@ -37,11 +37,11 @@ The [service](../../../../inventory-service/app/main.py) 0.1.0 uses the pinned F
 - Errors use `application/problem+json` with `type`, `title`, `status` and `detail`. An unknown SKU or path returns `404`. An invalid SKU returns `422` with an `errors` list that holds only `loc` and `type`, because Pydantic messages can change between versions. Other methods return `405` with a sorted `Allow` header.
 - `GET /openapi.json` returns OpenAPI 3.1 with read-only operations only.
 
-The [fixed contract cases](../../../../tests/fixtures/inventory-service/contract-cases.json) are checked with `urllib` against the running service. Later sprints extend the contract (writes, persistence, pagination, authentication, tests) through reviewed version bumps. `TestClient` needs `httpx`, which is added with its own approval in the testing module.
+The [fixed contract cases](../../../../tests/fixtures/inventory-service/contract-cases.json) are checked with `urllib` against the running service. Later sprints extend the contract (writes, persistence, pagination, authentication, tests) through reviewed version bumps. The installed `TestClient` uses `httpx2`, added with its own approval in the testing module.
 
 ## 6. Compatibility
 
-Python 3.12 with the hashed lock (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 with argon2-cffi 25.1.0, python-multipart 0.0.37). CI runs on Ubuntu and Windows, and weekly on macOS; other versions and platforms stay unverified until there is evidence.
+Python 3.12 with the hashed lock (FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, PyJWT 2.15.1, pwdlib 0.4.2 with argon2-cffi 25.1.0, python-multipart 0.0.37, httpx2 2.18.1, pytest 9.2.0). CI runs on Ubuntu and Windows, and weekly on macOS; other versions and platforms stay unverified until there is evidence.
 
 ## 7. Runtime boundaries
 
