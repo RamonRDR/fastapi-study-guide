@@ -45,7 +45,7 @@ jobs:
         run: python -m scripts.reference_pages
       - name: Assessment pages match the catalogs (standard library only)
         run: python -m scripts.assessment_pages
-      - name: Interview pages match the bank (standard library only)
+      - name: Interview pages match the catalogs (standard library only)
         run: python -m scripts.interview_pages
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
@@ -103,6 +103,6 @@ jobs:
       - name: FastAPI reference examples
         shell: bash
         run: '"$PY" -m scripts.reference_smoke'
-      - name: Quiz evidence and challenges (fixed cases on start and solution)
+      - name: Quiz evidence, challenges and reviewed code (fixed cases)
         shell: bash
         run: '"$PY" -m scripts.assessment_smoke'

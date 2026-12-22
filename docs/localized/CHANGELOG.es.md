@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 16: tres entrevistas simuladas de 30, 45 y 60 minutos con cronogramas, revisiones de código y rúbricas, en tres idiomas; las 106 entradas planificadas están publicadas; ninguna dependencia nueva.
 - Candidato del Sprint 15: 24 preguntas de entrevista técnica con respuestas de ejemplo, rúbricas para autoevaluación y preguntas de seguimiento, en tres idiomas; ninguna dependencia nueva.
 - Candidato del Sprint 14: 36 preguntas de quiz con corrección determinista y 12 desafíos comprobados con casos fijos, en tres idiomas; ninguna dependencia nueva.
 - Sprint 13 fusionado (`9b31daf`).

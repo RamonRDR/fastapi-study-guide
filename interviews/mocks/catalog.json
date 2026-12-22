@@ -1,0 +1,587 @@
+{
+ "mocks": [
+  {
+   "id": "mock.junior",
+   "level": "junior",
+   "minutes": 30,
+   "parts": [
+    {
+     "kind": "introduction",
+     "minutes": 3,
+     "title": {
+      "en": "Introduction",
+      "pt-BR": "Apresentação",
+      "es": "Presentación"
+     },
+     "task": {
+      "en": "Present yourself and one API that you built, in your studies or at work. Say what it does, what was your part and what you learned.",
+      "pt-BR": "Apresente-se e apresente uma API que você construiu, nos estudos ou no trabalho. Diga o que ela faz, qual foi a sua parte e o que você aprendeu.",
+      "es": "Preséntate y presenta una API que construiste, en tus estudios o en el trabajo. Di qué hace, cuál fue tu parte y qué aprendiste."
+     },
+     "criteria": [
+      {
+       "en": "Explains the API in simple words, within the time",
+       "pt-BR": "Explica a API com palavras simples, dentro do tempo",
+       "es": "Explica la API con palabras sencillas, dentro del tiempo"
+      },
+      {
+       "en": "Separates the own work from the work of others",
+       "pt-BR": "Separa o próprio trabalho do trabalho dos outros",
+       "es": "Separa el trabajo propio del trabajo de otros"
+      }
+     ]
+    },
+    {
+     "kind": "questions",
+     "minutes": 10,
+     "title": {
+      "en": "Technical questions",
+      "pt-BR": "Perguntas técnicas",
+      "es": "Preguntas técnicas"
+     },
+     "task": {
+      "en": "Ask one question at a time. Use the follow-up question when there is time left. The sample answers and the criteria are in the page of technical questions.",
+      "pt-BR": "Faça uma pergunta por vez. Use a pergunta de continuação quando sobrar tempo. As respostas de exemplo e os critérios estão na página de perguntas técnicas.",
+      "es": "Haz una pregunta a la vez. Usa la pregunta de seguimiento cuando sobre tiempo. Las respuestas de ejemplo y los criterios están en la página de preguntas técnicas."
+     },
+     "criteria": [],
+     "questions": [
+      "question.parameter-sources",
+      "question.client-error-statuses",
+      "question.dependency-injection"
+     ]
+    },
+    {
+     "kind": "review",
+     "minutes": 10,
+     "title": {
+      "en": "Code review",
+      "pt-BR": "Revisão de código",
+      "es": "Revisión de código"
+     },
+     "task": {
+      "en": "Read this code aloud and say what you would change, starting with the most important problem. The imports were left out.",
+      "pt-BR": "Leia este código em voz alta e diga o que você mudaria, começando pelo problema mais importante. Os imports ficaram de fora.",
+      "es": "Lee este código en voz alta y di qué cambiarías, empezando por el problema más importante. Los imports se omitieron."
+     },
+     "criteria": [
+      {
+       "en": "The body is a dict without validation: a product without `sku` is saved and later causes an error 500",
+       "pt-BR": "O corpo é um dict sem validação: um produto sem `sku` é salvo e depois causa um erro 500",
+       "es": "El cuerpo es un dict sin validación: un producto sin `sku` se guarda y después causa un error 500"
+      },
+      {
+       "en": "A product that does not exist is answered with 200 instead of 404",
+       "pt-BR": "Um produto que não existe é respondido com 200 em vez de 404",
+       "es": "Un producto que no existe se responde con 200 en lugar de 404"
+      },
+      {
+       "en": "The creation answers 200, instead of 201 with `Location`",
+       "pt-BR": "A criação responde 200, em vez de 201 com `Location`",
+       "es": "La creación responde 200, en lugar de 201 con `Location`"
+      },
+      {
+       "en": "The same SKU can be created twice, instead of 409",
+       "pt-BR": "O mesmo SKU pode ser criado duas vezes, em vez de dar 409",
+       "es": "El mismo SKU se puede crear dos veces, en lugar de dar 409"
+      },
+      {
+       "en": "The answer shows the cost of the product; an output model would hide it",
+       "pt-BR": "A resposta mostra o custo do produto; um modelo de saída o esconderia",
+       "es": "La respuesta muestra el costo del producto; un modelo de salida lo ocultaría"
+      }
+     ],
+     "code": [
+      "products = [{\"sku\": \"CBL-001\", \"name\": \"Cable\", \"cost_cents\": 700}]",
+      "",
+      "",
+      "@app.post(\"/products\")",
+      "def create_product(product: dict):",
+      "    products.append(product)",
+      "    return product",
+      "",
+      "",
+      "@app.get(\"/products/{sku}\")",
+      "def read_product(sku: str):",
+      "    for product in products:",
+      "        if product[\"sku\"] == sku:",
+      "            return product",
+      "    return {\"error\": \"not found\"}"
+     ],
+     "check": [
+      "assert client.get(\"/products/CBL-001\").json()[\"cost_cents\"] == 700",
+      "assert client.get(\"/products/XXX-999\").status_code == 200",
+      "response = client.post(\"/products\", json={\"sku\": \"CBL-001\"})",
+      "assert (response.status_code, \"location\" in response.headers, len(products)) == (200, False, 2)",
+      "assert client.post(\"/products\", json={\"name\": \"Lamp\"}).status_code == 200",
+      "assert client.get(\"/products/XXX-999\").status_code == 500"
+     ]
+    },
+    {
+     "kind": "design",
+     "minutes": 5,
+     "title": {
+      "en": "Design",
+      "pt-BR": "Projeto",
+      "es": "Diseño"
+     },
+     "task": {
+      "en": "The store wants to register the suppliers of each product. Say which operations you would create, with the address, the method, the body and the status of each answer.",
+      "pt-BR": "A loja quer cadastrar os fornecedores de cada produto. Diga quais operações você criaria, com o endereço, o método, o corpo e o status de cada resposta.",
+      "es": "La tienda quiere registrar los proveedores de cada producto. Di qué operaciones crearías, con la dirección, el método, el cuerpo y el estado de cada respuesta."
+     },
+     "criteria": [
+      {
+       "en": "Uses nouns in the addresses and the right methods",
+       "pt-BR": "Usa substantivos nos endereços e os métodos certos",
+       "es": "Usa sustantivos en las direcciones y los métodos correctos"
+      },
+      {
+       "en": "Gives the status of the success and of at least two errors",
+       "pt-BR": "Dá o status do sucesso e de pelo menos dois erros",
+       "es": "Da el estado del éxito y de al menos dos errores"
+      },
+      {
+       "en": "Defines which fields are required and their limits",
+       "pt-BR": "Define quais campos são obrigatórios e os seus limites",
+       "es": "Define qué campos son obligatorios y sus límites"
+      }
+     ]
+    },
+    {
+     "kind": "closing",
+     "minutes": 2,
+     "title": {
+      "en": "Your questions",
+      "pt-BR": "As suas perguntas",
+      "es": "Tus preguntas"
+     },
+     "task": {
+      "en": "Prepare two questions about the team, the tests, the publication of changes or the first months of work.",
+      "pt-BR": "Prepare duas perguntas sobre a equipe, os testes, a publicação de mudanças ou os primeiros meses de trabalho.",
+      "es": "Prepara dos preguntas sobre el equipo, las pruebas, la publicación de cambios o los primeros meses de trabajo."
+     },
+     "criteria": [
+      {
+       "en": "Asks questions that show interest in how the team works",
+       "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
+       "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mock.mid",
+   "level": "mid-level",
+   "minutes": 45,
+   "parts": [
+    {
+     "kind": "introduction",
+     "minutes": 3,
+     "title": {
+      "en": "Introduction",
+      "pt-BR": "Apresentação",
+      "es": "Presentación"
+     },
+     "task": {
+      "en": "Present yourself and describe a technical decision that you made in an API. Say which options you had and what the result was.",
+      "pt-BR": "Apresente-se e descreva uma decisão técnica que você tomou em uma API. Diga quais opções tinha e qual foi o resultado.",
+      "es": "Preséntate y describe una decisión técnica que tomaste en una API. Di qué opciones tenías y cuál fue el resultado."
+     },
+     "criteria": [
+      {
+       "en": "Compares at least two options",
+       "pt-BR": "Compara pelo menos duas opções",
+       "es": "Compara al menos dos opciones"
+      },
+      {
+       "en": "Gives a result, even when it was not good",
+       "pt-BR": "Dá um resultado, mesmo quando não foi bom",
+       "es": "Da un resultado, incluso cuando no fue bueno"
+      }
+     ]
+    },
+    {
+     "kind": "questions",
+     "minutes": 12,
+     "title": {
+      "en": "Technical questions",
+      "pt-BR": "Perguntas técnicas",
+      "es": "Preguntas técnicas"
+     },
+     "task": {
+      "en": "Ask one question at a time. Use the follow-up question when there is time left. The sample answers and the criteria are in the page of technical questions.",
+      "pt-BR": "Faça uma pergunta por vez. Use a pergunta de continuação quando sobrar tempo. As respostas de exemplo e os critérios estão na página de perguntas técnicas.",
+      "es": "Haz una pregunta a la vez. Usa la pregunta de seguimiento cuando sobre tiempo. Las respuestas de ejemplo y los criterios están en la página de preguntas técnicas."
+     },
+     "criteria": [],
+     "questions": [
+      "question.async-or-def",
+      "question.token-login",
+      "question.testing-an-api"
+     ]
+    },
+    {
+     "kind": "review",
+     "minutes": 12,
+     "title": {
+      "en": "Code review",
+      "pt-BR": "Revisão de código",
+      "es": "Revisión de código"
+     },
+     "task": {
+      "en": "This code is in a pull request. Say what must change before the merge and what can wait. `engine` is a SQLAlchemy engine, and the imports were left out.",
+      "pt-BR": "Este código está em um pull request. Diga o que precisa mudar antes do merge e o que pode esperar. `engine` é um engine do SQLAlchemy, e os imports ficaram de fora.",
+      "es": "Este código está en un pull request. Di qué debe cambiar antes del merge y qué puede esperar. `engine` es un engine de SQLAlchemy, y los imports se omitieron."
+     },
+     "criteria": [
+      {
+       "en": "The text of the user goes into the SQL: injection. Use a parameter",
+       "pt-BR": "O texto do usuário entra no SQL: injeção. Use um parâmetro",
+       "es": "El texto del usuario entra en el SQL: inyección. Usa un parámetro"
+      },
+      {
+       "en": "The signature of the token is not verified, so anyone can delete a product",
+       "pt-BR": "A assinatura do token não é verificada, então qualquer pessoa pode apagar um produto",
+       "es": "La firma del token no se verifica, así que cualquier persona puede borrar un producto"
+      },
+      {
+       "en": "One session is shared by all the requests",
+       "pt-BR": "Uma sessão é compartilhada por todas as requisições",
+       "es": "Una sesión es compartida por todas las solicitudes"
+      },
+      {
+       "en": "`async def` with a blocking query stops the event loop",
+       "pt-BR": "`async def` com uma consulta bloqueante para o event loop",
+       "es": "`async def` con una consulta bloqueante detiene el event loop"
+      },
+      {
+       "en": "The deletion of a product that does not exist answers 200, instead of 404, and the list has no limit",
+       "pt-BR": "Apagar um produto que não existe responde 200, em vez de 404, e a lista não tem limite",
+       "es": "Borrar un producto que no existe responde 200, en lugar de 404, y la lista no tiene límite"
+      }
+     ],
+     "code": [
+      "session = Session(engine)",
+      "",
+      "",
+      "@app.get(\"/products\")",
+      "async def list_products(q: str = \"\"):",
+      "    rows = session.execute(text(f\"SELECT sku, name FROM product WHERE name LIKE '%{q}%'\"))",
+      "    return [dict(row._mapping) for row in rows]",
+      "",
+      "",
+      "@app.delete(\"/products/{sku}\")",
+      "def delete_product(sku: str, authorization: Annotated[str, Header()]):",
+      "    jwt.decode(authorization.removeprefix(\"Bearer \"), options={\"verify_signature\": False})",
+      "    session.execute(text(\"DELETE FROM product WHERE sku = :sku\"), {\"sku\": sku})",
+      "    session.commit()"
+     ],
+     "setup": [
+      "import secrets",
+      "",
+      "import jwt",
+      "from sqlalchemy import create_engine, text",
+      "from sqlalchemy.orm import Session",
+      "from sqlalchemy.pool import StaticPool",
+      "",
+      "engine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})",
+      "with engine.begin() as connection:",
+      "    connection.execute(text(\"CREATE TABLE product (sku TEXT, name TEXT)\"))",
+      "    connection.execute(text(\"INSERT INTO product VALUES ('CBL-001', 'Cable'), ('LMP-001', 'Lamp')\"))"
+     ],
+     "check": [
+      "assert client.get(\"/products?q=nothing\").json() == []",
+      "assert len(client.get(\"/products\", params={\"q\": \"nothing' OR 1=1 --\"}).json()) == 2",
+      "forged = jwt.encode({\"sub\": \"nobody\"}, secrets.token_urlsafe(32), algorithm=\"HS256\")",
+      "headers = {\"Authorization\": \"Bearer \" + forged}",
+      "assert client.delete(\"/products/CBL-001\", headers=headers).status_code == 200",
+      "assert [product[\"sku\"] for product in client.get(\"/products\").json()] == [\"LMP-001\"]",
+      "assert client.delete(\"/products/XXX-999\", headers=headers).status_code == 200",
+      "session.close()",
+      "engine.dispose()"
+     ]
+    },
+    {
+     "kind": "design",
+     "minutes": 14,
+     "title": {
+      "en": "Design",
+      "pt-BR": "Projeto",
+      "es": "Diseño"
+     },
+     "task": {
+      "en": "A customer reserves units for 15 minutes before the payment. Design the operations and the tables. Say what happens when the time ends and when two customers want the last unit.",
+      "pt-BR": "Um cliente reserva unidades por 15 minutos antes do pagamento. Projete as operações e as tabelas. Diga o que acontece quando o tempo acaba e quando dois clientes querem a última unidade.",
+      "es": "Un cliente reserva unidades durante 15 minutos antes del pago. Diseña las operaciones y las tablas. Di qué ocurre cuando termina el tiempo y cuando dos clientes quieren la última unidad."
+     },
+     "criteria": [
+      {
+       "en": "Separates the reservation from the product, with a status and an expiration",
+       "pt-BR": "Separa a reserva do produto, com um estado e uma expiração",
+       "es": "Separa la reserva del producto, con un estado y una expiración"
+      },
+      {
+       "en": "Lets the database decide who receives the last unit",
+       "pt-BR": "Deixa o banco decidir quem recebe a última unidade",
+       "es": "Deja que la base de datos decida quién recibe la última unidad"
+      },
+      {
+       "en": "Does not count an expired reservation, even if the cleaning is late",
+       "pt-BR": "Não conta uma reserva expirada, mesmo se a limpeza atrasar",
+       "es": "No cuenta una reserva expirada, aunque la limpieza se retrase"
+      },
+      {
+       "en": "Defines the errors and how to test the time",
+       "pt-BR": "Define os erros e como testar o tempo",
+       "es": "Define los errores y cómo probar el tiempo"
+      }
+     ]
+    },
+    {
+     "kind": "closing",
+     "minutes": 4,
+     "title": {
+      "en": "Your questions",
+      "pt-BR": "As suas perguntas",
+      "es": "Tus preguntas"
+     },
+     "task": {
+      "en": "Prepare two questions about the team, the tests, the publication of changes or the first months of work.",
+      "pt-BR": "Prepare duas perguntas sobre a equipe, os testes, a publicação de mudanças ou os primeiros meses de trabalho.",
+      "es": "Prepara dos preguntas sobre el equipo, las pruebas, la publicación de cambios o los primeros meses de trabajo."
+     },
+     "criteria": [
+      {
+       "en": "Asks questions that show interest in how the team works",
+       "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
+       "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mock.senior",
+   "level": "senior",
+   "minutes": 60,
+   "parts": [
+    {
+     "kind": "introduction",
+     "minutes": 4,
+     "title": {
+      "en": "Introduction",
+      "pt-BR": "Apresentação",
+      "es": "Presentación"
+     },
+     "task": {
+      "en": "Present yourself and describe an incident or a difficult migration in which you had a responsibility. Say what you changed afterwards so that it would not happen again.",
+      "pt-BR": "Apresente-se e descreva um incidente ou uma migração difícil em que você teve uma responsabilidade. Diga o que mudou depois para que não acontecesse de novo.",
+      "es": "Preséntate y describe un incidente o una migración difícil en la que tuviste una responsabilidad. Di qué cambiaste después para que no volviera a ocurrir."
+     },
+     "criteria": [
+      {
+       "en": "Explains the effect on the users and the cause, without blaming a person",
+       "pt-BR": "Explica o efeito nos usuários e a causa, sem culpar uma pessoa",
+       "es": "Explica el efecto en los usuarios y la causa, sin culpar a una persona"
+      },
+      {
+       "en": "Gives a lasting change in the system or in the process",
+       "pt-BR": "Dá uma mudança duradoura no sistema ou no processo",
+       "es": "Da un cambio duradero en el sistema o en el proceso"
+      }
+     ]
+    },
+    {
+     "kind": "questions",
+     "minutes": 16,
+     "title": {
+      "en": "Technical questions",
+      "pt-BR": "Perguntas técnicas",
+      "es": "Preguntas técnicas"
+     },
+     "task": {
+      "en": "Ask one question at a time. Use the follow-up question when there is time left. The sample answers and the criteria are in the page of technical questions.",
+      "pt-BR": "Faça uma pergunta por vez. Use a pergunta de continuação quando sobrar tempo. As respostas de exemplo e os critérios estão na página de perguntas técnicas.",
+      "es": "Haz una pregunta a la vez. Usa la pregunta de seguimiento cuando sobre tiempo. Las respuestas de ejemplo y los criterios están en la página de preguntas técnicas."
+     },
+     "criteria": [],
+     "questions": [
+      "question.concurrent-stock",
+      "question.public-contract-change",
+      "question.several-workers",
+      "question.work-after-response"
+     ]
+    },
+    {
+     "kind": "review",
+     "minutes": 15,
+     "title": {
+      "en": "Code review",
+      "pt-BR": "Revisão de código",
+      "es": "Revisión de código"
+     },
+     "task": {
+      "en": "After a sale, some customers paid twice, the stock is wrong, and all the operations became slow. `charge` calls the payment service and can take 10 seconds. `session` comes from a dependency for each request. The imports were left out. Find the causes, say what you do in the first hour, and propose the correction.",
+      "pt-BR": "Depois de uma promoção, alguns clientes pagaram duas vezes, o estoque está errado e todas as operações ficaram lentas. `charge` chama o serviço de pagamento e pode levar 10 segundos. `session` vem de uma dependência para cada requisição. Os imports ficaram de fora. Encontre as causas, diga o que você faz na primeira hora e proponha a correção.",
+      "es": "Después de una promoción, algunos clientes pagaron dos veces, el stock es incorrecto y todas las operaciones se volvieron lentas. `charge` llama al servicio de pago y puede tardar 10 segundos. `session` viene de una dependencia para cada solicitud. Los imports se omitieron. Encuentra las causas, di qué haces en la primera hora y propón la corrección."
+     },
+     "criteria": [
+      {
+       "en": "The blocking call `charge` inside `async def` stops all the requests of the process",
+       "pt-BR": "A chamada bloqueante `charge` dentro de `async def` para todas as requisições do processo",
+       "es": "La llamada bloqueante `charge` dentro de `async def` detiene todas las solicitudes del proceso"
+      },
+      {
+       "en": "The new quantity is calculated from an old reading, so a sale made during the payment is lost",
+       "pt-BR": "A quantidade nova é calculada de uma leitura antiga, então uma venda feita durante o pagamento se perde",
+       "es": "La cantidad nueva se calcula a partir de una lectura antigua, así que una venta hecha durante el pago se pierde"
+      },
+      {
+       "en": "Without an idempotency key, a repeated request charges again",
+       "pt-BR": "Sem uma chave de idempotência, uma requisição repetida cobra de novo",
+       "es": "Sin una clave de idempotencia, una solicitud repetida cobra otra vez"
+      },
+      {
+       "en": "The invoice is only in the memory of the process and can be lost; an unknown SKU gives 500",
+       "pt-BR": "A fatura está só na memória do processo e pode se perder; um SKU desconhecido dá 500",
+       "es": "La factura está solo en la memoria del proceso y se puede perder; un SKU desconocido da 500"
+      },
+      {
+       "en": "In the first hour, stops the damage and tells the people affected before rewriting the code",
+       "pt-BR": "Na primeira hora, para o dano e avisa as pessoas afetadas antes de reescrever o código",
+       "es": "En la primera hora, detiene el daño y avisa a las personas afectadas antes de reescribir el código"
+      }
+     ],
+     "code": [
+      "@app.post(\"/orders\", status_code=201)",
+      "async def create_order(order: OrderIn, tasks: BackgroundTasks, session: Annotated[Session, Depends(get_session)]):",
+      "    find = text(\"SELECT quantity FROM product WHERE sku = :sku\")",
+      "    quantity = session.scalar(find, {\"sku\": order.sku})",
+      "    if quantity < order.quantity:",
+      "        raise HTTPException(409, \"There is not enough stock.\")",
+      "    payment = charge(order)",
+      "    change = text(\"UPDATE product SET quantity = :quantity WHERE sku = :sku\")",
+      "    session.execute(change, {\"quantity\": quantity - order.quantity, \"sku\": order.sku})",
+      "    session.commit()",
+      "    tasks.add_task(send_invoice, payment)",
+      "    return {\"payment\": payment}"
+     ],
+     "setup": [
+      "import asyncio",
+      "",
+      "from fastapi import BackgroundTasks",
+      "from sqlalchemy import create_engine, text",
+      "from sqlalchemy.orm import Session",
+      "from sqlalchemy.pool import StaticPool",
+      "",
+      "engine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})",
+      "with engine.begin() as connection:",
+      "    connection.execute(text(\"CREATE TABLE product (sku TEXT, quantity INTEGER)\"))",
+      "    connection.execute(text(\"INSERT INTO product VALUES ('CBL-001', 10)\"))",
+      "",
+      "",
+      "class OrderIn(BaseModel):",
+      "    sku: str",
+      "    quantity: int",
+      "",
+      "",
+      "def get_session():",
+      "    with Session(engine) as session:",
+      "        yield session",
+      "",
+      "",
+      "def charge(order):",
+      "    asyncio.get_running_loop()  # It fails when the call is not in the event loop.",
+      "    calls.append(order)",
+      "    if len(calls) == 1:  # Another customer buys 4 units during the first payment.",
+      "        with engine.connect() as connection:",
+      "            connection.execute(text(\"UPDATE product SET quantity = quantity - 4\"))",
+      "    return len(calls)",
+      "",
+      "",
+      "def send_invoice(payment):",
+      "    events.append(payment)",
+      "",
+      "",
+      "def stock():",
+      "    with engine.connect() as connection:",
+      "        return connection.scalar(text(\"SELECT quantity FROM product\"))"
+     ],
+     "check": [
+      "order = {\"sku\": \"CBL-001\", \"quantity\": 1}",
+      "assert client.post(\"/orders\", json=order).status_code == 201",
+      "assert stock() == 9  # The right number is 5.",
+      "assert client.post(\"/orders\", json=order).status_code == 201  # The client repeats the request.",
+      "assert (len(calls), events) == (2, [1, 2])",
+      "assert client.post(\"/orders\", json={**order, \"sku\": \"XXX-999\"}).status_code == 500",
+      "engine.dispose()"
+     ]
+    },
+    {
+     "kind": "design",
+     "minutes": 20,
+     "title": {
+      "en": "Design",
+      "pt-BR": "Projeto",
+      "es": "Diseño"
+     },
+     "task": {
+      "en": "The store will have five warehouses, a mobile application and 20 partners that read and change the stock by API. Design the service. Start with the questions that you would ask before drawing anything.",
+      "pt-BR": "A loja terá cinco depósitos, um aplicativo de celular e 20 parceiros que leem e mudam o estoque por API. Projete o serviço. Comece pelas perguntas que faria antes de desenhar qualquer coisa.",
+      "es": "La tienda tendrá cinco almacenes, una aplicación móvil y 20 socios que leen y cambian el stock por API. Diseña el servicio. Empieza por las preguntas que harías antes de dibujar cualquier cosa."
+     },
+     "criteria": [
+      {
+       "en": "Asks about volume, consistency and who can change what",
+       "pt-BR": "Pergunta sobre volume, consistência e quem pode mudar o quê",
+       "es": "Pregunta sobre volumen, consistencia y quién puede cambiar qué"
+      },
+      {
+       "en": "Records movements and explains how the quantity stays right",
+       "pt-BR": "Registra movimentos e explica como a quantidade continua certa",
+       "es": "Registra movimientos y explica cómo la cantidad se mantiene correcta"
+      },
+      {
+       "en": "Gives each partner its own identity, permissions and limits",
+       "pt-BR": "Dá a cada parceiro a sua identidade, permissões e limites",
+       "es": "Da a cada socio su propia identidad, permisos y límites"
+      },
+      {
+       "en": "Plans the contract, its versions and how clients learn about changes",
+       "pt-BR": "Planeja o contrato, as versões e como os clientes sabem das mudanças",
+       "es": "Planea el contrato, sus versiones y cómo los clientes se enteran de los cambios"
+      },
+      {
+       "en": "Says how to observe, recover and publish, and what stays out of the first version",
+       "pt-BR": "Diz como observar, recuperar e publicar, e o que fica fora da primeira versão",
+       "es": "Dice cómo observar, recuperar y publicar, y qué queda fuera de la primera versión"
+      }
+     ]
+    },
+    {
+     "kind": "closing",
+     "minutes": 5,
+     "title": {
+      "en": "Your questions",
+      "pt-BR": "As suas perguntas",
+      "es": "Tus preguntas"
+     },
+     "task": {
+      "en": "Prepare two questions about the team, the tests, the publication of changes or the first months of work.",
+      "pt-BR": "Prepare duas perguntas sobre a equipe, os testes, a publicação de mudanças ou os primeiros meses de trabalho.",
+      "es": "Prepara dos preguntas sobre el equipo, las pruebas, la publicación de cambios o los primeros meses de trabajo."
+     },
+     "criteria": [
+      {
+       "en": "Asks questions that show interest in how the team works",
+       "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
+       "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

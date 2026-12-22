@@ -18,7 +18,7 @@
 - 13 · Referência do FastAPI: concluída ([especificação](specs/fastapi-reference/README.pt-BR.md))
 - 14 · Quizzes e desafios: em andamento ([especificação](specs/quizzes-and-challenges/README.pt-BR.md))
 - 15 · Entrevistas técnicas: em andamento ([especificação](specs/technical-questions/README.pt-BR.md))
-- 16 · Simulados de entrevista: planejada
+- 16 · Simulados de entrevista: em andamento ([especificação](specs/mock-interviews/README.pt-BR.md))
 - 17 · Fundação do Learning Hub: planejada
 - 18 · QA final do currículo: planejada
 - 19 · Identidade visual: planejada
