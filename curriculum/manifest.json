@@ -1752,7 +1752,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/security-fundamentals/README.md",
             "pt-BR": "modules/m06/security-fundamentals/README.pt-BR.md",
@@ -1785,7 +1785,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/password-hashing/README.md",
             "pt-BR": "modules/m06/password-hashing/README.pt-BR.md",
@@ -1818,7 +1818,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/oauth2-password-flow/README.md",
             "pt-BR": "modules/m06/oauth2-password-flow/README.pt-BR.md",
@@ -1851,7 +1851,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/tokens/README.md",
             "pt-BR": "modules/m06/tokens/README.pt-BR.md",
@@ -1884,7 +1884,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/current-user/README.md",
             "pt-BR": "modules/m06/current-user/README.pt-BR.md",
@@ -1917,7 +1917,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/scopes-and-roles/README.md",
             "pt-BR": "modules/m06/scopes-and-roles/README.pt-BR.md",
@@ -1950,7 +1950,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/api-keys-and-security-headers/README.md",
             "pt-BR": "modules/m06/api-keys-and-security-headers/README.pt-BR.md",
@@ -1983,7 +1983,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/cors/README.md",
             "pt-BR": "modules/m06/cors/README.pt-BR.md",
@@ -2016,7 +2016,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/secrets-and-hardening/README.md",
             "pt-BR": "modules/m06/secrets-and-hardening/README.pt-BR.md",

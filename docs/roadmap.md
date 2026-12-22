@@ -9,8 +9,8 @@
 - 04 · Pydantic Models & Validation: completed ([spec](specs/pydantic-models/README.md))
 - 05 · Dependencies & App Structure: completed ([spec](specs/dependencies-structure/README.md))
 - 06 · Errors & Responses: completed ([spec](specs/errors-responses/README.md))
-- 07 · Persistence, ORM & Migrations: in progress ([spec](specs/persistence-migrations/README.md))
-- 08 · Authentication, Authorization & Security: planned
+- 07 · Persistence, ORM & Migrations: completed ([spec](specs/persistence-migrations/README.md))
+- 08 · Authentication, Authorization & Security: in progress ([spec](specs/authentication-security/README.md))
 - 09 · Testing FastAPI Apps: planned
 - 10 · Async, Background Tasks & Performance: planned
 - 11 · OpenAPI, Contracts & Versioning: planned

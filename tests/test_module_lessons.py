@@ -154,6 +154,20 @@ class LessonSmokeParserTests(unittest.TestCase):
         self.assertEqual(smoke.compare("x", case, (201, "application/json", {"location": "/x"}, "{}")), [])
         self.assertEqual(len(smoke.compare("x", case, (200, "text/plain", {}, "no"))), 4)
 
+    def test_tokens_are_replaced_only_in_the_authorization_header(self):
+        sent = []
+
+        def call(url, method, path, headers, data):
+            sent.append(headers)
+            return 200, "application/json", {}, '{"access_token":"abc.def","token_type":"bearer"}'
+        login = "curl -X POST http://127.0.0.1:8000/token"
+        actual, token = smoke.exchange("", login, "m06", call, None)
+        self.assertEqual((actual[3], token), ('{"access_token":"TOKEN","token_type":"bearer"}', "abc.def"))
+        smoke.exchange("", 'curl http://127.0.0.1:8000/me -H "Authorization: Bearer TOKEN" -H "X-Text: TOKEN"', "m06", call, token)
+        self.assertEqual(sent[-1], [("Authorization", "Bearer abc.def"), ("X-Text", "TOKEN")])
+        with self.assertRaises(ValueError):
+            smoke.exchange("", 'curl http://127.0.0.1:8000/me -H "Authorization: Bearer TOKEN"', "m06", call, None)
+
     def test_unknown_module_is_rejected(self):
         for name in ("m00", "m13", "../m01"):
             with self.subTest(name=name), self.assertRaises(ValueError):

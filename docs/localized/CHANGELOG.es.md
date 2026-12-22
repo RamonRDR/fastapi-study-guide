@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Candidato del Sprint 08: nueve lecciones del M06 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; PyJWT 2.15.1, pwdlib 0.4.2 con argon2-cffi 25.1.0 y python-multipart 0.0.37 entran en el lock con hashes, y el smoke de lecciones sigue el token de cada inicio de sesión.
+- Sprint 07 fusionado (`97a3e76`).
 - Candidato del Sprint 07: nueve lecciones del M05 en tres idiomas (27 archivos), con carpetas de ejemplos, start y solution y casos fijos; SQLAlchemy 2.1.10 y Alembic 1.20.1 entran en el lock con hashes, y el smoke de lecciones ejecuta comandos fijos de migración en archivos SQLite desechables.
 - macOS sale de los checks obligatorios: se ejecuta semanalmente en `main` y manualmente antes de cada release; los pull requests y `main` se ejecutan en Ubuntu y Windows (ADR-0010).
 - Sprint 06 fusionado (`c6a541d`).

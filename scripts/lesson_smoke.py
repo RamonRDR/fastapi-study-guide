@@ -6,7 +6,9 @@ A group has a server command with its ordered curl requests and expected
 responses, migration commands with their expected output, or both. Every
 server starts on 127.0.0.1 with an ephemeral port, once per client, so that
 in-memory state is always the same. Databases are SQLite files in a temporary
-folder that is deleted after each group. Lesson Markdown is never executed.
+folder that is deleted after each group. Access tokens change on every login:
+the word TOKEN in a request stands for the last one received, and the fixed
+responses show TOKEN in its place. Lesson Markdown is never executed.
 
     python -m scripts.lesson_smoke [m01 ...]
 """
@@ -27,6 +29,7 @@ from scripts.m00_smoke import BASE, ROOT, TIMEOUT, Server, curl_path
 STEPS = "inventory-service/steps"
 MODULE = re.compile(r"m(?:0[1-9]|1[0-2])")
 METHODS = ("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+ACCESS_TOKEN = re.compile(r'("access_token":")([^"]+)(")')
 CASE_KEYS = {"curl", "status", "type", "headers", "body"}
 WORKERS = 4
 
@@ -156,6 +159,21 @@ def curl_call(url, method, path, headers, data):
     return response(int(lines[0].split()[1]), [tuple(line.split(": ", 1)) for line in lines[1:]], body)
 
 
+def exchange(url, command, module, call, token):
+    """Send one published request; return its response, without the real token, and the token to use next."""
+    method, path, headers, data = parse_curl(command, module)
+    if ("Authorization", "Bearer TOKEN") in headers:
+        if token is None:
+            raise ValueError("no token was received before: " + command)
+        headers = [(name, value.replace("TOKEN", token) if name == "Authorization" else value) for name, value in headers]
+    status, media_type, answered, body = call(url, method, path, headers, data)
+    found = ACCESS_TOKEN.search(body)
+    if found:
+        token = found[2]
+        body = ACCESS_TOKEN.sub(r"\1TOKEN\3", body)
+    return (status, media_type, answered, body), token
+
+
 def compare(label, case, actual):
     status, media_type, headers, body = actual
     errors = []
@@ -194,10 +212,12 @@ def run_group(module, slug, group, client, call):
             if output != step["output"]:
                 errors.append("%s/%s %s: unexpected output %r" % (module, slug, step["run"], output))
         if "server" in group:
+            token = None
             with Server(group["server"], extra) as server:
                 for case in group["requests"]:
                     label = "%s/%s %s %s" % (module, slug, client, case["curl"])
-                    errors.extend(compare(label, case, call(server.url, *parse_curl(case["curl"], module))))
+                    actual, token = exchange(server.url, case["curl"], module, call, token)
+                    errors.extend(compare(label, case, actual))
     return len(group.get("commands", [])) + len(group.get("requests", [])), errors
 
 
