@@ -146,7 +146,7 @@ Requirements:
 - `GET /stock/{sku}` returns `sku` and `quantity`, or 404.
 - `PUT /stock/{sku}` receives `quantity`, zero or more, and returns the new stock, or 404.
 - The change requires the header `X-API-Key` with the value of the environment variable `INVENTORY_API_KEY`, which the checker defines. Without the right key, the answer is 401 with `WWW-Authenticate: APIKey`.
-- The key is checked first: a client without it does not learn whether the product exists or the body is valid.
+- The key is checked first: a client without it does not learn whether the product exists or the quantity is valid. The exception is a body that is not JSON: FastAPI reads the body before the dependencies and answers 422, and the checker does not test this case.
 
 Check your solution:
 
