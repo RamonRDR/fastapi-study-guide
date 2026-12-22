@@ -11,7 +11,7 @@
 - 06 · Errores y respuestas: completado ([especificación](specs/errors-responses/README.es.md))
 - 07 · Persistencia, ORM y migraciones: completado ([especificación](specs/persistence-migrations/README.es.md))
 - 08 · Autenticación, autorización y seguridad: completado ([especificación](specs/authentication-security/README.es.md))
-- 09 · Pruebas de aplicaciones FastAPI: en curso ([especificación](specs/testing-applications/README.es.md))
+- 09 · Pruebas de aplicaciones FastAPI: completado ([especificación](specs/testing-applications/README.es.md))
 - 10 · Async, tareas en segundo plano y rendimiento: en curso ([especificación](specs/async-performance/README.es.md))
 - 11 · OpenAPI, contratos y versionado: planificado
 - 12 · Proyectos prácticos: planificado
