@@ -106,7 +106,7 @@ El segundo cuerpo tiene un problema en cada campo, y Pydantic informó de todos 
 
 ## Errores comunes
 
-Usar `float` para dinero o medidas que necesitan dígitos exactos: usa enteros en céntimos o `Decimal`. Un `min_length=1` que deja pasar un nombre hecho solo de espacios: la longitud cuenta los espacios, y la lección sobre validadores muestra cómo limpiarlos. Poner la regla solo en el front-end: otros clientes no pasan por él.
+Usar `float` para dinero o medidas que necesitan dígitos exactos: usa enteros en centavos o `Decimal`. Un `min_length=1` que deja pasar un nombre hecho solo de espacios: la longitud cuenta los espacios, y la lección sobre validadores muestra cómo limpiarlos. Poner la regla solo en el front-end: otros clientes no pasan por él.
 
 ## Seguridad
 

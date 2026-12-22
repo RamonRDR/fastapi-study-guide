@@ -98,7 +98,7 @@ En la segunda respuesta, el texto 8990 se convirtió en número: por defecto, Py
 
 ## Errores comunes
 
-Cambiar un campo después y esperar validación: la asignación no se comprueba por defecto. Usar `dict(...)` o el antiguo método `.dict()` de la versión 1: usa `model_dump`. Olvidar la anotación de tipo: el atributo no se convierte en campo.
+Cambiar un campo después y esperar validación: la asignación no se comprueba por defecto. Usar `dict(...)` o el antiguo método `.dict()` de la versión 1: usa `model_dump`. Olvidar la anotación de tipo, como en `quantity = 0`: Pydantic se niega a crear la clase.
 
 ## Seguridad
 

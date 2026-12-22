@@ -89,7 +89,7 @@ The known origin received `access-control-allow-origin`. The other one also rece
 
 ## Common errors
 
-Using `*` to finish quickly: it opens the reading to any page, and does not work together with credentials. Writing the origin with a slash at the end or without the port: it does not match. An error 500 that appears as a CORS error: look at the server log first.
+Using `*` to finish quickly: it opens the reading to any page. Together with `allow_credentials=True` it is dangerous: the middleware accepts the origin of whoever asks, so any page can read private answers with the cookies of the person. Writing the origin with a slash at the end or without the port: it does not match. An error 500 that appears as a CORS error: look at the server log first.
 
 ## Safety
 
