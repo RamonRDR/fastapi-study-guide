@@ -90,10 +90,10 @@ Se a inicialização falha, o serviço não inicia, e isso é bom: é melhor do 
 
 ## Atividade guiada
 
-Trabalhe no arquivo `inventory-service/steps/m03/start/main.py`. Execute-o com este comando e reinicie-o depois de cada mudança:
+Trabalhe na pasta `inventory-service/steps/m03/start/inventory`, que você criou na atividade da lição sobre routers. Execute a aplicação com este comando e reinicie-a depois de cada mudança:
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
+python -m uvicorn inventory.main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
 ```
 
 Crie uma classe `ProductRepository`, que recebe os produtos e guarda o dicionário. Monte-a no lifespan, guarde-a em `app.state.repository` e escreva uma dependência `get_repository` que a retorna.

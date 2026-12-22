@@ -100,10 +100,10 @@ Nunca versione uma chave real, nem em um exemplo ou valor padrão. Um arquivo `.
 
 ## Atividade guiada
 
-Trabalhe no arquivo `inventory-service/steps/m03/start/main.py`. Execute-o com este comando e reinicie-o depois de cada mudança:
+Trabalhe na pasta `inventory-service/steps/m03/start/inventory`, que você criou na atividade da lição sobre routers. Execute a aplicação com este comando e reinicie-a depois de cada mudança:
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
+python -m uvicorn inventory.main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
 ```
 
 Crie `settings.py` com `service_name` e `page_size`, use o nome no título da aplicação e `page_size` como padrão de `limit`. Neste exemplo, um valor ruim só aparece na primeira requisição; chamando `get_settings()` em `main.py`, ele impede o serviço de iniciar, o que é melhor.

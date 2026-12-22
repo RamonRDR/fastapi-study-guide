@@ -100,10 +100,10 @@ Nunca subas una clave real al repositorio, ni en un ejemplo ni en un valor por d
 
 ## Actividad guiada
 
-Trabaja en el archivo `inventory-service/steps/m03/start/main.py`. Ejecútalo con este comando y reinícialo después de cada cambio:
+Trabaja en la carpeta `inventory-service/steps/m03/start/inventory`, que creaste en la actividad de la lección sobre routers. Ejecuta la aplicación con este comando y reiníciala después de cada cambio:
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
+python -m uvicorn inventory.main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
 ```
 
 Crea `settings.py` con `service_name` y `page_size`, usa el nombre en el título de la aplicación y `page_size` como valor por defecto de `limit`. En este ejemplo, un valor malo aparece solo en la primera solicitud; al llamar a `get_settings()` en `main.py`, impide que el servicio inicie, y eso es mejor.

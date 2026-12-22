@@ -27,7 +27,7 @@ O exemplo é o arquivo `inventory-service/steps/m03/examples/service_layer.py`:
 ```python
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 
 app = FastAPI(title="Service layer")
 
@@ -56,6 +56,8 @@ class StockService:
         self.repository = repository
 
     def take(self, sku: str, quantity: int) -> int:
+        if quantity < 1:
+            raise ValueError("The quantity must be positive.")
         current = self.repository.get(sku) or 0
         if quantity > current:
             raise NotEnoughStock(f"Only {current} left.")
@@ -71,7 +73,11 @@ def get_service() -> StockService:
 
 
 @app.post("/stock/{sku}/take")
-def take_stock(sku: str, quantity: int, service: Annotated[StockService, Depends(get_service)]):
+def take_stock(
+    sku: str,
+    quantity: Annotated[int, Query(ge=1)],
+    service: Annotated[StockService, Depends(get_service)],
+):
     try:
         return {"sku": sku, "left": service.take(sku, quantity)}
     except NotEnoughStock as error:
@@ -89,6 +95,7 @@ Envie estas requisições de um segundo terminal (no Windows, escreva curl.exe n
 ```bash
 curl -X POST "http://127.0.0.1:8000/stock/CBL-001/take?quantity=3"
 curl -i -X POST "http://127.0.0.1:8000/stock/CBL-001/take?quantity=3"
+curl -i -X POST "http://127.0.0.1:8000/stock/CBL-001/take?quantity=-3"
 ```
 
 ## Resultados esperados
@@ -101,9 +108,12 @@ Estes são o status, o media type e o corpo de cada resposta, na mesma ordem:
 
 409 application/json
 {"detail":"Only 2 left."}
+
+422 application/json
+{"detail":[{"type":"greater_than_equal","loc":["query","quantity"],"msg":"Input should be greater than or equal to 1","input":"-3","ctx":{"ge":1}}]}
 ```
 
-A regra que impede estoque negativo pode ser testada criando um `StockService` com um repositório, sem nenhum servidor. O mesmo serviço poderia ser usado por um comando ou por uma tarefa agendada.
+A quantidade negativa para na rota, com 422, e o serviço a confere de novo, porque quem o chama pode não ser uma rota. A regra que impede estoque negativo pode ser testada criando um `StockService` com um repositório, sem nenhum servidor. O mesmo serviço poderia ser usado por um comando ou por uma tarefa agendada.
 
 ## Erros comuns
 
@@ -115,10 +125,10 @@ Coloque no serviço, e não só na rota, as regras que protegem dados. Outra rot
 
 ## Atividade guiada
 
-Trabalhe no arquivo `inventory-service/steps/m03/start/main.py`. Execute-o com este comando e reinicie-o depois de cada mudança:
+Trabalhe na pasta `inventory-service/steps/m03/start/inventory`, que você criou na atividade da lição sobre routers. Execute a aplicação com este comando e reinicie-a depois de cada mudança:
 
 ```bash
-python -m uvicorn main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
+python -m uvicorn inventory.main:app --app-dir inventory-service/steps/m03/start --host 127.0.0.1 --port 8000
 ```
 
 Termine a divisão do seu projeto: mova as regras de produto não encontrado e de SKU repetido para um `ProductService` e deixe as rotas traduzirem as exceções dele para 404 e 409. A solução de referência fica assim:
