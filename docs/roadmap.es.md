@@ -8,7 +8,7 @@
 - 03 · Path operations y enrutamiento: en curso ([especificación](specs/path-operations/README.es.md))
 - 04 · Modelos Pydantic y validación: en curso ([especificación](specs/pydantic-models/README.es.md))
 - 05 · Dependencias y estructura de la aplicación: en curso ([especificación](specs/dependencies-structure/README.es.md))
-- 06 · Errores y respuestas: planificado
+- 06 · Errores y respuestas: en curso ([especificación](specs/errors-responses/README.es.md))
 - 07 · Persistencia, ORM y migraciones: planificado
 - 08 · Autenticación, autorización y seguridad: planificado
 - 09 · Pruebas de aplicaciones FastAPI: planificado

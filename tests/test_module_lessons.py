@@ -112,7 +112,8 @@ class LessonSmokeParserTests(unittest.TestCase):
                         "curl -k http://127.0.0.1:8000/", "curl http://127.0.0.1:8000/a http://127.0.0.1:8000/b",
                         "curl -d a=1 http://127.0.0.1:8000/", 'curl -d "@LICENSE" http://127.0.0.1:8000/',
                         'curl -d "@' + self.ENTRY + '" http://127.0.0.1:8000/', "curl -H broken http://127.0.0.1:8000/",
-                        "curl -X", "curl -i"):
+                        "curl -X", "curl -i", 'curl -H "@LICENSE" http://127.0.0.1:8000/',
+                        'curl -H "@' + self.ENTRY + '" http://127.0.0.1:8000/'):
             with self.subTest(command=command), self.assertRaises(ValueError):
                 smoke.parse_curl(command, "m01")
 

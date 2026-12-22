@@ -1195,7 +1195,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/http-exception/README.md",
             "pt-BR": "modules/m04/http-exception/README.pt-BR.md",
@@ -1228,7 +1228,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/exception-handlers/README.md",
             "pt-BR": "modules/m04/exception-handlers/README.pt-BR.md",
@@ -1261,7 +1261,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/error-contract/README.md",
             "pt-BR": "modules/m04/error-contract/README.pt-BR.md",
@@ -1294,7 +1294,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/response-classes/README.md",
             "pt-BR": "modules/m04/response-classes/README.pt-BR.md",
@@ -1327,7 +1327,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/response-headers/README.md",
             "pt-BR": "modules/m04/response-headers/README.pt-BR.md",
@@ -1360,7 +1360,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/pagination/README.md",
             "pt-BR": "modules/m04/pagination/README.pt-BR.md",
@@ -1393,7 +1393,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/conditional-responses/README.md",
             "pt-BR": "modules/m04/conditional-responses/README.pt-BR.md",

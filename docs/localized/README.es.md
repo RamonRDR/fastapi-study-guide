@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M03 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M04 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -51,6 +51,16 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M03 están publicado
 5. [Configuración y variables de entorno](../../modules/m03/settings/README.es.md)
 6. [Lifespan: arranque y cierre](../../modules/m03/lifespan/README.es.md)
 7. [Separar rutas, servicios y repositorios](../../modules/m03/service-layer/README.es.md)
+
+## M04 · Errores y respuestas
+
+1. [Lanzar HTTPException](../../modules/m04/http-exception/README.es.md)
+2. [Manejadores de excepciones personalizados](../../modules/m04/exception-handlers/README.es.md)
+3. [Un contrato de error consistente](../../modules/m04/error-contract/README.es.md)
+4. [Clases de respuesta y media types](../../modules/m04/response-classes/README.es.md)
+5. [Headers de respuesta y Location](../../modules/m04/response-headers/README.es.md)
+6. [Paginación, filtros y ordenación](../../modules/m04/pagination/README.es.md)
+7. [Respuestas vacías y condicionales](../../modules/m04/conditional-responses/README.es.md)
 
 ## Proyecto
 
