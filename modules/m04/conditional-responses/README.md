@@ -25,12 +25,14 @@ The header with the label is in a file, because it contains quotes and each term
 The example is the file `inventory-service/steps/m04/examples/conditional_responses.py`:
 
 ```python
+from threading import Lock
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Response, status
 
 app = FastAPI(title="Conditional responses")
 product = {"name": "USB-C cable 1 m", "version": 1}
+lock = Lock()
 
 
 def current_etag() -> str:
@@ -39,18 +41,23 @@ def current_etag() -> str:
 
 @app.get("/product")
 def read_product(response: Response, if_none_match: Annotated[str | None, Header()] = None):
-    if if_none_match == current_etag():
-        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": current_etag()})
-    response.headers["ETag"] = current_etag()
-    return {"name": product["name"]}
+    with lock:
+        name, etag = product["name"], current_etag()
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": etag})
+    response.headers["ETag"] = etag
+    return {"name": name}
 
 
 @app.put("/product", status_code=status.HTTP_204_NO_CONTENT)
 def rename_product(name: str, if_match: Annotated[str, Header()]):
-    if if_match != current_etag():
-        raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
-    product.update(name=name, version=product["version"] + 1)
-    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": current_etag()})
+    # Compare and change in one step: another request must not run between the two.
+    with lock:
+        if if_match != current_etag():
+            raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
+        product.update(name=name, version=product["version"] + 1)
+        etag = current_etag()
+    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": etag})
 ```
 
 This request uses the file `inventory-service/steps/m04/requests/if-none-match.txt`:
@@ -108,7 +115,7 @@ The first answer brought the label `"v1"`, and the second confirmed the copy wit
 
 ## Common errors
 
-An ETag without the double quotes: they are part of the value. Sending a body with 304 or 204: these statuses do not allow one. Making `If-Match` optional when overwriting is a real risk: clients forget to send it.
+An ETag without the double quotes: they are part of the value. Sending a body with 304 or 204: these statuses do not allow one. Making `If-Match` optional when overwriting is a real risk: clients forget to send it. Comparing and changing in separate steps: two requests at the same time could both pass, so the example uses a lock. With a database, one conditional UPDATE does this job.
 
 ## Safety
 

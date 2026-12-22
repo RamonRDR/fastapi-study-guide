@@ -25,12 +25,14 @@ El header con la etiqueta está en un archivo, porque contiene comillas y cada t
 El ejemplo es el archivo `inventory-service/steps/m04/examples/conditional_responses.py`:
 
 ```python
+from threading import Lock
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Response, status
 
 app = FastAPI(title="Conditional responses")
 product = {"name": "USB-C cable 1 m", "version": 1}
+lock = Lock()
 
 
 def current_etag() -> str:
@@ -39,18 +41,23 @@ def current_etag() -> str:
 
 @app.get("/product")
 def read_product(response: Response, if_none_match: Annotated[str | None, Header()] = None):
-    if if_none_match == current_etag():
-        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": current_etag()})
-    response.headers["ETag"] = current_etag()
-    return {"name": product["name"]}
+    with lock:
+        name, etag = product["name"], current_etag()
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": etag})
+    response.headers["ETag"] = etag
+    return {"name": name}
 
 
 @app.put("/product", status_code=status.HTTP_204_NO_CONTENT)
 def rename_product(name: str, if_match: Annotated[str, Header()]):
-    if if_match != current_etag():
-        raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
-    product.update(name=name, version=product["version"] + 1)
-    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": current_etag()})
+    # Compare and change in one step: another request must not run between the two.
+    with lock:
+        if if_match != current_etag():
+            raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
+        product.update(name=name, version=product["version"] + 1)
+        etag = current_etag()
+    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": etag})
 ```
 
 Esta solicitud usa el archivo `inventory-service/steps/m04/requests/if-none-match.txt`:
@@ -108,7 +115,7 @@ La primera respuesta trajo la etiqueta `"v1"`, y la segunda confirmó la copia c
 
 ## Errores comunes
 
-Un ETag sin las comillas dobles: forman parte del valor. Enviar cuerpo con 304 o 204: esos estados no lo permiten. Dejar `If-Match` opcional cuando sobrescribir es un riesgo real: los clientes olvidan enviarlo.
+Un ETag sin las comillas dobles: forman parte del valor. Enviar cuerpo con 304 o 204: esos estados no lo permiten. Dejar `If-Match` opcional cuando sobrescribir es un riesgo real: los clientes olvidan enviarlo. Comparar y cambiar en pasos separados: dos solicitudes al mismo tiempo podrían pasar, por eso el ejemplo usa un lock. Con una base de datos, un único UPDATE condicional hace ese trabajo.
 
 ## Seguridad
 

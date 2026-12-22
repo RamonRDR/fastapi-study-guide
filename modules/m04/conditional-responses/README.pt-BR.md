@@ -25,12 +25,14 @@ O header com a etiqueta está em um arquivo, porque contém aspas e cada termina
 O exemplo é o arquivo `inventory-service/steps/m04/examples/conditional_responses.py`:
 
 ```python
+from threading import Lock
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Response, status
 
 app = FastAPI(title="Conditional responses")
 product = {"name": "USB-C cable 1 m", "version": 1}
+lock = Lock()
 
 
 def current_etag() -> str:
@@ -39,18 +41,23 @@ def current_etag() -> str:
 
 @app.get("/product")
 def read_product(response: Response, if_none_match: Annotated[str | None, Header()] = None):
-    if if_none_match == current_etag():
-        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": current_etag()})
-    response.headers["ETag"] = current_etag()
-    return {"name": product["name"]}
+    with lock:
+        name, etag = product["name"], current_etag()
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers={"ETag": etag})
+    response.headers["ETag"] = etag
+    return {"name": name}
 
 
 @app.put("/product", status_code=status.HTTP_204_NO_CONTENT)
 def rename_product(name: str, if_match: Annotated[str, Header()]):
-    if if_match != current_etag():
-        raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
-    product.update(name=name, version=product["version"] + 1)
-    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": current_etag()})
+    # Compare and change in one step: another request must not run between the two.
+    with lock:
+        if if_match != current_etag():
+            raise HTTPException(status.HTTP_412_PRECONDITION_FAILED, "The product changed. Read it again.")
+        product.update(name=name, version=product["version"] + 1)
+        etag = current_etag()
+    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"ETag": etag})
 ```
 
 Esta requisição usa o arquivo `inventory-service/steps/m04/requests/if-none-match.txt`:
@@ -108,7 +115,7 @@ A primeira resposta trouxe a etiqueta `"v1"`, e a segunda confirmou a cópia com
 
 ## Erros comuns
 
-Um ETag sem as aspas duplas: elas fazem parte do valor. Enviar corpo com 304 ou 204: esses status não permitem. Deixar `If-Match` opcional quando sobrescrever é um risco real: os clientes esquecem de enviá-lo.
+Um ETag sem as aspas duplas: elas fazem parte do valor. Enviar corpo com 304 ou 204: esses status não permitem. Deixar `If-Match` opcional quando sobrescrever é um risco real: os clientes esquecem de enviá-lo. Comparar e mudar em passos separados: duas requisições ao mesmo tempo poderiam passar, por isso o exemplo usa um lock. Com um banco de dados, um único UPDATE condicional faz esse trabalho.
 
 ## Segurança
 
