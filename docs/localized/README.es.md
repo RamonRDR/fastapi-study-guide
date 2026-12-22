@@ -6,7 +6,7 @@
 
 Una guía gratuita, independiente y trilingüe de FastAPI del Ramon Rodriguez Learning Hub: path operations y enrutamiento, modelos y validación con Pydantic, inyección de dependencias, errores y respuestas, persistencia con SQLAlchemy y Alembic, autenticación y autorización, nociones de pruebas, trabajo asíncrono y contratos OpenAPI. La práctica construye una API de inventario local, en tu propia máquina, vinculada a `127.0.0.1`, con SQLite y datos ficticios.
 
-Estado: en desarrollo. Aún sin release; los módulos M00 a M05 están publicados y los demás módulos están planificados.
+Estado: en desarrollo. Aún sin release; los módulos M00 a M06 están publicados y los demás módulos están planificados.
 
 ## Empieza aquí: M00 · Primeros pasos y entorno
 
@@ -73,6 +73,18 @@ Estado: en desarrollo. Aún sin release; los módulos M00 a M05 están publicado
 7. [De objetos ORM a modelos de respuesta](../../modules/m05/orm-to-response-models/README.es.md)
 8. [Migraciones con Alembic](../../modules/m05/alembic-migrations/README.es.md)
 9. [Evolucionar datos con seguridad](../../modules/m05/data-evolution/README.es.md)
+
+## M06 · Autenticación, autorización y seguridad
+
+1. [Fundamentos de seguridad para APIs](../../modules/m06/security-fundamentals/README.es.md)
+2. [Hash de contraseñas](../../modules/m06/password-hashing/README.es.md)
+3. [El flujo OAuth2 password](../../modules/m06/oauth2-password-flow/README.es.md)
+4. [Emitir y validar tokens](../../modules/m06/tokens/README.es.md)
+5. [La dependencia del usuario actual](../../modules/m06/current-user/README.es.md)
+6. [Scopes y autorización por roles](../../modules/m06/scopes-and-roles/README.es.md)
+7. [API keys y headers de seguridad](../../modules/m06/api-keys-and-security-headers/README.es.md)
+8. [Configuración de CORS](../../modules/m06/cors/README.es.md)
+9. [Secretos, límites de tasa y hardening](../../modules/m06/secrets-and-hardening/README.es.md)
 
 ## Proyecto
 

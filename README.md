@@ -6,7 +6,7 @@
 
 A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
 
-Status: in development. No release yet; modules M00 to M05 are published, the other modules are planned.
+Status: in development. No release yet; modules M00 to M06 are published, the other modules are planned.
 
 ## Start here: M00 · Getting Started & Environment
 
@@ -73,6 +73,18 @@ Status: in development. No release yet; modules M00 to M05 are published, the ot
 7. [From ORM Objects to Response Models](modules/m05/orm-to-response-models/README.md)
 8. [Migrations with Alembic](modules/m05/alembic-migrations/README.md)
 9. [Evolving Data Safely](modules/m05/data-evolution/README.md)
+
+## M06 · Authentication, Authorization & Security
+
+1. [Security Fundamentals for APIs](modules/m06/security-fundamentals/README.md)
+2. [Password Hashing](modules/m06/password-hashing/README.md)
+3. [The OAuth2 Password Flow](modules/m06/oauth2-password-flow/README.md)
+4. [Issuing and Validating Tokens](modules/m06/tokens/README.md)
+5. [The Current User Dependency](modules/m06/current-user/README.md)
+6. [Scopes and Role-Based Authorization](modules/m06/scopes-and-roles/README.md)
+7. [API Keys and Security Headers](modules/m06/api-keys-and-security-headers/README.md)
+8. [CORS Configuration](modules/m06/cors/README.md)
+9. [Secrets, Rate Limits and Hardening](modules/m06/secrets-and-hardening/README.md)
 
 ## Project
 

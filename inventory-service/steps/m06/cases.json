@@ -1,0 +1,449 @@
+{
+  "security-fundamentals": [
+    {
+      "server": "python -m uvicorn security_fundamentals:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/unsafe/orders/2",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":2,\"owner\":\"bruno\",\"item\":\"Desk lamp\",\"supplier_cost_cents\":4100}"
+        },
+        {
+          "curl": "curl -H \"X-Demo-User: ana\" http://127.0.0.1:8000/orders/1",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"id\":1,\"item\":\"USB-C cable\"}"
+        },
+        {
+          "curl": "curl -i -H \"X-Demo-User: ana\" http://127.0.0.1:8000/orders/2",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Order not found.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/orders/1",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"x-demo-user\"],\"msg\":\"Field required\",\"input\":null}]}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m06/start --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"status\":\"ok\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"quantity\":120,\"supplier_cost_cents\":610},{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"quantity\":25,\"supplier_cost_cents\":4100}]"
+        }
+      ]
+    }
+  ],
+  "password-hashing": [
+    {
+      "server": "python -m uvicorn password_hashing:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/users -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/register.json\"",
+          "status": 201,
+          "type": "application/json",
+          "body": "{\"username\":\"carla\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/password-checks -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/register.json\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"valid\":true}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/password-checks -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/wrong-password.json\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"valid\":false}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/users -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/short-password.json\"",
+          "status": 422,
+          "type": "application/json",
+          "body": "{\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"password\"],\"msg\":\"Value should have at least 12 items after validation, not 5\",\"input\":\"short\",\"ctx\":{\"field_type\":\"Value\",\"min_length\":12,\"actual_length\":5}}]}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/hash-facts",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"algorithm\":\"argon2id\",\"parameters\":\"m=65536,t=3,p=4\",\"equalHashes\":false,\"bothVerify\":true}"
+        }
+      ]
+    }
+  ],
+  "oauth2-password-flow": [
+    {
+      "server": "python -m uvicorn oauth2_password_flow:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/me",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Not authenticated\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-wrong.txt\"",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Incorrect username or password.\"}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-ana.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "cache-control": "no-store"
+          },
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/me -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"username\":\"ana\"}"
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "server": "python -m uvicorn tokens:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/demo-tokens",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/claims -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sub\":\"ana\",\"lifetimeSeconds\":900}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/claims -H \"Authorization: Bearer not-a-token\"",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Invalid or expired token.\"}"
+        },
+        {
+          "curl": "curl -X POST \"http://127.0.0.1:8000/demo-tokens?seconds=-60\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/claims -H \"Authorization: Bearer TOKEN\"",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Invalid or expired token.\"}"
+        }
+      ]
+    }
+  ],
+  "current-user": [
+    {
+      "server": "python -m uvicorn current_user:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/reports/stock",
+          "status": 401,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not authenticated\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-bruno.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/me -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"username\":\"bruno\",\"role\":\"viewer\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/reports/stock -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"items\":145}"
+        },
+        {
+          "curl": "curl -i -X DELETE http://127.0.0.1:8000/me -H \"Authorization: Bearer TOKEN\"",
+          "status": 204,
+          "type": "application/json",
+          "body": ""
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/me -H \"Authorization: Bearer TOKEN\"",
+          "status": 401,
+          "type": "application/json",
+          "body": "{\"detail\":\"Invalid or expired token.\"}"
+        }
+      ]
+    }
+  ],
+  "scopes-and-roles": [
+    {
+      "server": "python -m uvicorn scopes_and_roles:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-bruno.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\",\"scope\":\"stock:read\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/stock -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"CBL-001\":120}"
+        },
+        {
+          "curl": "curl -i -X PUT \"http://127.0.0.1:8000/stock/CBL-001?quantity=80\" -H \"Authorization: Bearer TOKEN\"",
+          "status": 403,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not enough permissions.\"}"
+        },
+        {
+          "curl": "curl -i -X PUT \"http://127.0.0.1:8000/stock/CBL-001?quantity=80\"",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Not authenticated\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-ana.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\",\"scope\":\"stock:read stock:write\"}"
+        },
+        {
+          "curl": "curl -X PUT \"http://127.0.0.1:8000/stock/CBL-001?quantity=80\" -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"quantity\":80,\"changedBy\":\"ana\"}"
+        }
+      ]
+    }
+  ],
+  "api-keys-and-security-headers": [
+    {
+      "server": "python -m uvicorn api_keys_and_security_headers:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/labels/CBL-001",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "APIKey",
+            "x-content-type-options": "nosniff",
+            "cache-control": "no-store"
+          },
+          "body": "{\"detail\":\"Missing or invalid API key.\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/labels/CBL-001 -H \"@inventory-service/steps/m06/requests/api-key.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "cache-control": "no-store"
+          },
+          "body": "{\"sku\":\"CBL-001\",\"client\":\"label-printer\"}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/health",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "cache-control": "no-store"
+          },
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "cors": [
+    {
+      "server": "python -m uvicorn cors:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/stock -H \"Origin: http://127.0.0.1:5500\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "access-control-allow-origin": "http://127.0.0.1:5500",
+            "vary": "Origin"
+          },
+          "body": "{\"CBL-001\":120}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/stock -H \"Origin: http://127.0.0.1:9999\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"CBL-001\":120}"
+        },
+        {
+          "curl": "curl -i -X OPTIONS http://127.0.0.1:8000/stock -H \"Origin: http://127.0.0.1:5500\" -H \"Access-Control-Request-Method: PUT\"",
+          "status": 200,
+          "type": "text/plain",
+          "headers": {
+            "access-control-allow-origin": "http://127.0.0.1:5500",
+            "access-control-allow-methods": "GET, PUT",
+            "access-control-max-age": "600"
+          },
+          "body": "OK"
+        },
+        {
+          "curl": "curl -i -X OPTIONS http://127.0.0.1:8000/stock -H \"Origin: http://127.0.0.1:9999\" -H \"Access-Control-Request-Method: PUT\"",
+          "status": 400,
+          "type": "text/plain",
+          "body": "Disallowed CORS origin"
+        },
+        {
+          "curl": "curl -i -X OPTIONS http://127.0.0.1:8000/stock -H \"Origin: http://127.0.0.1:5500\" -H \"Access-Control-Request-Method: DELETE\"",
+          "status": 400,
+          "type": "text/plain",
+          "body": "Disallowed CORS method"
+        }
+      ]
+    }
+  ],
+  "secrets-and-hardening": [
+    {
+      "server": "python -m uvicorn secrets_and_hardening:app --app-dir inventory-service/steps/m06/examples --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl http://127.0.0.1:8000/configuration",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"secretKey\":\"**********\",\"longEnough\":true}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/docs",
+          "status": 404,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not Found\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/login-attempts",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"accepted\":true}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/login-attempts",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"accepted\":true}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/login-attempts",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"accepted\":true}"
+        },
+        {
+          "curl": "curl -i -X POST http://127.0.0.1:8000/login-attempts",
+          "status": 429,
+          "type": "application/json",
+          "headers": {
+            "retry-after": "60"
+          },
+          "body": "{\"detail\":\"Too many requests.\"}"
+        }
+      ]
+    },
+    {
+      "server": "python -m uvicorn main:app --app-dir inventory-service/steps/m06/solution --host 127.0.0.1 --port 8000",
+      "requests": [
+        {
+          "curl": "curl -i http://127.0.0.1:8000/products",
+          "status": 401,
+          "type": "application/json",
+          "headers": {
+            "www-authenticate": "Bearer"
+          },
+          "body": "{\"detail\":\"Not authenticated\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-bruno.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\",\"scope\":\"stock:read\"}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/products -H \"Authorization: Bearer TOKEN\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "[{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"quantity\":120},{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"quantity\":25}]"
+        },
+        {
+          "curl": "curl -i -X PUT http://127.0.0.1:8000/products/CBL-001/stock -H \"Authorization: Bearer TOKEN\" -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/stock.json\"",
+          "status": 403,
+          "type": "application/json",
+          "body": "{\"detail\":\"Not enough permissions.\"}"
+        },
+        {
+          "curl": "curl -X POST http://127.0.0.1:8000/token -H \"Content-Type: application/x-www-form-urlencoded\" -d \"@inventory-service/steps/m06/requests/login-ana.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"access_token\":\"TOKEN\",\"token_type\":\"bearer\",\"scope\":\"stock:read stock:write\"}"
+        },
+        {
+          "curl": "curl -X PUT http://127.0.0.1:8000/products/CBL-001/stock -H \"Authorization: Bearer TOKEN\" -H \"Content-Type: application/json\" -d \"@inventory-service/steps/m06/requests/stock.json\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"CBL-001\",\"name\":\"USB-C cable 1 m\",\"quantity\":80}"
+        },
+        {
+          "curl": "curl http://127.0.0.1:8000/labels/LMP-001 -H \"@inventory-service/steps/m06/requests/api-key.txt\"",
+          "status": 200,
+          "type": "application/json",
+          "body": "{\"sku\":\"LMP-001\",\"name\":\"Desk lamp\",\"quantity\":25}"
+        },
+        {
+          "curl": "curl -i http://127.0.0.1:8000/health -H \"Origin: http://127.0.0.1:5500\"",
+          "status": 200,
+          "type": "application/json",
+          "headers": {
+            "access-control-allow-origin": "http://127.0.0.1:5500",
+            "x-content-type-options": "nosniff"
+          },
+          "body": "{\"status\":\"ok\"}"
+        }
+      ]
+    }
+  ]
+}

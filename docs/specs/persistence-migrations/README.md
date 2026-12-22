@@ -12,15 +12,19 @@ Not verified: the learner's own answers to the guided activities, except through
 
 ## Acceptance criteria
 
-- [ ] AC-07.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-07.02 · Trilingual specification and evidence scope
-- [ ] AC-07.03 · Exactly nine M05 lessons, 27 localized files
-- [ ] AC-07.04 · Controlled lesson structure and navigation validated
-- [ ] AC-07.05 · 106 IDs, paths and dependencies preserved; 58 entries planned
-- [ ] AC-07.06 · Published commands, code and responses match the fixed cases
-- [ ] AC-07.07 · Examples, start and solution folders separate and consistent with the lessons
-- [ ] AC-07.08 · Loopback-only practice with fictional data and no real credentials
-- [ ] AC-07.09 · Negative tests of the smoke, the parser and publication
-- [ ] AC-07.10 · The required checks pass with actual logs
-- [ ] AC-07.11 · Codex Review on exact HEAD and separate audit
-- [ ] AC-07.12 · Authorized squash and post-merge closure
+- [x] AC-07.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-07.02 · Trilingual specification and evidence scope
+- [x] AC-07.03 · Exactly nine M05 lessons, 27 localized files
+- [x] AC-07.04 · Controlled lesson structure and navigation validated
+- [x] AC-07.05 · 106 IDs, paths and dependencies preserved; 58 entries planned
+- [x] AC-07.06 · Published commands, code and responses match the fixed cases
+- [x] AC-07.07 · Examples, start and solution folders separate and consistent with the lessons
+- [x] AC-07.08 · Loopback-only practice with fictional data and no real credentials
+- [x] AC-07.09 · Negative tests of the smoke, the parser and publication
+- [x] AC-07.10 · The required checks pass with actual logs
+- [x] AC-07.11 · Codex Review on exact HEAD and separate audit
+- [x] AC-07.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #8 (HEAD `9c985fb`) passed the required checks (run 51153298448, attempt 1), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `97a3e76dd6b559ff79dc476c3ca8c9404e015558` (tree `3d4ca5501de4923d51b854eabcd67a9da99c1051`). Post-merge CI passed (run 51155950368, attempt 1).
