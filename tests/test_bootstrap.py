@@ -130,7 +130,8 @@ class BootstrapTests(unittest.TestCase):
 
     def test_quality_tooling_uses_standard_library_only(self):
         for relative in ("scripts/validate.py", "scripts/validate_curriculum.py",
-                         "tests/test_bootstrap.py", "tests/test_curriculum.py"):
+                         "scripts/m00_smoke.py", "tests/test_bootstrap.py",
+                         "tests/test_curriculum.py", "tests/test_m00_lessons.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):

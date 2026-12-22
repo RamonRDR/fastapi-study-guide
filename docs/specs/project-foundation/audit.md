@@ -2,7 +2,7 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
-Current state: Sprint 01D candidate; 01B and 01C are closed, nothing about 01D is a final acceptance.
+Current state: Sprint 01 closed; only AC-01.03 stays open until the release.
 
 Baseline verified 2026-12-21 through the GitHub API: public repository, MIT license, default branch `main`. The root commit `dc78d8d` was created by GitHub with the repository (README only, signature valid) and noreply authorship. At the maintainer's request on 2026-12-21, the creation files that the root commit lacked (MIT `LICENSE` and the GitHub Python `.gitignore` template) were pushed directly to `main` as `c0a1807`, before any ruleset existed, with noreply authorship and no signature. Description, website and six initial topics (fastapi, learning-hub, multilingual, open-source, python, study-guide) were set by the maintainer and read back. Settings: squash merge only, automatic deletion of head branches on, auto-merge off. The maintainer created the active ruleset `main protection` (30138579) before the bootstrap: default branch target, empty bypass list, deletion and force push blocked, pull request required with zero approvals and resolved review threads, squash as the only merge method, linear history, and a required status checks rule with an empty check list and non-strict policy until the real names exist; 01C adds the checks and turns the strict policy on. Zero pull requests, workflow runs, tags or releases before the bootstrap. No release, tag, consumer activation or cross-repository change is authorized.
 
@@ -24,3 +24,7 @@ On 2026-12-21 the maintainer rewrote the three commits of `main` with a force pu
 ## Sprint 01D candidate
 
 Adds the planned manifest (13 modules, 106 entries, zero published), the schema and the stdlib validator with 27 negative fixtures, the trilingual preliminary contracts, and the Inventory Service 0.1.0 skeleton: read-only routes over a fictional dataset, served by uvicorn on `127.0.0.1` and checked by eight fixed contract cases with `urllib`. The new steps run inside the existing jobs, so the required check names do not change, and no dependency was added. CI, Codex Review, the pre-merge audit and post-merge evidence remain pending.
+
+## Sprint 01D closure
+
+PR #2 (HEAD `fe35d71`) passed the six required checks (run 50881440258), Codex Review on its exact HEAD without findings and the separate pre-merge audit. After explicit authorization it was squashed as `5f7b0094a6e830ee2f81f2d3b05fadbe34535a64` (tree `ae549519fc1a7ff4f1dca3c9d7f0bb01322f2d2c`, identical to the HEAD tree, single parent, verified signature). Post-merge CI on `main` passed (run 50886654595), the head branch was deleted and the ruleset was read back unchanged.

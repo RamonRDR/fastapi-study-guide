@@ -2,7 +2,7 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
-Estado actual: candidato del Sprint 01D; el 01B y el 01C están cerrados, y nada sobre el 01D es una aceptación final.
+Estado actual: Sprint 01 cerrado; solo el AC-01.03 sigue abierto hasta la release.
 
 Línea base verificada el 2026-12-21 mediante la API de GitHub: repositorio público, licencia MIT, rama predeterminada `main`. El commit raíz `dc78d8d` lo creó GitHub junto con el repositorio (solo el README, firma válida), con autoría noreply. A pedido del mantenedor, el 2026-12-21, los archivos de creación que faltaban en el commit raíz (el `LICENSE` MIT y la plantilla `.gitignore` de Python de GitHub) se enviaron directamente a `main` como `c0a1807`, antes de que existiera cualquier ruleset, con autoría noreply y sin firma. La descripción, el sitio y los seis topics iniciales (fastapi, learning-hub, multilingual, open-source, python, study-guide) los definió el mantenedor y se releyeron. Configuración: solo squash merge, borrado automático de ramas activado, auto-merge desactivado. El mantenedor creó el ruleset activo `main protection` (30138579) antes del bootstrap: objetivo en la rama predeterminada, lista de bypass vacía, eliminación y force push bloqueados, PR obligatorio con cero aprobaciones e hilos de revisión resueltos, squash como único método de merge, historial lineal y una regla de status checks obligatorios con lista vacía y política no estricta hasta que existan los nombres reales; el 01C añade los checks y activa la política estricta. Cero PRs, ejecuciones de workflow, tags o releases antes del bootstrap. No se autoriza ninguna release, tag, activación de consumidor ni cambio entre repositorios.
 
@@ -24,3 +24,7 @@ El 2026-12-21, el mantenedor reescribió los tres commits de `main` con un force
 ## Candidato del Sprint 01D
 
 Añade el manifiesto planificado (13 módulos, 106 entradas, ninguna publicada), el schema y el validador solo con la biblioteca estándar con 27 fixtures negativas, los contratos preliminares en los tres idiomas y el esqueleto del Inventory Service 0.1.0: rutas de solo lectura sobre un conjunto de datos ficticio, servidas por uvicorn en `127.0.0.1` y comprobadas por ocho casos fijos de contrato con `urllib`. Los pasos nuevos se ejecutan dentro de los jobs existentes, así que los nombres de los checks obligatorios no cambian, y no se añadió ninguna dependencia. El CI, el Codex Review, la auditoría previa al merge y las evidencias posteriores al merge siguen pendientes.
+
+## Cierre del Sprint 01D
+
+El PR #2 (HEAD `fe35d71`) pasó los seis checks obligatorios (run 50881440258), el Codex Review del HEAD exacto sin hallazgos y la auditoría previa al merge separada. Tras la autorización explícita, se fusionó por squash como `5f7b0094a6e830ee2f81f2d3b05fadbe34535a64` (tree `ae549519fc1a7ff4f1dca3c9d7f0bb01322f2d2c`, idéntico al del HEAD, un único parent, firma verificada). El CI posterior al merge en `main` pasó (run 50886654595), la rama se eliminó y el ruleset se releyó sin cambios.

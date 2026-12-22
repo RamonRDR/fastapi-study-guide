@@ -2,7 +2,7 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
-Estado atual: candidato da Sprint 01D; a 01B e a 01C estão encerradas, e nada sobre a 01D é aceite final.
+Estado atual: Sprint 01 encerrada; só o AC-01.03 continua aberto até a release.
 
 Baseline verificada em 2026-12-21 pela API do GitHub: repositório público, licença MIT, branch padrão `main`. O commit raiz `dc78d8d` foi criado pelo GitHub junto com o repositório (só o README, assinatura válida), com autoria noreply. A pedido do mantenedor, em 2026-12-21, os arquivos de criação que faltavam no commit raiz (o `LICENSE` MIT e o modelo `.gitignore` Python do GitHub) foram enviados direto para a `main` como `c0a1807`, antes de existir qualquer ruleset, com autoria noreply e sem assinatura. A descrição, o site e os seis topics iniciais (fastapi, learning-hub, multilingual, open-source, python, study-guide) foram definidos pelo mantenedor e lidos de volta. Configurações: só squash merge, exclusão automática de branches ligada, auto-merge desligado. O mantenedor criou o ruleset ativo `main protection` (30138579) antes do bootstrap: alvo na branch padrão, lista de bypass vazia, exclusão e force push bloqueados, PR obrigatório com zero aprovações e threads de revisão resolvidas, squash como único método de merge, histórico linear e uma regra de status checks obrigatórios com lista vazia e política não estrita até os nomes reais existirem; a 01C adiciona os checks e liga a política estrita. Zero PRs, execuções de workflow, tags ou releases antes do bootstrap. Nenhuma release, tag, ativação de consumidor ou alteração entre repositórios está autorizada.
 
@@ -24,3 +24,7 @@ Em 2026-12-21, o mantenedor reescreveu os três commits da `main` com um force p
 ## Candidato da Sprint 01D
 
 Adiciona o manifesto planejado (13 módulos, 106 entradas, nenhuma publicada), o schema e o validador só com a biblioteca padrão com 27 fixtures negativas, os contratos preliminares nos três idiomas e o esqueleto do Inventory Service 0.1.0: rotas só de leitura sobre um conjunto de dados fictício, servidas pelo uvicorn em `127.0.0.1` e conferidas por oito casos fixos de contrato com o `urllib`. Os passos novos rodam dentro dos jobs existentes, então os nomes dos checks obrigatórios não mudam, e nenhuma dependência foi adicionada. O CI, o Codex Review, a auditoria pré-merge e as evidências pós-merge continuam pendentes.
+
+## Encerramento da Sprint 01D
+
+O PR #2 (HEAD `fe35d71`) passou nos seis checks obrigatórios (run 50881440258), no Codex Review do HEAD exato sem achados e na auditoria pré-merge separada. Depois da autorização explícita, foi mergeado por squash como `5f7b0094a6e830ee2f81f2d3b05fadbe34535a64` (tree `ae549519fc1a7ff4f1dca3c9d7f0bb01322f2d2c`, idêntica à do HEAD, um único parent, assinatura verificada). O CI pós-merge na `main` passou (run 50886654595), a branch foi apagada e o ruleset foi lido de volta sem mudanças.

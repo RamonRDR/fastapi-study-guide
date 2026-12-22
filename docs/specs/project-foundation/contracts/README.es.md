@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Estado: 0.1.0, propuesto en el Sprint 01D y aceptado solo después de su squash autorizado. No hay ninguna integración activa.
+Estado: 0.1.0, aceptado con el squash autorizado del Sprint 01D. No hay ninguna integración activa.
 
 ## 1. Manifiesto del currículo
 

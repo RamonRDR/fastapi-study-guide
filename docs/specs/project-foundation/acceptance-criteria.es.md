@@ -2,7 +2,7 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 01: 01A–01C cerrados, 01D en curso. Los ítems marcados tienen evidencia registrada; el resto está pendiente. No confundir un archivo o un CI en verde con la aceptación final. El AC-01.03 sigue abierto: la descripción, el sitio y los seis topics iniciales están definidos, y el conjunto institucional completo de topics se aplica antes de la release, cuando exista el contenido.
+Sprint 01: 01A–01D cerrados; solo el AC-01.03 sigue abierto. Los ítems marcados tienen evidencia registrada; el resto está pendiente. No confundir un archivo o un CI en verde con la aceptación final. El AC-01.03 sigue abierto: la descripción, el sitio y los seis topics iniciales están definidos, y el conjunto institucional completo de topics se aplica antes de la release, cuando exista el contenido.
 
 - [x] AC-01.01 · Repositorio público y slug correcto
 - [x] AC-01.02 · Licencia MIT y rama main
@@ -23,8 +23,8 @@ Sprint 01: 01A–01C cerrados, 01D en curso. Los ítems marcados tienen evidenci
 - [x] AC-01.17 · Ruleset y checks estrictos verificados
 - [x] AC-01.18 · Solo squash y demás protecciones
 - [x] AC-01.19 · Gates posteriores al merge aprobados
-- [ ] AC-01.20 · Manifiesto con 13 módulos y 106 entradas planificadas
-- [ ] AC-01.21 · IDs, objetivos y requisitos previos del currículo
-- [ ] AC-01.22 · Perfil Standard e inventario objetivo
-- [ ] AC-01.23 · Contratos preliminares, Inventory Service y límites de ejecución
-- [ ] AC-01.24 · Auditoría final y cierre autorizado
+- [x] AC-01.20 · Manifiesto con 13 módulos y 106 entradas planificadas
+- [x] AC-01.21 · IDs, objetivos y requisitos previos del currículo
+- [x] AC-01.22 · Perfil Standard e inventario objetivo
+- [x] AC-01.23 · Contratos preliminares, Inventory Service y límites de ejecución
+- [x] AC-01.24 · Auditoría final y cierre autorizado

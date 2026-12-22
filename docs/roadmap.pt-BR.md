@@ -3,8 +3,8 @@
 [English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
 
 - 00 · Discovery & Planning: aprovada
-- 01 · Fundação e governança do projeto: em andamento
-- 02 · Primeiros passos e ambiente: planejada
+- 01 · Fundação e governança do projeto: concluída
+- 02 · Primeiros passos e ambiente: em andamento ([especificação](specs/getting-started/README.pt-BR.md))
 - 03 · Path operations e roteamento: planejada
 - 04 · Modelos Pydantic e validação: planejada
 - 05 · Dependências e estrutura da aplicação: planejada

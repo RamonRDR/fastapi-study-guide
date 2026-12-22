@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.1.0, proposto na Sprint 01D e aceito só depois do squash autorizado. Nenhuma integração está ativa.
+Status: 0.1.0, aceito com o squash autorizado da Sprint 01D. Nenhuma integração está ativa.
 
 ## 1. Manifesto do currículo
 
