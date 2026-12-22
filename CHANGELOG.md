@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Sprint 18 candidate: final review of the curriculum in three languages, with four corrections in the lessons (one of them about CORS with credentials), and a read-only check of languages, addresses and unfinished text in CI; no new dependency.
+- Sprint 17 merged (`7799a14`).
 - Sprint 17 candidate: Learning Hub integration contract 1.0.0, revision lock schema, a read-only consumer that checks a pinned commit without running it, and local rollback tests; no change in the curriculum and no new dependency.
 - Sprint 16 merged (`211588b`).
 - Sprint 16 candidate: three mock interviews of 30, 45 and 60 minutes with schedules, code reviews and rubrics, in three languages; the 106 planned entries are published; no new dependency.

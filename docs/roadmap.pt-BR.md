@@ -19,7 +19,7 @@
 - 14 · Quizzes e desafios: concluída ([especificação](specs/quizzes-and-challenges/README.pt-BR.md))
 - 15 · Entrevistas técnicas: concluída ([especificação](specs/technical-questions/README.pt-BR.md))
 - 16 · Simulados de entrevista: concluída ([especificação](specs/mock-interviews/README.pt-BR.md))
-- 17 · Fundação do Learning Hub: em andamento ([especificação](specs/learning-hub-foundation/README.pt-BR.md))
+- 17 · Fundação do Learning Hub: concluída ([especificação](specs/learning-hub-foundation/README.pt-BR.md))
 - 18 · QA final do currículo: em andamento ([especificação](specs/curriculum-qa/README.pt-BR.md))
 - 19 · Identidade visual: planejada
 - 20 · README e apresentação do repositório: planejada

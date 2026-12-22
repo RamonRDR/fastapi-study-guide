@@ -19,7 +19,7 @@
 - 14 · Quizzes & Challenges: completed ([spec](specs/quizzes-and-challenges/README.md))
 - 15 · Technical Interviews: completed ([spec](specs/technical-questions/README.md))
 - 16 · Mock Interviews: completed ([spec](specs/mock-interviews/README.md))
-- 17 · Learning Hub Foundation: in progress ([spec](specs/learning-hub-foundation/README.md))
+- 17 · Learning Hub Foundation: completed ([spec](specs/learning-hub-foundation/README.md))
 - 18 · Curriculum Final QA: in progress ([spec](specs/curriculum-qa/README.md))
 - 19 · Visual Identity: planned
 - 20 · README & Repository Presentation: planned

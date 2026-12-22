@@ -5,6 +5,7 @@
 ## Não lançado
 
 - Candidato da Sprint 18: revisão final do currículo nos três idiomas, com quatro correções nas lições (uma delas sobre CORS com credenciais), e uma verificação somente leitura de idiomas, endereços e texto inacabado no CI; nenhuma dependência nova.
+- Sprint 17 mergeada (`7799a14`).
 - Candidato da Sprint 17: contrato de integração com o Learning Hub 1.0.0, schema do lock de revisão, um consumidor somente leitura que confere um commit fixado sem executá-lo, e testes locais de rollback; nenhuma mudança no currículo e nenhuma dependência nova.
 - Sprint 16 mergeada (`211588b`).
 - Candidato da Sprint 16: três entrevistas simuladas de 30, 45 e 60 minutos com cronogramas, revisões de código e rubricas, em três idiomas; as 106 entradas planejadas estão publicadas; nenhuma dependência nova.
