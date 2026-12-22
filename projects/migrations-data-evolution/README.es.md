@@ -19,8 +19,8 @@ Cada producto guarda el nombre de su proveedor como texto, así que el mismo pro
 Trabaja en la carpeta `projects/migrations-data-evolution/start`. El archivo `test_project.py` es fijo: no lo cambies.
 
 1. Lee `start/models.py` y la migración 0001. No cambies esa migración: ya se ejecutó.
-2. Escribe la migración 0002, que expande: crea `supplier` con nombre único, añade el `supplier_id` opcional en `product` y rellena los dos a partir de `supplier_name`. Quita los espacios alrededor de los nombres y deja los nombres vacíos sin proveedor.
-3. Escribe la migración 0003, que contrae: copia las filas que la versión anterior del servicio escribió mientras tanto y después elimina `supplier_name`.
+2. Escribe la migración 0002, que expande: crea `supplier` con nombre único, añade el `supplier_id` opcional en `product` y rellena los dos a partir de `supplier_name`. Quita los espacios alrededor de los nombres y deja los nombres vacíos sin proveedor. Mientras existen las dos columnas, el texto es la fuente de la verdad: la versión nueva del servicio escribe las dos.
+3. Escribe la migración 0003, que contrae: enlaza de nuevo cada producto a partir del texto, porque la versión anterior del servicio puede haber creado y cambiado filas mientras tanto, y después elimina `supplier_name`.
 4. Escribe el downgrade de las dos, que devuelve el texto.
 5. Actualiza los modelos, para que Alembic no encuentre diferencias entre ellos y las migraciones.
 
@@ -29,7 +29,7 @@ Trabaja en la carpeta `projects/migrations-data-evolution/start`. El archivo `te
 Antes del trabajo, las pruebas fijas terminan con este resumen:
 
 ```text
-6 failed
+8 failed
 ```
 
 Todas las pruebas fallan al principio, porque la revisión 0002 no existe y faltan las tablas nuevas.
@@ -37,7 +37,7 @@ Todas las pruebas fallan al principio, porque la revisión 0002 no existe y falt
 Cuando el proyecto esté listo, todas pasan. La solución de referencia termina con este resumen:
 
 ```text
-6 passed
+8 passed
 ```
 
 ## Validación

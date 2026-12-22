@@ -19,8 +19,8 @@ Each product keeps the name of its supplier as text, so the same supplier appear
 Work in the folder `projects/migrations-data-evolution/start`. The file `test_project.py` is fixed: do not change it.
 
 1. Read `start/models.py` and the migration 0001. Do not change that migration: it already ran.
-2. Write the migration 0002, which expands: create `supplier` with a unique name, add the optional `supplier_id` to `product` and fill both from `supplier_name`. Remove the spaces around the names, and leave empty names without a supplier.
-3. Write the migration 0003, which contracts: copy the rows that the previous version of the service wrote in the meantime, then remove `supplier_name`.
+2. Write the migration 0002, which expands: create `supplier` with a unique name, add the optional `supplier_id` to `product` and fill both from `supplier_name`. Remove the spaces around the names, and leave empty names without a supplier. While both columns exist, the text is the source of truth: the new version of the service writes both.
+3. Write the migration 0003, which contracts: link every product again from the text, because the previous version of the service may have created and changed rows in the meantime, then remove `supplier_name`.
 4. Write the downgrade of both, which gives the text back.
 5. Update the models, so that Alembic finds no difference between them and the migrations.
 
@@ -29,7 +29,7 @@ Work in the folder `projects/migrations-data-evolution/start`. The file `test_pr
 Before the work, the fixed tests end with this summary:
 
 ```text
-6 failed
+8 failed
 ```
 
 All the tests fail at the start, because the revision 0002 does not exist and the new tables are missing.
@@ -37,7 +37,7 @@ All the tests fail at the start, because the revision 0002 does not exist and th
 When the project is ready, all of them pass. The reference solution ends with this summary:
 
 ```text
-6 passed
+8 passed
 ```
 
 ## Validation

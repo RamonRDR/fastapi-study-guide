@@ -5,7 +5,8 @@ from alembic import op
 revision = "0003"
 down_revision = "0002"
 
-# The same statements of 0002: the previous version of the service may have written rows after it.
+# Until this migration, supplier_name is the source of truth. The previous version of the service writes only the
+# text, so every product is linked again: new rows, changed suppliers and suppliers that were removed.
 CREATE_SUPPLIERS = """
 INSERT INTO supplier (name)
 SELECT DISTINCT TRIM(supplier_name) FROM product
@@ -13,7 +14,6 @@ WHERE TRIM(supplier_name) <> '' AND TRIM(supplier_name) NOT IN (SELECT name FROM
 """
 LINK_PRODUCTS = """
 UPDATE product SET supplier_id = (SELECT id FROM supplier WHERE supplier.name = TRIM(product.supplier_name))
-WHERE supplier_id IS NULL
 """
 
 

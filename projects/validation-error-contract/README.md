@@ -24,7 +24,7 @@ Work in the folder `projects/validation-error-contract/start`. The file `test_pr
 4. Use the codes `invalid_data`, `product_not_found`, `duplicate_sku` and `unexpected_error`. For the errors of the framework, use the name of the status, such as `method_not_allowed`.
 5. In invalid data, `errors` lists the `field`, such as `body.sku`, and the `code` given by Pydantic. Never repeat the refused value.
 6. Keep the route `/reports/stock-value` as it is. It fails on purpose, and the client must not see why.
-7. Document the errors of each route in OpenAPI with one model.
+7. Document the errors of each route in OpenAPI with one model and the media type `application/problem+json`.
 
 ## Expected results
 

@@ -31,6 +31,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Nothing to copy back: in this revision, every version of the service still writes supplier_name.
     with op.batch_alter_table("product") as table:
         table.drop_constraint("fk_product_supplier", type_="foreignkey")
         table.drop_column("supplier_id")

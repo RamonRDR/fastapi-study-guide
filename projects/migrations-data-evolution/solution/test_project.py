@@ -43,6 +43,13 @@ class Database:
                                    {"sku": sku, "name": name, "supplier": supplier})
         engine.dispose()
 
+    def change_old(self, sku, supplier):
+        engine = create_engine(self.url)
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE product SET supplier_name = :supplier WHERE sku = :sku"),
+                               {"sku": sku, "supplier": supplier})
+        engine.dispose()
+
     def columns(self, table):
         engine = create_engine(self.url)
         try:
@@ -82,6 +89,25 @@ def test_rows_written_between_the_migrations_are_not_lost(database):
     database.alembic("upgrade", "head")
     rows = dict(database.query(SUPPLIERS))
     assert (rows["DSK-001"], rows["DSK-002"]) == ("Fictional Desks", "Fictional Lights")
+
+
+def test_changes_made_between_the_migrations_are_not_lost(database):
+    database.alembic("upgrade", "0002")
+    database.change_old("CBL-001", "Fictional Desks")
+    database.change_old("LMP-001", None)
+    database.change_old("MSE-001", "Fictional Lights")
+    database.alembic("upgrade", "head")
+    rows = dict(database.query(SUPPLIERS))
+    assert (rows["CBL-001"], rows["LMP-001"], rows["MSE-001"]) == ("Fictional Desks", None, "Fictional Lights")
+
+
+def test_downgrade_from_0002_keeps_the_text(database):
+    database.alembic("upgrade", "0002")
+    database.change_old("CBL-001", "Fictional Desks")
+    database.alembic("downgrade", "0001")
+    assert database.columns("product") == {"sku", "name", "supplier_name"}
+    names = dict(database.query("SELECT sku, supplier_name FROM product"))
+    assert (names["CBL-001"], names["LMP-001"]) == ("Fictional Desks", "Fictional Lights")
 
 
 def test_downgrade_gives_the_text_back(database):

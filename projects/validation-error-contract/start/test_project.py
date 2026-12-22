@@ -68,6 +68,11 @@ def test_unexpected_error_hides_the_details(client):
 
 def test_errors_are_documented(client):
     paths = client.get("/openapi.json").json()["paths"]
-    assert {"404", "422", "500"} <= set(paths["/products/{sku}"]["get"]["responses"])
-    schema = paths["/products"]["post"]["responses"]["409"]["content"]["application/json"]["schema"]
-    assert schema == paths["/products"]["post"]["responses"]["422"]["content"]["application/json"]["schema"]
+    read, create = paths["/products/{sku}"]["get"]["responses"], paths["/products"]["post"]["responses"]
+    assert {"404", "422", "500"} <= set(read)
+    assert {"409", "422", "500"} <= set(create)
+    errors = [response["content"] for responses in (read, create)
+              for status, response in responses.items() if int(status) >= 400]
+    # One model, with the media type that the client really receives.
+    assert all(set(content) == {"application/problem+json"} for content in errors)
+    assert len({content["application/problem+json"]["schema"]["$ref"] for content in errors}) == 1

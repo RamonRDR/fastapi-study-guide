@@ -24,7 +24,7 @@ Trabalhe na pasta `projects/validation-error-contract/start`. O arquivo `test_pr
 4. Use os códigos `invalid_data`, `product_not_found`, `duplicate_sku` e `unexpected_error`. Nos erros do framework, use o nome do status, como `method_not_allowed`.
 5. Em dados inválidos, `errors` lista o `field`, como `body.sku`, e o `code` dado pelo Pydantic. Nunca repita o valor recusado.
 6. Mantenha a rota `/reports/stock-value` como está. Ela falha de propósito, e o cliente não pode ver o motivo.
-7. Documente os erros de cada rota no OpenAPI com um só modelo.
+7. Documente os erros de cada rota no OpenAPI com um só modelo e o media type `application/problem+json`.
 
 ## Resultados esperados
 

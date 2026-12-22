@@ -57,6 +57,22 @@ class DuplicateSku(InventoryError):
     status, code, detail = 409, "duplicate_sku", "This SKU already exists."
 
 
+default_openapi = app.openapi
+
+
+def openapi_with_problems() -> dict:
+    # FastAPI documents every model as application/json, but the errors use another media type.
+    document = default_openapi()
+    for operation in (operation for methods in document["paths"].values() for operation in methods.values()):
+        for status, response in operation["responses"].items():
+            if int(status) >= 400 and "application/json" in response["content"]:
+                response["content"]["application/problem+json"] = response["content"].pop("application/json")
+    return document
+
+
+app.openapi = openapi_with_problems
+
+
 def problem(status: int, code: str, detail: str, errors=(), headers=None) -> ProblemResponse:
     title = "Unprocessable Content" if status == 422 else HTTPStatus(status).phrase
     body = Problem(title=title, status=status, detail=detail, code=code, errors=list(errors))
