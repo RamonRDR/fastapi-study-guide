@@ -16,15 +16,19 @@ Se probaron 22 mutaciones, cada una desactiva una comprobación: una prueba dete
 
 ## Criterios de aceptación
 
-- [ ] AC-17.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-17.02 · Especificación trilingüe y contrato de integración 1.0.0
-- [ ] AC-17.03 · Schema del lock 1.0.0 con formato estricto, versiones exactas y ocho archivos fijados
-- [ ] AC-17.04 · Lock de referencia con el commit aprobado después del Sprint 16, no activo y sin apuntar a sí mismo
-- [ ] AC-17.05 · Solo herramientas de confianza; el contenido del snapshot nunca se descarga como copia de trabajo, se importa ni se ejecuta
-- [ ] AC-17.06 · Objetos de Git por ID completo, sin objetos de reemplazo, búsqueda tardía ni red
-- [ ] AC-17.07 · Solo archivos regulares en rutas seguras, con límites de archivos, bytes, tamaño y tiempo
-- [ ] AC-17.08 · Carpeta temporal privada y desechable, inventario exacto y repositorio sin cambios
-- [ ] AC-17.09 · Comprobaciones de currículo, referencia, evaluación y entrevistas en los bytes copiados
-- [ ] AC-17.10 · Caso real positivo, casos negativos y rollback local
-- [ ] AC-17.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-17.12 · Squash autorizado y cierre posterior al merge, sin cambios en el registro, en otra guía, en el sitio ni en una release
+- [x] AC-17.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-17.02 · Especificación trilingüe y contrato de integración 1.0.0
+- [x] AC-17.03 · Schema del lock 1.0.0 con formato estricto, versiones exactas y ocho archivos fijados
+- [x] AC-17.04 · Lock de referencia con el commit aprobado después del Sprint 16, no activo y sin apuntar a sí mismo
+- [x] AC-17.05 · Solo herramientas de confianza; el contenido del snapshot nunca se descarga como copia de trabajo, se importa ni se ejecuta
+- [x] AC-17.06 · Objetos de Git por ID completo, sin objetos de reemplazo, búsqueda tardía ni red
+- [x] AC-17.07 · Solo archivos regulares en rutas seguras, con límites de archivos, bytes, tamaño y tiempo
+- [x] AC-17.08 · Carpeta temporal privada y desechable, inventario exacto y repositorio sin cambios
+- [x] AC-17.09 · Comprobaciones de currículo, referencia, evaluación y entrevistas en los bytes copiados
+- [x] AC-17.10 · Caso real positivo, casos negativos y rollback local
+- [x] AC-17.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-17.12 · Squash autorizado y cierre posterior al merge, sin cambios en el registro, en otra guía, en el sitio ni en una release
+
+## Cierre
+
+El PR #19 (HEAD `4ca4ff8`) pasó los checks obligatorios (run 51195323514, intento 1), el Codex Review del HEAD exacto tras tres hallazgos resueltos y la auditoría separada. Se fusionó por squash con autorización explícita como `7799a14ce2938ba2375b1a54e23d80ab825072f5` (tree `10b036190dae7a4f810b1aa0652808c5114972df`). El CI posterior al merge pasó (run 51197246081, intento 1).
