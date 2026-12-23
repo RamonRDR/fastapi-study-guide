@@ -27,6 +27,7 @@
   <a href="README.md" title="Current guide"><img src="docs/assets/learning-hub/study-fastapi-en.svg" alt="Study FastAPI (Current guide)" width="207" height="34" /></a>
   <br/><sub>Current guide: FastAPI</sub>
 </p>
+<p align="center"><a href="docs/specs/learning-hub-foundation/related-guides.md">Related learning topics: FastAPI, Python, Git, SQL, Terminal and HTTP &amp; API</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Created and maintained by Ramon Rodriguez</sub></p>

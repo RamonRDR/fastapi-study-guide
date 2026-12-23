@@ -57,6 +57,7 @@ LABELS = {
                   "inside cyan code braces and hexagon, with an open book. Study. Understand. Practice.",
         "choose": "Choose your language", "available": "Available in 3 languages",
         "explore": "Explore Learning Hub", "study": "Study", "current": "Current guide",
+        "related": "Related learning topics: FastAPI, Python, Git, SQL, Terminal and HTTP &amp; API",
         "creator": "Created and maintained by Ramon Rodriguez",
         "groups": ("Technology &amp; Continuous Integration", "Tools &amp; Dependencies", "Testing &amp; Execution",
                    "Documentation &amp; Repository Integrity", "Engineering &amp; Development"),
@@ -76,6 +77,7 @@ LABELS = {
                   "dentro de chaves de código e hexágono ciano, com um livro aberto. Estude. Entenda. Pratique.",
         "choose": "Escolha seu idioma", "available": "Disponível em 3 idiomas",
         "explore": "Explore o Learning Hub", "study": "Estude", "current": "Guia atual",
+        "related": "Temas de estudo relacionados: FastAPI, Python, Git, SQL, Terminal e HTTP &amp; API",
         "creator": "Criado e mantido por Ramon Rodriguez",
         "groups": ("Tecnologia e integração contínua", "Ferramentas e dependências", "Testes e execução",
                    "Documentação e integridade do repositório", "Engenharia e desenvolvimento"),
@@ -95,6 +97,7 @@ LABELS = {
                   "dentro de llaves de código y hexágono cian, con un libro abierto. Estudia. Comprende. Practica.",
         "choose": "Elige tu idioma", "available": "Disponible en 3 idiomas",
         "explore": "Explora Learning Hub", "study": "Estudia", "current": "Guía actual",
+        "related": "Temas de estudio relacionados: FastAPI, Python, Git, SQL, Terminal y HTTP &amp; API",
         "creator": "Creado y mantenido por Ramon Rodriguez",
         "groups": ("Tecnología e integración continua", "Herramientas y dependencias", "Pruebas y ejecución",
                    "Documentación e integridad del repositorio", "Ingeniería y desarrollo"),
@@ -242,6 +245,8 @@ def header(locale):
         '<p align="center">' + link(hub_link, image(
             relative(locale, f"{assets}badge-{locale.lower()}.svg"), text["explore"], BADGE_SIZE)) + "</p>",
         '<p align="center">', *guides, "</p>",
+        '<p align="center">' + link(relative(
+            locale, f"docs/specs/learning-hub-foundation/related-guides{SUFFIX[locale]}.md"), text["related"]) + "</p>",
         "<!-- learning-hub:end -->", "",
         f'<p align="center"><sub>{text["creator"]}</sub></p>',
         '<p align="center">', *creators, "</p>", "",

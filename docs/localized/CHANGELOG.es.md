@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
+## No publicado
+
+- Integración con el Learning Hub: la guía está registrada en el Learning Hub, y las otras guías y el perfil del mantenedor tienen enlaces a ella. El README tiene un enlace a un nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md), que relaciona sus temas con las otras cinco guías. Las lecciones, los catálogos, la etiqueta y la release no cambian.
+
 ## 1.0.0
 
 [Notas de la release](../releases/v1.0.0.es.md)

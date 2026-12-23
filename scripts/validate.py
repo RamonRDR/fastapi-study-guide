@@ -50,6 +50,7 @@ def required_groups():
          "docs/specs/mock-interviews/README",
          "docs/specs/learning-hub-foundation/README",
          "docs/specs/learning-hub-foundation/integration-contract",
+         "docs/specs/learning-hub-foundation/related-guides",
          "docs/specs/curriculum-qa/README",
          "docs/specs/visual-identity/README",
          "docs/assets/learning-hub/README",
