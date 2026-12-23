@@ -5,7 +5,7 @@ import unittest
 
 from scripts import presentation
 
-NOTES = {locale: f"docs/releases/v1.0.0{suffix}.md" for locale, suffix in presentation.SUFFIX.items()}
+NOTES = {locale: f"docs/releases/v1.1.0{suffix}.md" for locale, suffix in presentation.SUFFIX.items()}
 ROW = re.compile(r"(?m)^\| [^|]+ \| (\d+) \|$")
 
 

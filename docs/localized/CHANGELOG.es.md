@@ -2,11 +2,13 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## No publicado
+## 1.1.0
 
-- Simulacros de entrevista: cada parte de los tres simulacros que el banco de preguntas no responde ahora tiene una respuesta de ejemplo, en los tres idiomas, en la sección para quien entrevista. Las tareas, el código, los criterios, los tiempos, la tag y la release no cambian.
-- CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0010](../adr/0010-platform-compatibility.es.md)). macOS ya no se verifica. Las lecciones, las tags y las releases no cambian.
-- Integración con el Learning Hub: la guía está registrada en el Learning Hub, y las otras guías y el perfil del mantenedor tienen enlaces a ella. El README tiene un enlace a un nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md), que relaciona sus temas con las otras cinco guías. Las lecciones, los catálogos, la etiqueta y la release no cambian.
+[Notas de la release](../releases/v1.1.0.es.md)
+
+- Simulacros de entrevista: cada parte de los tres simulacros que el banco de preguntas no responde ahora tiene una respuesta de ejemplo, en los tres idiomas, en la sección para quien entrevista. Las tareas, el código, los criterios y los tiempos no cambian.
+- CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0010](../adr/0010-platform-compatibility.es.md)). macOS ya no se verifica. Las lecciones no cambian.
+- Integración con el Learning Hub: la guía está registrada en el Learning Hub, y las otras guías y el perfil del mantenedor tienen enlaces a ella. El README tiene un enlace a un nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md), que relaciona sus temas con las otras cinco guías. Las lecciones y los catálogos no cambian.
 
 ## 1.0.0
 

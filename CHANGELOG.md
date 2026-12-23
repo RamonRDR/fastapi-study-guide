@@ -2,11 +2,13 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.1.0
 
-- Mock interviews: each part of the three mocks that the question bank does not answer now has a sample answer, in three languages, in the section for the interviewer. Tasks, code, criteria, times, the tag and the release are unchanged.
-- CI: runs only on Ubuntu and Windows. The macOS job and the weekly run were removed, because GitHub often had no macOS runner available ([ADR-0010](docs/adr/0010-platform-compatibility.md)). macOS is no longer verified. Lessons, tags and releases are unchanged.
-- Learning Hub integration: the guide is registered in the Learning Hub, and the other guides and the maintainer's profile link to it. The README has a link to a new [related guides register](docs/specs/learning-hub-foundation/related-guides.md), which maps its topics to the other five guides. Lessons, catalogs, the tag and the release are unchanged.
+[Release notes](docs/releases/v1.1.0.md)
+
+- Mock interviews: each part of the three mocks that the question bank does not answer now has a sample answer, in three languages, in the section for the interviewer. Tasks, code, criteria and times are unchanged.
+- CI: runs only on Ubuntu and Windows. The macOS job and the weekly run were removed, because GitHub often had no macOS runner available ([ADR-0010](docs/adr/0010-platform-compatibility.md)). macOS is no longer verified. Lessons are unchanged.
+- Learning Hub integration: the guide is registered in the Learning Hub, and the other guides and the maintainer's profile link to it. The README has a link to a new [related guides register](docs/specs/learning-hub-foundation/related-guides.md), which maps its topics to the other five guides. Lessons and catalogs are unchanged.
 
 ## 1.0.0
 
