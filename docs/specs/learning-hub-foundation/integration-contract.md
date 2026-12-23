@@ -2,7 +2,7 @@
 
 [English](integration-contract.md) · [Português](integration-contract.pt-BR.md) · [Español](integration-contract.es.md)
 
-Status: contract of the guide side, proposed in Sprint 17 and accepted only after its authorized squash. No integration is active; the registry, the other guides and the website do not change.
+Status: integrated. The Learning Hub registry lists this guide with a lock on v1.0.0 (PR 21 of that repository), and the README links the other guides and the [related guides register](related-guides.md). The website does not change.
 
 ## 1. What the guide gives
 

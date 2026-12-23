@@ -148,6 +148,26 @@ class CurriculumQaTests(unittest.TestCase):
                 self.assertEqual(len(errors), 1)
                 self.assertIn(reason, errors[0])
 
+    def test_register_links_are_narrow(self):
+        base = "https://github.com/RamonRDR/"
+        page = qa.RELATED + ".es.md"
+        good = base + "sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.es.md"
+        self.assertEqual(qa.url_errors(page, good), [])
+        self.assertEqual(qa.url_errors(page, base + "python-study-guide/blob/v2.0.0/functions/05-type-hints/README.es.md"), [])
+        for path, url in (("README.md", good), (qa.RELATED + ".md", good), (page, good.replace(".es.md", ".md")),
+                          (page, good.replace("v1.0.0", "main")), (page, good.replace("v1.0.0", "v2.0.0")),
+                          (page, good.replace("sql-study-guide", "other")), (page, good.replace("RamonRDR", "someone")),
+                          (page, good.replace("modules", "..")), (page, good + "?raw=1")):
+            with self.subTest(path=path, url=url):
+                self.assertEqual(len(qa.url_errors(path, url)), 1)
+        # A different destination in one language is still a difference.
+        def read(path):
+            text = (qa.ROOT / path).read_text(encoding="utf-8")
+            return text.replace("/blob/v2.0.0/", "/blob/v2.0.0/other/", 1) if path == page else text
+        errors, _ = qa.check(read=read)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("URLs differ in es", errors[0])
+
     def test_placeholder_markers_are_case_sensitive(self):
         self.assertTrue(qa.PLACEHOLDER.search("TODO: write this"))
         self.assertTrue(qa.PLACEHOLDER.search("Fill XXX here"))

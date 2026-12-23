@@ -2,7 +2,7 @@
 
 [English](integration-contract.md) · [Português](integration-contract.pt-BR.md) · [Español](integration-contract.es.md)
 
-Status: contrato do lado do guia, proposto na Sprint 17 e aceito só depois do seu squash autorizado. Nenhuma integração está ativa; o registro, os outros guias e o site não mudam.
+Status: integrado. O registry do Learning Hub lista este guia com um lock na v1.0.0 (PR 21 daquele repositório), e o README vincula os outros guias e o [registro de guias relacionados](related-guides.pt-BR.md). O site não muda.
 
 ## 1. O que o guia entrega
 

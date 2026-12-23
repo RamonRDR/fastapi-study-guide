@@ -62,6 +62,13 @@ SQLITE = re.compile(r"sqlite://(?:/[A-Za-z0-9_-]+\.db)?")
 # The only address of the internet that a reader is asked to clone.
 REPOSITORY = "https://github.com/RamonRDR/fastapi-study-guide.git"
 
+# The related guides register is the only document that links other guides, always at a published release.
+RELATED = "docs/specs/learning-hub-foundation/related-guides"
+RELATED_URL = re.compile(
+    r"(https://github\.com/RamonRDR/(?:python-study-guide/blob/v2\.0\.0"
+    r"|(?:git|sql|terminal-cli|http-api|fastapi)-study-guide/blob/v1\.0\.0)"
+    r"/(?:[a-z0-9-]+/)+(?:README|integration-contract))(|\.pt-BR|\.es)\.md")
+
 
 def tracked_markdown(root):
     out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", "*.md"], capture_output=True, check=True)
@@ -152,7 +159,7 @@ def parity_errors(group, texts):
     urls = {}
     for loc in LOCALES:
         approved = allowed_urls(group[loc])
-        urls[loc] = Counter(url for url in urls_in(texts[loc]) if url not in approved)
+        urls[loc] = Counter(related_url(group[loc], url) or url for url in urls_in(texts[loc]) if url not in approved)
     for loc in ("pt-BR", "es"):
         if urls[loc] != urls["en"]:
             changed = sorted((urls[loc] - urls["en"]) + (urls["en"] - urls[loc]))
@@ -171,11 +178,17 @@ def urls_in(text):
     return [raw.rstrip(".,;:'") for raw in URL.findall(text)]
 
 
+def related_url(path, url):
+    """The language-neutral address of a register link in the language of the page, or None."""
+    match = RELATED_URL.fullmatch(url)
+    return match[1] if match and path == RELATED + match[2] + ".md" else None
+
+
 def url_errors(path, text):
     errors = []
     approved = allowed_urls(path)
     for url in urls_in(text):
-        if url in approved or url == REPOSITORY or SQLITE.fullmatch(url):
+        if url in approved or url == REPOSITORY or SQLITE.fullmatch(url) or related_url(path, url):
             continue
         try:
             parts = urlsplit(url)

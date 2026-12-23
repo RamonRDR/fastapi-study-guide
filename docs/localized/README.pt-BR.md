@@ -27,6 +27,7 @@
   <a href="README.pt-BR.md" title="Guia atual"><img src="../assets/learning-hub/study-fastapi-pt-br.svg" alt="Estude FastAPI (Guia atual)" width="207" height="34" /></a>
   <br/><sub>Guia atual: FastAPI</sub>
 </p>
+<p align="center"><a href="../specs/learning-hub-foundation/related-guides.pt-BR.md">Temas de estudo relacionados: FastAPI, Python, Git, SQL, Terminal e HTTP &amp; API</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Criado e mantido por Ramon Rodriguez</sub></p>
