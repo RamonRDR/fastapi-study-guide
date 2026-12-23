@@ -63,8 +63,8 @@
 
 <p align="center"><strong>Pruebas y ejecución</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181"><img alt="Ubuntu 155 PASS" src="https://img.shields.io/badge/Ubuntu-155%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181"><img alt="Windows 155 PASS" src="https://img.shields.io/badge/Windows-155%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Ubuntu 162 PASS" src="https://img.shields.io/badge/Ubuntu-162%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Windows 162 PASS" src="https://img.shields.io/badge/Windows-162%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml"><img alt="macOS weekly run" src="https://img.shields.io/badge/macOS-weekly%20run-334155" /></a>
 </p>
 
@@ -73,9 +73,9 @@
 <p align="center"><strong>Documentación e integridad del repositorio</strong></p>
 <p align="center">
   <a href="../../scripts/curriculum_qa.py"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181"><img alt="Curriculum QA PASS" src="https://img.shields.io/badge/Curriculum%20QA-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181"><img alt="Learning Hub contract PASS" src="https://img.shields.io/badge/Learning%20Hub%20contract-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181"><img alt="Visual assets PASS" src="https://img.shields.io/badge/Visual%20assets-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Curriculum QA PASS" src="https://img.shields.io/badge/Curriculum%20QA-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Learning Hub contract PASS" src="https://img.shields.io/badge/Learning%20Hub%20contract-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Visual assets PASS" src="https://img.shields.io/badge/Visual%20assets-PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -87,7 +87,7 @@
   <a href="../../reference/path-operation-parameters/README.es.md"><img alt="Reference entries 100" src="https://img.shields.io/badge/Reference%20entries-100-BE185D" /></a>
 </p>
 
-<sub>Snapshot de calidad verificado: <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51201905181">GitHub Actions run 51201905181</a> en el árbol 8caa1d6f, main 022fcc1, 22/12/2026 UTC. Los conteos son snapshots, no métricas en vivo. Ubuntu y Windows ejecutan las mismas 155 pruebas, 122 del repositorio y 33 con FastAPI; no sumes los sistemas. macOS se ejecuta una vez por semana y antes de cada release.</sub>
+<sub>Snapshot de calidad verificado: <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530">GitHub Actions run 51204284530</a> en el árbol 88e1dc32, main 38cf858, 23/12/2026 UTC. Los conteos son snapshots, no métricas en vivo. Ubuntu y Windows ejecutan las mismas 162 pruebas, 129 del repositorio y 33 con FastAPI; no sumes los sistemas. macOS se ejecuta una vez por semana y antes de cada release.</sub>
 <!-- technical-badges:end -->
 
 </div>
