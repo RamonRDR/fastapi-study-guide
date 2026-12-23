@@ -36,9 +36,31 @@ class InterviewTests(unittest.TestCase):
             paths = self.known["m12.mock-" + interview.LEVELS[mock["level"]]]["localizedPaths"]
             for locale in interview.LOCALES:
                 shared, private = pages[paths[locale]].split("\n## %s\n" % interview.MOCK_TEXTS[locale]["private"])
-                for text in (text[locale] for part in mock["parts"] for text in part["criteria"]):
+                for text in (text[locale] for part in mock["parts"]
+                             for text in part["criteria"] + part.get("answer", [])):
                     self.assertNotIn(text, shared)
                     self.assertIn(text, private)
+
+    def test_every_other_part_has_a_sample_answer(self):
+        for mock in self.mocks:
+            for part in mock["parts"]:
+                with self.subTest(mock=mock["id"], part=part["kind"]):
+                    self.assertEqual("answer" in part, part["kind"] != "questions")
+                    for locale in interview.LOCALES if "answer" in part else ():
+                        texts = [text[locale] for text in part["answer"]]
+                        self.assertEqual(len(set(texts)), len(texts))
+                    for text in part.get("answer", []):
+                        self.assertEqual(len(set(text.values())), len(interview.LOCALES))
+
+    def test_mocks_without_answers_keep_the_published_page(self):
+        mock = copy.deepcopy(self.mocks[0])
+        for part in mock["parts"]:
+            part.pop("answer", None)
+        interview.check_mocks([mock, *copy.deepcopy(self.mocks[1:])], self.questions)
+        for locale in interview.LOCALES:
+            page = interview.render_mock(mock, locale, self.questions, self.known)
+            self.assertNotIn(interview.ANSWER_NOTES[locale], page)
+            self.assertNotIn(interview.TEXTS[locale]["sample"], page)
 
     def test_invalid_mocks_are_rejected(self):
         cases = {
@@ -51,6 +73,10 @@ class InterviewTests(unittest.TestCase):
             "code without evidence": lambda m: m[0]["parts"][2].pop("check"),
             "part without criteria": lambda m: m[0]["parts"][3].update(criteria=[]),
             "missing locale": lambda m: m[0]["parts"][3]["task"].pop("es"),
+            "empty answer": lambda m: m[0]["parts"][3].update(answer=[]),
+            "answer that is not a list": lambda m: m[0]["parts"][3].update(answer=m[0]["parts"][3]["answer"][0]),
+            "answer without a locale": lambda m: m[0]["parts"][3]["answer"][0].pop("es"),
+            "answer to the questions of the bank": lambda m: m[0]["parts"][1].update(answer=m[0]["parts"][0]["answer"]),
         }
         self.assertTrue(interview.check_mocks(copy.deepcopy(self.mocks), self.questions))
         for name, change in cases.items():

@@ -14,7 +14,7 @@ from scripts.assessment_pages import LEVELS, LOCALES, MANIFEST, ROOT, Page, chec
 
 QUESTIONS = "interviews/questions/bank.json"
 MOCKS = "interviews/mocks/catalog.json"
-QUESTIONS_PER_LEVEL, CRITERIA = 8, 3
+QUESTIONS_PER_LEVEL, CRITERIA, ANSWER_TEXTS = 8, 3, 8
 POINTS = 2
 MINUTES = {"junior": 30, "mid-level": 45, "senior": 60}
 PARTS = ("introduction", "questions", "review", "design", "closing")
@@ -128,6 +128,17 @@ MOCK_TEXTS = {
                    "predice el resultado de una real."},
 }
 
+# Only in the pages when the parts have sample answers, so that the pages of release 1.0.0, which the Learning Hub
+# consumer generates again, stay equal to the published ones.
+ANSWER_NOTES = {
+    "en": "Each sample answer is one good answer, not the only one. Give the points by the criteria, and accept another "
+          "solution with a good reason. The stories and the numbers are examples: the candidate tells their own.",
+    "pt-BR": "Cada resposta de exemplo é uma boa resposta, não a única. Dê os pontos pelos critérios, e aceite outra solução "
+             "com um bom motivo. As histórias e os números são exemplos: a pessoa candidata conta os seus.",
+    "es": "Cada respuesta de ejemplo es una buena respuesta, no la única. Da los puntos por los criterios, y acepta otra "
+          "solución con un buen motivo. Las historias y los números son ejemplos: la persona candidata cuenta los suyos.",
+}
+
 
 def check_questions(questions, known):
     for record in questions:
@@ -154,12 +165,17 @@ def check_mocks(mocks, questions):
                 any(part["minutes"] < 1 for part in mock["parts"]):
             raise ValueError(key + ": the time is not the approved one")
         for part in mock["parts"]:
-            if set(part) - {"setup"} != PART_FIELDS | EXTRA_FIELDS.get(part["kind"], set()):
+            if set(part) - {"setup", "answer"} != PART_FIELDS | EXTRA_FIELDS.get(part["kind"], set()):
                 raise ValueError(key + ": unexpected fields in " + part["kind"])
             if not all(localized(text) for text in (part["title"], part["task"], *part["criteria"])):
                 raise ValueError(key + ": empty text or missing locale")
             if bool(part["criteria"]) == (part["kind"] == "questions"):
                 raise ValueError(key + ": criteria in the wrong part")
+            # Optional here because release 1.0.0 has no sample answers; the tests require them in this catalog.
+            if "answer" in part and (part["kind"] == "questions" or not isinstance(part["answer"], list) or
+                                     not 1 <= len(part["answer"]) <= ANSWER_TEXTS or
+                                     not all(localized(text) for text in part["answer"])):
+                raise ValueError(key + ": invalid sample answer in " + part["kind"])
             chosen = part.get("questions", [])
             if len(set(chosen)) != len(chosen) or any(levels.get(name) != mock["level"] for name in chosen):
                 raise ValueError(key + ": repeated question or question of another level")
@@ -212,10 +228,15 @@ def render_mock(mock, locale, questions, known):
         if "code" in part:
             page.parts.append(fence("python", part["code"]))
     page.parts += ["## " + texts["private"], texts["score"]]
+    if any("answer" in part for part in mock["parts"]):
+        page.parts.append(ANSWER_NOTES[locale])
     for number, part in enumerate(mock["parts"], 1):
         if part["criteria"]:
             page.parts += ["### %d. %s" % (number, part["title"][locale]),
                            "\n".join("- " + text[locale] for text in part["criteria"])]
+        if "answer" in part:
+            page.parts += ["**%s:**" % TEXTS[locale]["sample"],
+                           "\n".join("- " + text[locale] for text in part["answer"])]
     page.parts += ["## " + texts["result"], texts["reading"] % rows[-1][2]]
     return page.finish()
 

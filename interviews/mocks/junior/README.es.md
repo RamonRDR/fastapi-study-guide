@@ -69,10 +69,18 @@ Prepara dos preguntas sobre el equipo, las pruebas, la publicación de cambios o
 
 Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o sin un motivo, y 2 cuando la persona candidata lo explicó sin ayuda. En las preguntas técnicas, usa los tres criterios de cada una, en la página indicada.
 
+Cada respuesta de ejemplo es una buena respuesta, no la única. Da los puntos por los criterios, y acepta otra solución con un buen motivo. Las historias y los números son ejemplos: la persona candidata cuenta los suyos.
+
 ### 1. Presentación
 
 - Explica la API con palabras sencillas, dentro del tiempo
 - Separa el trabajo propio del trabajo de otros
+
+**Respuesta de ejemplo:**
+
+- Estudio desarrollo back-end. Mi proyecto principal es una pequeña API, en FastAPI, que controla el stock de una tienda: lista los productos, registra otros nuevos y cambia las cantidades.
+- Lo hice con otra persona del curso. Esa persona creó las tablas, y yo escribí las operaciones, la validación de la entrada y las pruebas.
+- Aprendí a probar también los errores. Mi primera versión aceptaba una cantidad negativa, y una prueba lo mostró. Ahora el modelo la rechaza con 422.
 
 ### 3. Revisión de código
 
@@ -82,15 +90,37 @@ Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o 
 - El mismo SKU se puede crear dos veces, en lugar de dar 409
 - La respuesta muestra el costo del producto; un modelo de salida lo ocultaría
 
+**Respuesta de ejemplo:**
+
+- El problema más importante es la entrada: `product: dict` acepta cualquier objeto JSON. Un producto sin `sku` se guarda, y después `product["sku"]` lanza `KeyError`, así que la lectura de otros productos responde 500. Yo crearía un modelo `ProductIn` con los campos obligatorios, sus límites y `extra="forbid"`.
+- Después, la respuesta muestra `cost_cents`, que es interno. Yo usaría un modelo de salida sin el costo, `ProductOut`, como tipo de retorno de las dos operaciones.
+- Un producto que no existe se responde con 200 y un error en el cuerpo, así que el cliente piensa que funcionó. Yo usaría `raise HTTPException(404, "Product not found.")`.
+- En la creación, yo respondería 201 con `Location: /products/{sku}`, y 409 cuando el SKU ya existe. Hoy el segundo producto con el mismo SKU se guarda, pero nadie puede leerlo.
+- Por último, la lista está en la memoria del proceso: los productos desaparecen cuando se reinicia. Eso basta para un ejercicio; una API real necesita una base de datos, con una restricción de unicidad en el SKU.
+
 ### 4. Diseño
 
 - Usa sustantivos en las direcciones y los métodos correctos
 - Da el estado del éxito y de al menos dos errores
 - Define qué campos son obligatorios y sus límites
 
+**Respuesta de ejemplo:**
+
+- Supongo que un proveedor puede vender muchos productos y un producto puede tener muchos proveedores. Por eso registraría al proveedor una vez y después lo vincularía a cada producto.
+- `POST /suppliers` con `{"code": "ACM", "name": "Acme Cables"}` responde 201 con `Location: /suppliers/ACM`. Los dos campos son obligatorios: el código tiene tres letras mayúsculas y el nombre tiene de 1 a 80 caracteres. Un cuerpo inválido recibe 422 y un código repetido recibe 409.
+- `GET /products/{sku}/suppliers` responde 200 con la lista, que puede estar vacía, y 404 cuando el producto no existe.
+- `PUT /products/{sku}/suppliers/{code}` crea el vínculo, sin cuerpo, y responde 204. Elegí PUT porque el cliente conoce la dirección y puede repetir la solicitud sin crear un segundo vínculo. Un producto o un proveedor que no existe recibe 404.
+- `DELETE /products/{sku}/suppliers/{code}` elimina solo el vínculo y responde 204, o 404 cuando no hay vínculo. El proveedor sigue registrado.
+
 ### 5. Tus preguntas
 
 - Hace preguntas que muestran interés en cómo trabaja el equipo
+
+**Respuesta de ejemplo:**
+
+- ¿Cómo sería un buen primer mes para la persona en este puesto, y quién revisaría mi código?
+- ¿Qué pruebas se ejecutan antes de que un cambio llegue a producción, y qué hacen cuando una de ellas falla?
+- Estas preguntas son buenas porque las respuestas muestran cómo trabaja el equipo, y no están en el sitio de la empresa.
 
 ## Evaluación
 

@@ -4,6 +4,7 @@
 
 ## Não publicado
 
+- Simulados de entrevista: cada parte dos três simulados que o banco de perguntas não responde agora tem uma resposta de exemplo, nos três idiomas, na seção para quem entrevista. Tarefas, código, critérios, tempos, a tag e a release não mudam.
 - CI: roda só no Ubuntu e no Windows. O job de macOS e a execução semanal foram removidos, porque muitas vezes o GitHub não tinha runner de macOS disponível ([ADR-0010](../adr/0010-platform-compatibility.pt-BR.md)). O macOS não é mais verificado. Aulas, tags e releases não mudam.
 - Integração com o Learning Hub: o guia está registrado no Learning Hub, e os outros guias e o perfil do mantenedor têm links para ele. O README tem um link para um novo [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md), que liga os temas aos outros cinco guias. Aulas, catálogos, a tag e a release não mudam.
 

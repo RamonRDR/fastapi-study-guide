@@ -6,9 +6,9 @@ Alcance: las tres entrevistas simuladas del M12 (nueve documentos Markdown), pub
 
 ## Alcance de la evidencia
 
-El comando `python -m scripts.interview_pages` exige que las páginas sean iguales al resultado de los catálogos, que el tiempo de las partes sea el tiempo del mock y que las preguntas sean de su nivel. El comando `python -m scripts.assessment_smoke` también ejecuta el código de las tres revisiones, con datos ficticios, y prueba los resultados incorrectos que mencionan los criterios. Ningún programa evalúa a las personas candidatas.
+El comando `python -m scripts.interview_pages` exige que las páginas sean iguales al resultado de los catálogos, que el tiempo de las partes sea el tiempo del mock y que las preguntas sean de su nivel. El comando `python -m scripts.assessment_smoke` también ejecuta el código de las tres revisiones, con datos ficticios, y prueba los resultados incorrectos que mencionan los criterios. Ningún programa evalúa a las personas candidatas. Después de la 1.0.0, cada parte, excepto las preguntas técnicas, que el banco ya responde, también tiene una respuesta de ejemplo en la sección para quien entrevista. Una prueba exige estas respuestas en los tres idiomas y fuera de las tareas compartidas con la persona candidata; el verificador acepta un catálogo sin ellas, porque la release 1.0.0 no las tiene.
 
-Sin verificar: los defectos que los criterios explican, pero el código no ejecuta, que son la sesión compartida, la consulta bloqueante, la falta de límite y la pérdida de una factura; si los tiempos son cómodos con personas reales; y la relación entre los puntos y una entrevista real.
+Sin verificar: el texto de las respuestas de ejemplo, que revisan personas y ningún programa ejecuta; los defectos que los criterios explican, pero el código no ejecuta, que son la sesión compartida, la consulta bloqueante, la falta de límite y la pérdida de una factura; si los tiempos son cómodos con personas reales; y la relación entre los puntos y una entrevista real.
 
 ## Criterios de aceptación
 

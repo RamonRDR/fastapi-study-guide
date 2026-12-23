@@ -6,9 +6,9 @@ Scope: the three mock interviews of M12 (nine Markdown documents), published und
 
 ## Evidence scope
 
-`python -m scripts.interview_pages` requires the pages to be equal to the output of the catalogs, the time of the parts to be the time of the mock, and the questions to belong to its level. `python -m scripts.assessment_smoke` also executes the code of the three reviews, with fictional data, and proves the wrong results that the criteria name. No program evaluates the candidates.
+`python -m scripts.interview_pages` requires the pages to be equal to the output of the catalogs, the time of the parts to be the time of the mock, and the questions to belong to its level. `python -m scripts.assessment_smoke` also executes the code of the three reviews, with fictional data, and proves the wrong results that the criteria name. No program evaluates the candidates. After 1.0.0, each part except the technical questions, which the bank already answers, also has a sample answer in the section for the interviewer. A test requires these answers in three languages and out of the tasks shared with the candidate; the checker accepts a catalog without them, because release 1.0.0 does not have them.
 
-Not verified: the defects that the criteria explain but the code does not execute, which are the shared session, the blocking query, the missing limit and the loss of an invoice; whether the times are comfortable with real candidates; and the relation between the points and a real interview.
+Not verified: the text of the sample answers, which people review and no program executes; the defects that the criteria explain but the code does not execute, which are the shared session, the blocking query, the missing limit and the loss of an invoice; whether the times are comfortable with real candidates; and the relation between the points and a real interview.
 
 ## Acceptance criteria
 
