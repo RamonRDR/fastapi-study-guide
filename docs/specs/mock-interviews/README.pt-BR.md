@@ -6,9 +6,9 @@ Escopo: as três entrevistas simuladas do M12 (nove documentos Markdown), public
 
 ## Escopo da evidência
 
-O comando `python -m scripts.interview_pages` exige que as páginas sejam iguais ao resultado dos catálogos, que o tempo das partes seja o tempo do mock e que as perguntas sejam do seu nível. O comando `python -m scripts.assessment_smoke` também executa o código das três revisões, com dados fictícios, e prova os resultados errados que os critérios citam. Nenhum programa avalia as pessoas candidatas.
+O comando `python -m scripts.interview_pages` exige que as páginas sejam iguais ao resultado dos catálogos, que o tempo das partes seja o tempo do mock e que as perguntas sejam do seu nível. O comando `python -m scripts.assessment_smoke` também executa o código das três revisões, com dados fictícios, e prova os resultados errados que os critérios citam. Nenhum programa avalia as pessoas candidatas. Depois da 1.0.0, cada parte, exceto as perguntas técnicas, que o banco já responde, também tem uma resposta de exemplo na seção para quem entrevista. Um teste exige essas respostas nos três idiomas e fora das tarefas compartilhadas com a pessoa candidata; o verificador aceita um catálogo sem elas, porque a release 1.0.0 não as tem.
 
-Não verificados: os defeitos que os critérios explicam, mas o código não executa, que são a sessão compartilhada, a consulta bloqueante, a falta de limite e a perda de uma fatura; se os tempos são confortáveis com pessoas reais; e a relação entre os pontos e uma entrevista real.
+Não verificados: o texto das respostas de exemplo, que pessoas revisam e nenhum programa executa; os defeitos que os critérios explicam, mas o código não executa, que são a sessão compartilhada, a consulta bloqueante, a falta de limite e a perda de uma fatura; se os tempos são confortáveis com pessoas reais; e a relação entre os pontos e uma entrevista real.
 
 ## Critérios de aceite
 

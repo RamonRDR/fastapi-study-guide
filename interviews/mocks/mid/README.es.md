@@ -68,10 +68,18 @@ Prepara dos preguntas sobre el equipo, las pruebas, la publicación de cambios o
 
 Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o sin un motivo, y 2 cuando la persona candidata lo explicó sin ayuda. En las preguntas técnicas, usa los tres criterios de cada una, en la página indicada.
 
+Cada respuesta de ejemplo es una buena respuesta, no la única. Da los puntos por los criterios, y acepta otra solución con un buen motivo. Las historias y los números son ejemplos: la persona candidata cuenta los suyos.
+
 ### 1. Presentación
 
 - Compara al menos dos opciones
 - Da un resultado, incluso cuando no fue bueno
+
+**Respuesta de ejemplo:**
+
+- Trabajo con back-end, y mi último proyecto fue una API de pedidos en FastAPI. El informe del mes tardaba 40 segundos, y el gateway interrumpía la solicitud a los 30.
+- Teníamos dos opciones. Una era aumentar el límite de tiempo: era rápida de hacer, pero mantenía una conexión ocupada y el informe iba a crecer. La otra era responder 202 y generar el informe en un worker separado: daba más trabajo, con una cola y una operación más para leer el estado.
+- Propuse la segunda, y los errores de tiempo desaparecieron. Pero la publicamos sin una alerta para la cola, y un día el worker estuvo parado dos horas hasta que un cliente nos avisó. Hoy crearía la alerta junto con el worker.
 
 ### 3. Revisión de código
 
@@ -81,6 +89,15 @@ Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o 
 - `async def` con una consulta bloqueante detiene el event loop
 - Borrar un producto que no existe responde 200, en lugar de 404, y la lista no tiene límite
 
+**Respuesta de ejemplo:**
+
+- Dos problemas impiden el merge porque cualquier persona puede explotarlos. En la lista, `q` entra en el texto del SQL, así que una comilla cambia la consulta. Yo escribiría `WHERE name LIKE :pattern` y enviaría `{"pattern": f"%{q}%"}` como parámetro.
+- En la eliminación, `verify_signature: False` acepta un token escrito por cualquier persona. Yo llamaría a `jwt.decode(token, key, algorithms=["HS256"])`, exigiría la expiración, respondería 401 a un token inválido, y después comprobaría el permiso para eliminar, con 403.
+- La `session` compartida también impide el merge. Una sesión no es segura para solicitudes simultáneas: una puede confirmar o cancelar el trabajo de otra. Yo crearía una sesión por solicitud en una dependencia con `yield`.
+- `async def` con una consulta síncrona detiene el event loop, y todas las solicitudes esperan. La corrección es pequeña, así que la pediría ahora: usar `def`, y FastAPI ejecuta la función en un hilo.
+- Dos cosas pueden esperar al próximo pull request, con una issue registrada: 404 cuando `rowcount` es 0 en la eliminación, y paginación con un máximo en la lista. Si la tabla ya es grande, el límite no puede esperar.
+- Junto con las correcciones pediría pruebas: una búsqueda con una comilla, un token firmado con otra clave y un usuario sin permiso.
+
 ### 4. Diseño
 
 - Separa la reserva del producto, con un estado y una expiración
@@ -88,9 +105,25 @@ Da a cada criterio 0 puntos cuando no apareció, 1 cuando apareció con ayuda o 
 - No cuenta una reserva expirada, aunque la limpieza se retrase
 - Define los errores y cómo probar el tiempo
 
+**Respuesta de ejemplo:**
+
+- Tablas: `product` guarda la cantidad física. `reservation` tiene `id`, `sku`, `customer_id`, `quantity`, `status` (`active`, `paid` o `cancelled`) y `expires_at`, en UTC. Las unidades disponibles son la cantidad física menos la suma de las reservas que están `active` y tienen `expires_at` posterior a ahora.
+- Operaciones: `POST /reservations` responde 201 con `Location` y `expires_at`; `GET /reservations/{id}` muestra el estado; `POST /reservations/{id}/payment` confirma; `DELETE /reservations/{id}` cancela y responde 204. El cliente viene del token, nunca del cuerpo.
+- La última unidad: en una transacción, bloqueo la fila del producto con `SELECT ... FOR UPDATE`, calculo las unidades disponibles e inserto la reserva. El segundo cliente espera el bloqueo, ve cero y recibe 409. Una comprobación en Python sin el bloqueo dejaría pasar a los dos. El costo es una cola corta en un producto muy solicitado.
+- Cuando el tiempo termina, nada necesita ejecutarse: el cálculo ya ignora la reserva. Una tarea periódica solo limpia filas antiguas, así que un retraso en ella no retiene ninguna unidad.
+- El pago puede terminar en el último segundo. Yo primero autorizaría el importe, sin cobrar. Después, en una transacción con el mismo bloqueo, compruebo que la reserva sigue siendo válida, la marco como `paid` y reduzco la cantidad física. Luego capturo el importe, o cancelo la autorización si la reserva expiró.
+- Errores: 404 para un producto que no existe o una reserva de otro cliente, 409 para unidades no disponibles o una reserva expirada, y 422 para una cantidad inválida. Una `Idempotency-Key` en la creación evita dos reservas cuando el cliente repite la solicitud.
+- Pruebas: la hora viene de una dependencia, `get_now`, y la prueba la sustituye para ir a 14:59 y a 15:00, sin esperar. La disputa por la última unidad necesita una prueba con dos transacciones simultáneas en la base de datos real, porque SQLite no tiene `FOR UPDATE`.
+
 ### 5. Tus preguntas
 
 - Hace preguntas que muestran interés en cómo trabaja el equipo
+
+**Respuesta de ejemplo:**
+
+- Cuando un cambio causa un problema en producción, ¿cómo vuelven atrás, y cuánto tiempo lleva?
+- ¿Qué parte del sistema quiere mejorar el equipo este año, y qué lo impidió hasta ahora?
+- Estas preguntas piden casos reales. Las respuestas muestran si el equipo puede publicar sin miedo y si tiene tiempo para la calidad.
 
 ## Evaluación
 

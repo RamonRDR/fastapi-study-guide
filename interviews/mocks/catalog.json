@@ -29,6 +29,23 @@
        "pt-BR": "Separa o próprio trabalho do trabalho dos outros",
        "es": "Separa el trabajo propio del trabajo de otros"
       }
+     ],
+     "answer": [
+      {
+       "en": "I am studying back-end development. My main project is a small API, in FastAPI, that controls the stock of a shop: it lists the products, registers new ones and changes the quantities.",
+       "pt-BR": "Estudo desenvolvimento back-end. Meu projeto principal é uma pequena API, em FastAPI, que controla o estoque de uma loja: ela lista os produtos, cadastra novos e altera as quantidades.",
+       "es": "Estudio desarrollo back-end. Mi proyecto principal es una pequeña API, en FastAPI, que controla el stock de una tienda: lista los productos, registra otros nuevos y cambia las cantidades."
+      },
+      {
+       "en": "I did it with a colleague. My colleague made the tables, and I wrote the operations, the validation of the input and the tests.",
+       "pt-BR": "Fiz com outra pessoa do curso. Ela criou as tabelas, e eu escrevi as operações, a validação da entrada e os testes.",
+       "es": "Lo hice con otra persona del curso. Esa persona creó las tablas, y yo escribí las operaciones, la validación de la entrada y las pruebas."
+      },
+      {
+       "en": "I learned to test the errors too. My first version accepted a negative quantity, and a test showed it. Now the model refuses it with 422.",
+       "pt-BR": "Aprendi a testar também os erros. Minha primeira versão aceitava uma quantidade negativa, e um teste mostrou isso. Agora o modelo a recusa com 422.",
+       "es": "Aprendí a probar también los errores. Mi primera versión aceptaba una cantidad negativa, y una prueba lo mostró. Ahora el modelo la rechaza con 422."
+      }
      ]
     },
     {
@@ -91,6 +108,33 @@
        "es": "La respuesta muestra el costo del producto; un modelo de salida lo ocultaría"
       }
      ],
+     "answer": [
+      {
+       "en": "The most important problem is the input: `product: dict` accepts any JSON object. A product without `sku` is saved, and later `product[\"sku\"]` raises `KeyError`, so reading other products answers 500. I would create a model `ProductIn` with the required fields, their limits and `extra=\"forbid\"`.",
+       "pt-BR": "O problema mais importante é a entrada: `product: dict` aceita qualquer objeto JSON. Um produto sem `sku` é salvo, e depois `product[\"sku\"]` gera `KeyError`, então a leitura de outros produtos responde 500. Eu criaria um modelo `ProductIn` com os campos obrigatórios, os limites deles e `extra=\"forbid\"`.",
+       "es": "El problema más importante es la entrada: `product: dict` acepta cualquier objeto JSON. Un producto sin `sku` se guarda, y después `product[\"sku\"]` lanza `KeyError`, así que la lectura de otros productos responde 500. Yo crearía un modelo `ProductIn` con los campos obligatorios, sus límites y `extra=\"forbid\"`."
+      },
+      {
+       "en": "Then the answer shows `cost_cents`, which is internal. I would use an output model without the cost, `ProductOut`, as the return type of the two operations.",
+       "pt-BR": "Depois, a resposta mostra `cost_cents`, que é interno. Eu usaria um modelo de saída sem o custo, `ProductOut`, como tipo de retorno das duas operações.",
+       "es": "Después, la respuesta muestra `cost_cents`, que es interno. Yo usaría un modelo de salida sin el costo, `ProductOut`, como tipo de retorno de las dos operaciones."
+      },
+      {
+       "en": "A product that does not exist is answered with 200 and an error in the body, so the client thinks that it worked. I would use `raise HTTPException(404, \"Product not found.\")`.",
+       "pt-BR": "Um produto que não existe é respondido com 200 e um erro no corpo, então o cliente pensa que deu certo. Eu usaria `raise HTTPException(404, \"Product not found.\")`.",
+       "es": "Un producto que no existe se responde con 200 y un error en el cuerpo, así que el cliente piensa que funcionó. Yo usaría `raise HTTPException(404, \"Product not found.\")`."
+      },
+      {
+       "en": "In the creation, I would answer 201 with `Location: /products/{sku}`, and 409 when the SKU already exists. Today the second product with the same SKU is saved, but nobody can read it.",
+       "pt-BR": "Na criação, eu responderia 201 com `Location: /products/{sku}`, e 409 quando o SKU já existe. Hoje o segundo produto com o mesmo SKU é salvo, mas ninguém consegue lê-lo.",
+       "es": "En la creación, yo respondería 201 con `Location: /products/{sku}`, y 409 cuando el SKU ya existe. Hoy el segundo producto con el mismo SKU se guarda, pero nadie puede leerlo."
+      },
+      {
+       "en": "Last, the list lives in the memory of the process: the products disappear when it restarts. That is enough for an exercise; a real API needs a database, with a unique constraint on the SKU.",
+       "pt-BR": "Por último, a lista fica na memória do processo: os produtos somem quando ele reinicia. Isso basta para um exercício; uma API real precisa de um banco de dados, com uma restrição de unicidade no SKU.",
+       "es": "Por último, la lista está en la memoria del proceso: los productos desaparecen cuando se reinicia. Eso basta para un ejercicio; una API real necesita una base de datos, con una restricción de unicidad en el SKU."
+      }
+     ],
      "code": [
       "products = [{\"sku\": \"CBL-001\", \"name\": \"Cable\", \"cost_cents\": 700}]",
       "",
@@ -146,6 +190,33 @@
        "pt-BR": "Define quais campos são obrigatórios e os seus limites",
        "es": "Define qué campos son obligatorios y sus límites"
       }
+     ],
+     "answer": [
+      {
+       "en": "I assume that one supplier can sell many products and one product can have many suppliers. So I would register the supplier once, and then link it to each product.",
+       "pt-BR": "Suponho que um fornecedor pode vender muitos produtos e um produto pode ter muitos fornecedores. Por isso eu cadastraria o fornecedor uma vez e depois o vincularia a cada produto.",
+       "es": "Supongo que un proveedor puede vender muchos productos y un producto puede tener muchos proveedores. Por eso registraría al proveedor una vez y después lo vincularía a cada producto."
+      },
+      {
+       "en": "`POST /suppliers` with `{\"code\": \"ACM\", \"name\": \"Acme Cables\"}` answers 201 with `Location: /suppliers/ACM`. The two fields are required: the code has three capital letters and the name has 1 to 80 characters. An invalid body gets 422 and a repeated code gets 409.",
+       "pt-BR": "`POST /suppliers` com `{\"code\": \"ACM\", \"name\": \"Acme Cables\"}` responde 201 com `Location: /suppliers/ACM`. Os dois campos são obrigatórios: o código tem três letras maiúsculas e o nome tem de 1 a 80 caracteres. Um corpo inválido recebe 422 e um código repetido recebe 409.",
+       "es": "`POST /suppliers` con `{\"code\": \"ACM\", \"name\": \"Acme Cables\"}` responde 201 con `Location: /suppliers/ACM`. Los dos campos son obligatorios: el código tiene tres letras mayúsculas y el nombre tiene de 1 a 80 caracteres. Un cuerpo inválido recibe 422 y un código repetido recibe 409."
+      },
+      {
+       "en": "`GET /products/{sku}/suppliers` answers 200 with the list, which can be empty, and 404 when the product does not exist.",
+       "pt-BR": "`GET /products/{sku}/suppliers` responde 200 com a lista, que pode estar vazia, e 404 quando o produto não existe.",
+       "es": "`GET /products/{sku}/suppliers` responde 200 con la lista, que puede estar vacía, y 404 cuando el producto no existe."
+      },
+      {
+       "en": "`PUT /products/{sku}/suppliers/{code}` creates the link, without a body, and answers 204. I chose PUT because the client knows the address and can repeat the request without creating a second link. A product or a supplier that does not exist gets 404.",
+       "pt-BR": "`PUT /products/{sku}/suppliers/{code}` cria o vínculo, sem corpo, e responde 204. Escolhi PUT porque o cliente conhece o endereço e pode repetir a requisição sem criar um segundo vínculo. Um produto ou um fornecedor que não existe recebe 404.",
+       "es": "`PUT /products/{sku}/suppliers/{code}` crea el vínculo, sin cuerpo, y responde 204. Elegí PUT porque el cliente conoce la dirección y puede repetir la solicitud sin crear un segundo vínculo. Un producto o un proveedor que no existe recibe 404."
+      },
+      {
+       "en": "`DELETE /products/{sku}/suppliers/{code}` removes only the link and answers 204, or 404 when there is no link. The supplier continues registered.",
+       "pt-BR": "`DELETE /products/{sku}/suppliers/{code}` remove só o vínculo e responde 204, ou 404 quando não há vínculo. O fornecedor continua cadastrado.",
+       "es": "`DELETE /products/{sku}/suppliers/{code}` elimina solo el vínculo y responde 204, o 404 cuando no hay vínculo. El proveedor sigue registrado."
+      }
      ]
     },
     {
@@ -166,6 +237,23 @@
        "en": "Asks questions that show interest in how the team works",
        "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
        "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ],
+     "answer": [
+      {
+       "en": "What would a good first month look like for the person in this job, and who would review my code?",
+       "pt-BR": "Como seria um bom primeiro mês para a pessoa nesta vaga, e quem revisaria o meu código?",
+       "es": "¿Cómo sería un buen primer mes para la persona en este puesto, y quién revisaría mi código?"
+      },
+      {
+       "en": "Which tests run before a change reaches production, and what do you do when one of them fails?",
+       "pt-BR": "Quais testes rodam antes de uma mudança chegar à produção, e o que vocês fazem quando um deles falha?",
+       "es": "¿Qué pruebas se ejecutan antes de que un cambio llegue a producción, y qué hacen cuando una de ellas falla?"
+      },
+      {
+       "en": "These questions are good because the answers show how the team works, and are not on the site of the company.",
+       "pt-BR": "Essas perguntas são boas porque as respostas mostram como o time trabalha, e não estão no site da empresa.",
+       "es": "Estas preguntas son buenas porque las respuestas muestran cómo trabaja el equipo, y no están en el sitio de la empresa."
       }
      ]
     }
@@ -199,6 +287,23 @@
        "en": "Gives a result, even when it was not good",
        "pt-BR": "Dá um resultado, mesmo quando não foi bom",
        "es": "Da un resultado, incluso cuando no fue bueno"
+      }
+     ],
+     "answer": [
+      {
+       "en": "I work with back-end, and my last project was an order API in FastAPI. The report of the month took 40 seconds, and the gateway stopped the request at 30.",
+       "pt-BR": "Trabalho com back-end, e meu último projeto foi uma API de pedidos em FastAPI. O relatório do mês levava 40 segundos, e o gateway interrompia a requisição aos 30.",
+       "es": "Trabajo con back-end, y mi último proyecto fue una API de pedidos en FastAPI. El informe del mes tardaba 40 segundos, y el gateway interrumpía la solicitud a los 30."
+      },
+      {
+       "en": "We had two options. One was to increase the time limit: it was fast to do, but it kept a connection busy and the report would grow. The other was to answer 202 and create the report in a separate worker: it was more work, with a queue and one more operation to read the status.",
+       "pt-BR": "Tínhamos duas opções. Uma era aumentar o limite de tempo: era rápida de fazer, mas mantinha uma conexão ocupada e o relatório iria crescer. A outra era responder 202 e gerar o relatório em um worker separado: dava mais trabalho, com uma fila e mais uma operação para ler o status.",
+       "es": "Teníamos dos opciones. Una era aumentar el límite de tiempo: era rápida de hacer, pero mantenía una conexión ocupada y el informe iba a crecer. La otra era responder 202 y generar el informe en un worker separado: daba más trabajo, con una cola y una operación más para leer el estado."
+      },
+      {
+       "en": "I proposed the second one, and the errors of time stopped. But we published it without an alert for the queue, and one day the worker stopped for two hours before a customer told us. Today I would create the alert together with the worker.",
+       "pt-BR": "Propus a segunda, e os erros de tempo pararam. Mas publicamos sem um alerta para a fila, e um dia o worker ficou parado por duas horas até um cliente nos avisar. Hoje eu criaria o alerta junto com o worker.",
+       "es": "Propuse la segunda, y los errores de tiempo desaparecieron. Pero la publicamos sin una alerta para la cola, y un día el worker estuvo parado dos horas hasta que un cliente nos avisó. Hoy crearía la alerta junto con el worker."
       }
      ]
     },
@@ -260,6 +365,38 @@
        "en": "The deletion of a product that does not exist answers 200, instead of 404, and the list has no limit",
        "pt-BR": "Apagar um produto que não existe responde 200, em vez de 404, e a lista não tem limite",
        "es": "Borrar un producto que no existe responde 200, en lugar de 404, y la lista no tiene límite"
+      }
+     ],
+     "answer": [
+      {
+       "en": "Two problems block the merge because anyone can use them. In the list, `q` goes into the SQL text, so a quote changes the query. I would write `WHERE name LIKE :pattern` and send `{\"pattern\": f\"%{q}%\"}` as a parameter.",
+       "pt-BR": "Dois problemas impedem o merge porque qualquer pessoa pode explorá-los. Na lista, `q` entra no texto do SQL, então uma aspa muda a consulta. Eu escreveria `WHERE name LIKE :pattern` e enviaria `{\"pattern\": f\"%{q}%\"}` como parâmetro.",
+       "es": "Dos problemas impiden el merge porque cualquier persona puede explotarlos. En la lista, `q` entra en el texto del SQL, así que una comilla cambia la consulta. Yo escribiría `WHERE name LIKE :pattern` y enviaría `{\"pattern\": f\"%{q}%\"}` como parámetro."
+      },
+      {
+       "en": "In the deletion, `verify_signature: False` accepts a token that anyone wrote. I would call `jwt.decode(token, key, algorithms=[\"HS256\"])`, require the expiration, answer 401 to an invalid token, and then check the permission to delete, with 403.",
+       "pt-BR": "Na exclusão, `verify_signature: False` aceita um token escrito por qualquer pessoa. Eu chamaria `jwt.decode(token, key, algorithms=[\"HS256\"])`, exigiria a expiração, responderia 401 a um token inválido, e depois conferiria a permissão para excluir, com 403.",
+       "es": "En la eliminación, `verify_signature: False` acepta un token escrito por cualquier persona. Yo llamaría a `jwt.decode(token, key, algorithms=[\"HS256\"])`, exigiría la expiración, respondería 401 a un token inválido, y después comprobaría el permiso para eliminar, con 403."
+      },
+      {
+       "en": "The shared `session` also blocks the merge. A session is not safe for simultaneous requests: one request can commit or cancel the work of another. I would create one session for each request in a dependency with `yield`.",
+       "pt-BR": "A `session` compartilhada também impede o merge. Uma sessão não é segura para requisições simultâneas: uma pode confirmar ou cancelar o trabalho de outra. Eu criaria uma sessão por requisição em uma dependência com `yield`.",
+       "es": "La `session` compartida también impide el merge. Una sesión no es segura para solicitudes simultáneas: una puede confirmar o cancelar el trabajo de otra. Yo crearía una sesión por solicitud en una dependencia con `yield`."
+      },
+      {
+       "en": "`async def` with a synchronous query stops the event loop, and all the requests wait. The correction is small, so I would ask for it now: use `def`, and FastAPI runs the function in a thread.",
+       "pt-BR": "`async def` com uma consulta síncrona para o event loop, e todas as requisições esperam. A correção é pequena, então eu a pediria agora: usar `def`, e o FastAPI executa a função em uma thread.",
+       "es": "`async def` con una consulta síncrona detiene el event loop, y todas las solicitudes esperan. La corrección es pequeña, así que la pediría ahora: usar `def`, y FastAPI ejecuta la función en un hilo."
+      },
+      {
+       "en": "Two things can wait for the next pull request, with an issue registered: 404 when `rowcount` is 0 in the deletion, and pagination with a maximum in the list. If the table is already large, the limit cannot wait.",
+       "pt-BR": "Duas coisas podem esperar o próximo pull request, com uma issue registrada: 404 quando `rowcount` é 0 na exclusão, e paginação com um máximo na lista. Se a tabela já é grande, o limite não pode esperar.",
+       "es": "Dos cosas pueden esperar al próximo pull request, con una issue registrada: 404 cuando `rowcount` es 0 en la eliminación, y paginación con un máximo en la lista. Si la tabla ya es grande, el límite no puede esperar."
+      },
+      {
+       "en": "With the corrections I would ask for tests: a search with a quote, a token signed with another key and a user without permission.",
+       "pt-BR": "Junto com as correções eu pediria testes: uma busca com aspa, um token assinado com outra chave e um usuário sem permissão.",
+       "es": "Junto con las correcciones pediría pruebas: una búsqueda con una comilla, un token firmado con otra clave y un usuario sin permiso."
       }
      ],
      "code": [
@@ -337,6 +474,43 @@
        "pt-BR": "Define os erros e como testar o tempo",
        "es": "Define los errores y cómo probar el tiempo"
       }
+     ],
+     "answer": [
+      {
+       "en": "Tables: `product` keeps the physical quantity. `reservation` has `id`, `sku`, `customer_id`, `quantity`, `status` (`active`, `paid` or `cancelled`) and `expires_at`, in UTC. The available units are the physical quantity minus the sum of the reservations that are `active` and have `expires_at` later than now.",
+       "pt-BR": "Tabelas: `product` guarda a quantidade física. `reservation` tem `id`, `sku`, `customer_id`, `quantity`, `status` (`active`, `paid` ou `cancelled`) e `expires_at`, em UTC. As unidades disponíveis são a quantidade física menos a soma das reservas que estão `active` e têm `expires_at` depois de agora.",
+       "es": "Tablas: `product` guarda la cantidad física. `reservation` tiene `id`, `sku`, `customer_id`, `quantity`, `status` (`active`, `paid` o `cancelled`) y `expires_at`, en UTC. Las unidades disponibles son la cantidad física menos la suma de las reservas que están `active` y tienen `expires_at` posterior a ahora."
+      },
+      {
+       "en": "Operations: `POST /reservations` answers 201 with `Location` and `expires_at`; `GET /reservations/{id}` shows the status; `POST /reservations/{id}/payment` confirms; `DELETE /reservations/{id}` cancels and answers 204. The customer comes from the token, never from the body.",
+       "pt-BR": "Operações: `POST /reservations` responde 201 com `Location` e `expires_at`; `GET /reservations/{id}` mostra o status; `POST /reservations/{id}/payment` confirma; `DELETE /reservations/{id}` cancela e responde 204. O cliente vem do token, nunca do corpo.",
+       "es": "Operaciones: `POST /reservations` responde 201 con `Location` y `expires_at`; `GET /reservations/{id}` muestra el estado; `POST /reservations/{id}/payment` confirma; `DELETE /reservations/{id}` cancela y responde 204. El cliente viene del token, nunca del cuerpo."
+      },
+      {
+       "en": "The last unit: in one transaction I lock the row of the product with `SELECT ... FOR UPDATE`, calculate the available units and insert the reservation. The second customer waits for the lock, sees zero and receives 409. A check in Python without the lock would let both pass. The cost is a short queue for a product that many people want.",
+       "pt-BR": "A última unidade: em uma transação, bloqueio a linha do produto com `SELECT ... FOR UPDATE`, calculo as unidades disponíveis e insiro a reserva. O segundo cliente espera o bloqueio, vê zero e recebe 409. Uma verificação em Python sem o bloqueio deixaria os dois passarem. O custo é uma fila curta em um produto muito procurado.",
+       "es": "La última unidad: en una transacción, bloqueo la fila del producto con `SELECT ... FOR UPDATE`, calculo las unidades disponibles e inserto la reserva. El segundo cliente espera el bloqueo, ve cero y recibe 409. Una comprobación en Python sin el bloqueo dejaría pasar a los dos. El costo es una cola corta en un producto muy solicitado."
+      },
+      {
+       "en": "When the time ends, nothing needs to run: the calculation already ignores the reservation. A periodic task only cleans old rows, so a delay in it does not hold any unit.",
+       "pt-BR": "Quando o tempo acaba, nada precisa rodar: o cálculo já ignora a reserva. Uma tarefa periódica só limpa linhas antigas, então um atraso nela não prende nenhuma unidade.",
+       "es": "Cuando el tiempo termina, nada necesita ejecutarse: el cálculo ya ignora la reserva. Una tarea periódica solo limpia filas antiguas, así que un retraso en ella no retiene ninguna unidad."
+      },
+      {
+       "en": "The payment can finish in the last second. I would authorize the amount first, without charging. Then, in one transaction with the same lock, I check that the reservation is still valid, mark it as `paid` and reduce the physical quantity. After that I capture the amount, or cancel the authorization if the reservation expired.",
+       "pt-BR": "O pagamento pode terminar no último segundo. Eu primeiro autorizaria o valor, sem cobrar. Depois, em uma transação com o mesmo bloqueio, confiro se a reserva ainda vale, marco como `paid` e reduzo a quantidade física. Em seguida capturo o valor, ou cancelo a autorização se a reserva expirou.",
+       "es": "El pago puede terminar en el último segundo. Yo primero autorizaría el importe, sin cobrar. Después, en una transacción con el mismo bloqueo, compruebo que la reserva sigue siendo válida, la marco como `paid` y reduzco la cantidad física. Luego capturo el importe, o cancelo la autorización si la reserva expiró."
+      },
+      {
+       "en": "Errors: 404 for a product that does not exist or a reservation of another customer, 409 for units not available or a reservation that expired, and 422 for an invalid quantity. An `Idempotency-Key` in the creation avoids two reservations when the client repeats the request.",
+       "pt-BR": "Erros: 404 para um produto que não existe ou uma reserva de outro cliente, 409 para unidades indisponíveis ou uma reserva expirada, e 422 para uma quantidade inválida. Uma `Idempotency-Key` na criação evita duas reservas quando o cliente repete a requisição.",
+       "es": "Errores: 404 para un producto que no existe o una reserva de otro cliente, 409 para unidades no disponibles o una reserva expirada, y 422 para una cantidad inválida. Una `Idempotency-Key` en la creación evita dos reservas cuando el cliente repite la solicitud."
+      },
+      {
+       "en": "Tests: the time comes from a dependency, `get_now`, and the test replaces it to move to 14:59 and to 15:00, without waiting. The dispute for the last unit needs a test with two simultaneous transactions in the real database, because SQLite does not have `FOR UPDATE`.",
+       "pt-BR": "Testes: a hora vem de uma dependência, `get_now`, e o teste a substitui para ir a 14:59 e a 15:00, sem esperar. A disputa pela última unidade precisa de um teste com duas transações simultâneas no banco real, porque o SQLite não tem `FOR UPDATE`.",
+       "es": "Pruebas: la hora viene de una dependencia, `get_now`, y la prueba la sustituye para ir a 14:59 y a 15:00, sin esperar. La disputa por la última unidad necesita una prueba con dos transacciones simultáneas en la base de datos real, porque SQLite no tiene `FOR UPDATE`."
+      }
      ]
     },
     {
@@ -357,6 +531,23 @@
        "en": "Asks questions that show interest in how the team works",
        "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
        "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ],
+     "answer": [
+      {
+       "en": "When a change causes a problem in production, how do you go back, and how long does it take?",
+       "pt-BR": "Quando uma mudança causa um problema em produção, como vocês voltam atrás, e quanto tempo isso leva?",
+       "es": "Cuando un cambio causa un problema en producción, ¿cómo vuelven atrás, y cuánto tiempo lleva?"
+      },
+      {
+       "en": "Which part of the system does the team want to improve this year, and what stopped you until now?",
+       "pt-BR": "Qual parte do sistema o time quer melhorar neste ano, e o que impediu isso até agora?",
+       "es": "¿Qué parte del sistema quiere mejorar el equipo este año, y qué lo impidió hasta ahora?"
+      },
+      {
+       "en": "These questions ask about real cases. The answers show if the team can publish without fear and if it has time for quality.",
+       "pt-BR": "Essas perguntas pedem casos reais. As respostas mostram se o time consegue publicar sem medo e se tem tempo para a qualidade.",
+       "es": "Estas preguntas piden casos reales. Las respuestas muestran si el equipo puede publicar sin miedo y si tiene tiempo para la calidad."
       }
      ]
     }
@@ -390,6 +581,28 @@
        "en": "Gives a lasting change in the system or in the process",
        "pt-BR": "Dá uma mudança duradoura no sistema ou no processo",
        "es": "Da un cambio duradero en el sistema o en el proceso"
+      }
+     ],
+     "answer": [
+      {
+       "en": "I am responsible for the back-end of a store. We had to change the price column from a decimal number to an integer in cents, in a table with 30 million rows.",
+       "pt-BR": "Sou responsável pelo back-end de uma loja. Precisávamos mudar a coluna de preço de um número decimal para um inteiro em centavos, em uma tabela com 30 milhões de linhas.",
+       "es": "Soy responsable del back-end de una tienda. Teníamos que cambiar la columna de precio de un número decimal a un entero en centavos, en una tabla con 30 millones de filas."
+      },
+      {
+       "en": "The effect: the migration locked the table, and customers could not buy for 12 minutes. I decided to cancel it, the database went back to the previous state, and we informed the support team.",
+       "pt-BR": "O efeito: a migração bloqueou a tabela, e os clientes não conseguiram comprar por 12 minutos. Decidi cancelá-la, o banco voltou ao estado anterior, e avisamos o time de suporte.",
+       "es": "El efecto: la migración bloqueó la tabla, y los clientes no pudieron comprar durante 12 minutos. Decidí cancelarla, la base de datos volvió al estado anterior, y avisamos al equipo de soporte."
+      },
+      {
+       "en": "The cause was in our process: we tested only with a small table, and the review did not ask how long the lock would last. Any of us could have approved it, and I did.",
+       "pt-BR": "A causa estava no nosso processo: testamos só com uma tabela pequena, e a revisão não perguntou quanto tempo o bloqueio duraria. Qualquer um de nós poderia ter aprovado, e fui eu que aprovei.",
+       "es": "La causa estaba en nuestro proceso: probamos solo con una tabla pequeña, y la revisión no preguntó cuánto duraría el bloqueo. Cualquiera de nosotros podría haberla aprobado, y fui yo quien la aprobó."
+      },
+      {
+       "en": "We did it again in steps: add the new column, write to both, copy the old rows in small groups, change the reading and only later remove the old column. Since then, every migration runs in CI with a time limit for locks, and on a copy with the real size before the publication.",
+       "pt-BR": "Refizemos em etapas: criar a coluna nova, escrever nas duas, copiar as linhas antigas em grupos pequenos, mudar a leitura e só depois remover a coluna antiga. Desde então, toda migração roda no CI com um limite de tempo para bloqueios, e em uma cópia com o tamanho real antes da publicação.",
+       "es": "La rehicimos por pasos: crear la columna nueva, escribir en las dos, copiar las filas antiguas en grupos pequeños, cambiar la lectura y solo después eliminar la columna antigua. Desde entonces, cada migración se ejecuta en CI con un límite de tiempo para bloqueos, y en una copia con el tamaño real antes de la publicación."
       }
      ]
     },
@@ -452,6 +665,48 @@
        "en": "In the first hour, stops the damage and tells the people affected before rewriting the code",
        "pt-BR": "Na primeira hora, para o dano e avisa as pessoas afetadas antes de reescrever o código",
        "es": "En la primera hora, detiene el daño y avisa a las personas afectadas antes de reescribir el código"
+      }
+     ],
+     "answer": [
+      {
+       "en": "In the first hour I do not rewrite the code. I turn off the creation of orders, or limit it, and keep the reading. I save the logs, compare the payments with the orders to list who paid twice, and tell support and those customers that the money will return. Then I count the stock of the products of the sale.",
+       "pt-BR": "Na primeira hora não reescrevo o código. Desligo a criação de pedidos, ou a limito, e mantenho a leitura. Guardo os logs, comparo os pagamentos com os pedidos para listar quem pagou duas vezes, e aviso o suporte e esses clientes de que o dinheiro será devolvido. Depois confiro o estoque dos produtos da promoção.",
+       "es": "En la primera hora no reescribo el código. Apago la creación de pedidos, o la limito, y mantengo la lectura. Guardo los logs, comparo los pagos con los pedidos para listar quién pagó dos veces, y aviso a soporte y a esos clientes de que el dinero se devolverá. Después reviso el stock de los productos de la oferta."
+      },
+      {
+       "en": "Everything slow: `charge` blocks for up to 10 seconds inside `async def`, so the event loop stops and no other request of the process advances.",
+       "pt-BR": "Tudo lento: `charge` bloqueia por até 10 segundos dentro de `async def`, então o event loop para e nenhuma outra requisição do processo avança.",
+       "es": "Todo lento: `charge` bloquea hasta 10 segundos dentro de `async def`, así que el event loop se detiene y ninguna otra solicitud del proceso avanza."
+      },
+      {
+       "en": "Wrong stock: the code reads the quantity, waits for the payment and writes a number calculated before it. With several processes, two orders read 10 and both write 9, so one sale is lost.",
+       "pt-BR": "Estoque errado: o código lê a quantidade, espera o pagamento e grava um número calculado antes dele. Com vários processos, dois pedidos leem 10 e os dois gravam 9, então uma venda se perde.",
+       "es": "Stock incorrecto: el código lee la cantidad, espera el pago y escribe un número calculado antes. Con varios procesos, dos pedidos leen 10 y los dos escriben 9, así que se pierde una venta."
+      },
+      {
+       "en": "Double payment: the operation was slow, the clients repeated the request, and there is no idempotency key. The code also charges before it saves, so a failure in the database leaves a payment without an order.",
+       "pt-BR": "Pagamento duplo: a operação ficou lenta, os clientes repetiram a requisição, e não há chave de idempotência. O código também cobra antes de gravar, então uma falha no banco deixa um pagamento sem pedido.",
+       "es": "Pago doble: la operación era lenta, los clientes repitieron la solicitud, y no hay clave de idempotencia. El código también cobra antes de guardar, así que un fallo en la base de datos deja un pago sin pedido."
+      },
+      {
+       "en": "Two smaller defects: `BackgroundTasks` keeps the invoice only in memory, and a restart loses it; and an unknown SKU returns `None`, so the comparison fails with 500 instead of 404.",
+       "pt-BR": "Dois defeitos menores: `BackgroundTasks` guarda a fatura só na memória, e um reinício a perde; e um SKU desconhecido retorna `None`, então a comparação falha com 500 em vez de 404.",
+       "es": "Dos defectos menores: `BackgroundTasks` guarda la factura solo en memoria, y un reinicio la pierde; y un SKU desconocido devuelve `None`, así que la comparación falla con 500 en lugar de 404."
+      },
+      {
+       "en": "Correction, the request: use `def` and require an `Idempotency-Key`, unique for each customer. One short transaction saves the order as `pending`, a job for the payment, and the stock with `UPDATE product SET quantity = quantity - :n WHERE sku = :sku AND quantity >= :n`. If no row changes, answer 404 or 409. A repeated key returns the same order.",
+       "pt-BR": "Correção, a requisição: usar `def` e exigir uma `Idempotency-Key`, única por cliente. Uma transação curta grava o pedido como `pending`, um job para o pagamento, e o estoque com `UPDATE product SET quantity = quantity - :n WHERE sku = :sku AND quantity >= :n`. Se nenhuma linha muda, responder 404 ou 409. Uma chave repetida devolve o mesmo pedido.",
+       "es": "Corrección, la solicitud: usar `def` y exigir una `Idempotency-Key`, única por cliente. Una transacción corta guarda el pedido como `pending`, un job para el pago, y el stock con `UPDATE product SET quantity = quantity - :n WHERE sku = :sku AND quantity >= :n`. Si no cambia ninguna fila, responder 404 o 409. Una clave repetida devuelve el mismo pedido."
+      },
+      {
+       "en": "Correction, the payment: a separate worker calls `charge` with a time limit and sends the same key to the payment service. With success, it marks the order as `paid` and creates the job of the invoice. With a refusal, it cancels the order and returns the units. When the result is unknown, it asks the payment service before trying again.",
+       "pt-BR": "Correção, o pagamento: um worker separado chama `charge` com um limite de tempo e envia a mesma chave ao serviço de pagamento. Com sucesso, marca o pedido como `paid` e cria o job da fatura. Com uma recusa, cancela o pedido e devolve as unidades. Quando o resultado é desconhecido, consulta o serviço de pagamento antes de tentar de novo.",
+       "es": "Corrección, el pago: un worker separado llama a `charge` con un límite de tiempo y envía la misma clave al servicio de pago. Con éxito, marca el pedido como `paid` y crea el job de la factura. Con un rechazo, cancela el pedido y devuelve las unidades. Cuando el resultado es desconocido, consulta al servicio de pago antes de intentarlo otra vez."
+      },
+      {
+       "en": "Before turning it on again, I test two simultaneous orders for the last unit and the same key sent twice. Then I open it to a small part of the customers and watch the payments for each order.",
+       "pt-BR": "Antes de religar, testo dois pedidos simultâneos para a última unidade e a mesma chave enviada duas vezes. Depois abro para uma pequena parte dos clientes e acompanho os pagamentos por pedido.",
+       "es": "Antes de activarla otra vez, pruebo dos pedidos simultáneos para la última unidad y la misma clave enviada dos veces. Después la abro a una pequeña parte de los clientes y vigilo los pagos por pedido."
       }
      ],
      "code": [
@@ -560,6 +815,43 @@
        "pt-BR": "Diz como observar, recuperar e publicar, e o que fica fora da primeira versão",
        "es": "Dice cómo observar, recuperar y publicar, y qué queda fuera de la primera versión"
       }
+     ],
+     "answer": [
+      {
+       "en": "Questions first: how many requests and changes per second, and at which time? Can a warehouse work without the network? Can the application show a quantity that is some seconds old? Which partners only read, and which stock can each one change? Who decides when two numbers are different?",
+       "pt-BR": "Primeiro as perguntas: quantas requisições e alterações por segundo, e em que horário? Um depósito pode trabalhar sem rede? O aplicativo pode mostrar uma quantidade de alguns segundos atrás? Quais parceiros só leem, e qual estoque cada um pode alterar? Quem decide quando dois números são diferentes?",
+       "es": "Primero las preguntas: ¿cuántas solicitudes y cambios por segundo, y a qué hora? ¿Un almacén puede trabajar sin red? ¿La aplicación puede mostrar una cantidad de hace algunos segundos? ¿Qué socios solo leen, y qué stock puede cambiar cada uno? ¿Quién decide cuando dos números son diferentes?"
+      },
+      {
+       "en": "I assume 200 reads and 20 changes per second, a reading that can be five seconds old, and a sale that can never use a unit that does not exist. For this, one FastAPI service and one PostgreSQL database are enough; I would not start with microservices.",
+       "pt-BR": "Suponho 200 leituras e 20 alterações por segundo, uma leitura que pode ter cinco segundos de atraso, e uma venda que nunca pode usar uma unidade que não existe. Para isso, um serviço FastAPI e um banco PostgreSQL bastam; eu não começaria com microsserviços.",
+       "es": "Supongo 200 lecturas y 20 cambios por segundo, una lectura que puede tener cinco segundos de retraso, y una venta que nunca puede usar una unidad que no existe. Para esto, un servicio FastAPI y una base de datos PostgreSQL bastan; yo no empezaría con microservicios."
+      },
+      {
+       "en": "Data: `movement` records each change, with warehouse, SKU, difference, reason, author and an idempotency key, and is never edited. `stock` has one row for each warehouse and SKU. The two change in the same transaction, and `stock` changes only if the result is not negative. A daily task compares the sum of the movements with `stock`. A transfer is two movements with the same number.",
+       "pt-BR": "Dados: `movement` registra cada alteração, com depósito, SKU, diferença, motivo, autor e uma chave de idempotência, e nunca é editado. `stock` tem uma linha por depósito e SKU. Os dois mudam na mesma transação, e `stock` só muda se o resultado não for negativo. Uma tarefa diária compara a soma dos movimentos com `stock`. Uma transferência são dois movimentos com o mesmo número.",
+       "es": "Datos: `movement` registra cada cambio, con almacén, SKU, diferencia, motivo, autor y una clave de idempotencia, y nunca se edita. `stock` tiene una fila por almacén y SKU. Los dos cambian en la misma transacción, y `stock` solo cambia si el resultado no es negativo. Una tarea diaria compara la suma de los movimientos con `stock`. Una transferencia son dos movimientos con el mismo número."
+      },
+      {
+       "en": "Access: each partner has its own credentials, short tokens, scopes such as `stock:read` and `stock:write`, and a list of warehouses. The query filters by that list, so a partner cannot reach the stock of another. The limit of requests is for each partner, with 429 and `Retry-After`. In the application, a person signs in; the application does not carry a secret.",
+       "pt-BR": "Acesso: cada parceiro tem as próprias credenciais, tokens curtos, scopes como `stock:read` e `stock:write`, e uma lista de depósitos. A consulta filtra por essa lista, então um parceiro não alcança o estoque de outro. O limite de requisições é por parceiro, com 429 e `Retry-After`. No aplicativo, uma pessoa faz login; o aplicativo não carrega um segredo.",
+       "es": "Acceso: cada socio tiene sus propias credenciales, tokens cortos, scopes como `stock:read` y `stock:write`, y una lista de almacenes. La consulta filtra por esa lista, así que un socio no alcanza el stock de otro. El límite de solicitudes es por socio, con 429 y `Retry-After`. En la aplicación, una persona inicia sesión; la aplicación no lleva un secreto."
+      },
+      {
+       "en": "Contract: `/v1` with OpenAPI, and CI compares the new document with the published one. A new optional field stays in `/v1`; a change that breaks clients creates `/v2`, with six months for the partners to move and a measure of who still uses the old one. Changes in stock go out as signed webhooks, sent from an outbox table, and `GET /v1/movements?after=...` recovers what a partner lost.",
+       "pt-BR": "Contrato: `/v1` com OpenAPI, e o CI compara o documento novo com o publicado. Um campo opcional novo fica em `/v1`; uma mudança que quebra clientes cria `/v2`, com seis meses para os parceiros migrarem e uma medida de quem ainda usa a antiga. As mudanças de estoque saem como webhooks assinados, enviados a partir de uma tabela outbox, e `GET /v1/movements?after=...` recupera o que um parceiro perdeu.",
+       "es": "Contrato: `/v1` con OpenAPI, y CI compara el documento nuevo con el publicado. Un campo opcional nuevo queda en `/v1`; un cambio que rompe clientes crea `/v2`, con seis meses para que los socios migren y una medida de quién usa todavía la antigua. Los cambios de stock salen como webhooks firmados, enviados desde una tabla outbox, y `GET /v1/movements?after=...` recupera lo que un socio perdió."
+      },
+      {
+       "en": "Operation: a request ID in every log, and metrics of rate, errors and time for each partner, plus the age of the oldest webhook that was not sent. Continuous backup, with a restoration tested every month. Migrations in compatible steps, and publication first to one instance and one partner, with an easy way back.",
+       "pt-BR": "Operação: um ID de requisição em todo log, e métricas de taxa, erros e tempo por parceiro, além da idade do webhook mais antigo não enviado. Backup contínuo, com uma restauração testada todo mês. Migrações em etapas compatíveis, e publicação primeiro em uma instância e um parceiro, com uma volta fácil.",
+       "es": "Operación: un ID de solicitud en cada log, y métricas de tasa, errores y tiempo por socio, además de la antigüedad del webhook más viejo sin enviar. Backup continuo, con una restauración probada cada mes. Migraciones en pasos compatibles, y publicación primero en una instancia y un socio, con una vuelta atrás fácil."
+      },
+      {
+       "en": "Out of the first version: work without the network in the warehouses, prediction of demand, several regions and GraphQL. The first version has one warehouse and two partners. The risk that worries me most is a wrong initial count, so I would count the products before the start.",
+       "pt-BR": "Fora da primeira versão: trabalho sem rede nos depósitos, previsão de demanda, várias regiões e GraphQL. A primeira versão tem um depósito e dois parceiros. O risco que mais me preocupa é uma contagem inicial errada, então eu contaria os produtos antes do início.",
+       "es": "Fuera de la primera versión: trabajo sin red en los almacenes, predicción de demanda, varias regiones y GraphQL. La primera versión tiene un almacén y dos socios. El riesgo que más me preocupa es un conteo inicial incorrecto, así que contaría los productos antes del inicio."
+      }
      ]
     },
     {
@@ -580,6 +872,23 @@
        "en": "Asks questions that show interest in how the team works",
        "pt-BR": "Faz perguntas que mostram interesse em como a equipe trabalha",
        "es": "Hace preguntas que muestran interés en cómo trabaja el equipo"
+      }
+     ],
+     "answer": [
+      {
+       "en": "Tell me about the last incident: who could decide during it, and what is different today because of it?",
+       "pt-BR": "Conte sobre o último incidente: quem podia decidir durante ele, e o que é diferente hoje por causa dele?",
+       "es": "Cuéntame sobre el último incidente: ¿quién podía decidir durante él, y qué es diferente hoy a causa de él?"
+      },
+      {
+       "en": "What do you expect from this position in six months: decisions of architecture, support to other people, or both? How would we know that it is going well?",
+       "pt-BR": "O que vocês esperam desta posição em seis meses: decisões de arquitetura, apoio a outras pessoas, ou os dois? Como saberíamos que está indo bem?",
+       "es": "¿Qué esperan de este puesto en seis meses: decisiones de arquitectura, apoyo a otras personas, o ambas cosas? ¿Cómo sabríamos que va bien?"
+      },
+      {
+       "en": "These questions show if the team learns from its problems and if the responsibility comes with the power to decide.",
+       "pt-BR": "Essas perguntas mostram se o time aprende com os problemas e se a responsabilidade vem com o poder de decidir.",
+       "es": "Estas preguntas muestran si el equipo aprende de sus problemas y si la responsabilidad viene con el poder de decidir."
       }
      ]
     }
