@@ -10,6 +10,7 @@ The first version has the complete curriculum in three languages, the Inventory 
 
 ### Development history
 
+- Version 1.0.0 published on 2026-12-23 (`d1bb4a7`). The reference lock now names the release.
 - Sprint 21 candidate: release notes in three languages, with their numbers compared with the curriculum, and the version in the README; no change in the curriculum.
 - Sprint 20 merged (`126aba1`).
 - Sprint 20 candidate: README in the standard of the Learning Hub in three languages, a generated page with the 106 entries and an offline check of titles, links, counts and versions; no new dependency.

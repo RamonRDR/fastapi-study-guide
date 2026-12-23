@@ -1,8 +1,8 @@
 {
   "lockVersion": "1.0.0",
   "guideId": "fastapi-study-guide",
-  "revision": "211588b9790a5e4eee51541c0ffa5005cad4b45a",
-  "tree": "cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26",
+  "revision": "d1bb4a77bfd2480849cd7ad2f5ff95f77429238a",
+  "tree": "1a26171c122a07c8f183e271a92fae760ebb08aa",
   "versions": {
     "manifest": "0.1.0",
     "inventoryService": "0.1.0"

@@ -2,7 +2,7 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
-Estado atual: Sprint 01 encerrada; só o AC-01.03 continua aberto até a release.
+Estado atual: Sprint 01 encerrada; o AC-01.03 foi fechado antes da release v1.0.0.
 
 Baseline verificada em 2026-12-21 pela API do GitHub: repositório público, licença MIT, branch padrão `main`. O commit raiz `dc78d8d` foi criado pelo GitHub junto com o repositório (só o README, assinatura válida), com autoria noreply. A pedido do mantenedor, em 2026-12-21, os arquivos de criação que faltavam no commit raiz (o `LICENSE` MIT e o modelo `.gitignore` Python do GitHub) foram enviados direto para a `main` como `c0a1807`, antes de existir qualquer ruleset, com autoria noreply e sem assinatura. A descrição, o site e os seis topics iniciais (fastapi, learning-hub, multilingual, open-source, python, study-guide) foram definidos pelo mantenedor e lidos de volta. Configurações: só squash merge, exclusão automática de branches ligada, auto-merge desligado. O mantenedor criou o ruleset ativo `main protection` (30138579) antes do bootstrap: alvo na branch padrão, lista de bypass vazia, exclusão e force push bloqueados, PR obrigatório com zero aprovações e threads de revisão resolvidas, squash como único método de merge, histórico linear e uma regra de status checks obrigatórios com lista vazia e política não estrita até os nomes reais existirem; a 01C adiciona os checks e liga a política estrita. Zero PRs, execuções de workflow, tags ou releases antes do bootstrap. Nenhuma release, tag, ativação de consumidor ou alteração entre repositórios está autorizada.
 

@@ -10,6 +10,7 @@ La primera versión tiene el currículo completo en tres idiomas, el Inventory S
 
 ### Historial de desarrollo
 
+- Versión 1.0.0 publicada el 2026-12-23 (`d1bb4a7`). El lock de referencia ahora apunta a la release.
 - Candidato del Sprint 21: notas de la release en tres idiomas, con los números comparados con el currículo, y la versión en el README; ningún cambio en el currículo.
 - Sprint 20 fusionado (`126aba1`).
 - Candidato del Sprint 20: README en el estándar del Learning Hub en tres idiomas, una página generada con las 106 entradas y una comprobación sin conexión de títulos, enlaces, conteos y versiones; ninguna dependencia nueva.

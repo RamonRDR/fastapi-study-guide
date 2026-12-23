@@ -2,7 +2,7 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
-Current state: Sprint 01 closed; only AC-01.03 stays open until the release.
+Current state: Sprint 01 closed; AC-01.03 was closed before the release v1.0.0.
 
 Baseline verified 2026-12-21 through the GitHub API: public repository, MIT license, default branch `main`. The root commit `dc78d8d` was created by GitHub with the repository (README only, signature valid) and noreply authorship. At the maintainer's request on 2026-12-21, the creation files that the root commit lacked (MIT `LICENSE` and the GitHub Python `.gitignore` template) were pushed directly to `main` as `c0a1807`, before any ruleset existed, with noreply authorship and no signature. Description, website and six initial topics (fastapi, learning-hub, multilingual, open-source, python, study-guide) were set by the maintainer and read back. Settings: squash merge only, automatic deletion of head branches on, auto-merge off. The maintainer created the active ruleset `main protection` (30138579) before the bootstrap: default branch target, empty bypass list, deletion and force push blocked, pull request required with zero approvals and resolved review threads, squash as the only merge method, linear history, and a required status checks rule with an empty check list and non-strict policy until the real names exist; 01C adds the checks and turns the strict policy on. Zero pull requests, workflow runs, tags or releases before the bootstrap. No release, tag, consumer activation or cross-repository change is authorized.
 

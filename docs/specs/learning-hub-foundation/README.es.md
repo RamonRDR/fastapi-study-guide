@@ -6,7 +6,7 @@ Alcance: el lado de la guía en la integración con el Learning Hub, y nada más
 
 ## Contenido fijado
 
-El lock de referencia apunta a `main` después del Sprint 16: commit `211588b9790a5e4eee51541c0ffa5005cad4b45a`, tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`, 748 archivos regulares y 3.111.558 bytes, con 13 módulos y 106 entradas publicadas. Fija los IDs de blob de Git de ocho archivos de datos, el manifiesto 0.1.0 y el contrato 0.1.0 del Inventory Service. Es un dato para las pruebas y el CI, no un lock activo de un sitio, y no apunta al commit que lo agrega.
+El lock de referencia apunta a la release v1.0.0: commit `d1bb4a77bfd2480849cd7ad2f5ff95f77429238a`, tree `1a26171c122a07c8f183e271a92fae760ebb08aa`, 830 archivos regulares y 3.919.653 bytes, con 13 módulos y 106 entradas publicadas. Hasta la release, apuntaba a `main` después del Sprint 16 (`211588b`); los ocho IDs de blob son los mismos en los dos commits. Fija los IDs de blob de Git de ocho archivos de datos, el manifiesto 0.1.0 y el contrato 0.1.0 del Inventory Service. Es un dato para las pruebas y el CI, no un lock activo de un sitio, y no apunta al commit que lo agrega.
 
 ## Alcance de la evidencia
 
