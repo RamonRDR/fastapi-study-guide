@@ -11,6 +11,7 @@ The first version has the complete curriculum in three languages, the Inventory 
 ### Development history
 
 - Sprint 21 candidate: release notes in three languages, with their numbers compared with the curriculum, and the version in the README; no change in the curriculum.
+- Sprint 20 merged (`126aba1`).
 - Sprint 20 candidate: README in the standard of the Learning Hub in three languages, a generated page with the 106 entries and an offline check of titles, links, counts and versions; no new dependency.
 - Sprint 19 merged (`38cf858`).
 - Sprint 19 candidate: visual identity V1, with a pink lightning bolt chosen by the maintainer, 22 original files, 21 shared badges and an offline check of files, origin and card numbers; no new dependency.

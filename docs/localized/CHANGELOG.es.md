@@ -11,6 +11,7 @@ La primera versión tiene el currículo completo en tres idiomas, el Inventory S
 ### Historial de desarrollo
 
 - Candidato del Sprint 21: notas de la release en tres idiomas, con los números comparados con el currículo, y la versión en el README; ningún cambio en el currículo.
+- Sprint 20 fusionado (`126aba1`).
 - Candidato del Sprint 20: README en el estándar del Learning Hub en tres idiomas, una página generada con las 106 entradas y una comprobación sin conexión de títulos, enlaces, conteos y versiones; ninguna dependencia nueva.
 - Sprint 19 fusionado (`38cf858`).
 - Candidato del Sprint 19: identidad visual V1, con un rayo rosa elegido por el mantenedor, 22 archivos originales, 21 badges compartidos y una comprobación sin conexión de archivos, origen y números de la tarjeta; ninguna dependencia nueva.

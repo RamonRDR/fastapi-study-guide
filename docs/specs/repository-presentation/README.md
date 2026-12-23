@@ -20,15 +20,19 @@ Not verified: the images of shields.io and GitHub, which come from outside the r
 
 ## Acceptance criteria
 
-- [ ] AC-20.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-20.02 · README in three languages with the same structure
-- [ ] AC-20.03 · Slogan, banner, language buttons and links to the Learning Hub and the guides
-- [ ] AC-20.04 · Technical badges with verifiable evidence and no false claim
-- [ ] AC-20.05 · Table with the 13 modules, first entries and counts from the manifest
-- [ ] AC-20.06 · Page with the 106 entries in three languages
-- [ ] AC-20.07 · How to study, prerequisites and safe use explained
-- [ ] AC-20.08 · No affiliation claim, and authorship and license visible
-- [ ] AC-20.09 · HTML and external addresses limited to the exact generated parts
-- [ ] AC-20.10 · Tests of the check for changed, missing and duplicated parts
-- [ ] AC-20.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
-- [ ] AC-20.12 · Authorized squash and post-merge closure
+- [x] AC-20.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-20.02 · README in three languages with the same structure
+- [x] AC-20.03 · Slogan, banner, language buttons and links to the Learning Hub and the guides
+- [x] AC-20.04 · Technical badges with verifiable evidence and no false claim
+- [x] AC-20.05 · Table with the 13 modules, first entries and counts from the manifest
+- [x] AC-20.06 · Page with the 106 entries in three languages
+- [x] AC-20.07 · How to study, prerequisites and safe use explained
+- [x] AC-20.08 · No affiliation claim, and authorship and license visible
+- [x] AC-20.09 · HTML and external addresses limited to the exact generated parts
+- [x] AC-20.10 · Tests of the check for changed, missing and duplicated parts
+- [x] AC-20.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
+- [x] AC-20.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #22 (HEAD `24abc0e`) passed the required checks (run 51205374804, attempt 1), Codex Review on its exact HEAD after one fixed finding, and the separate audit. It was squashed with explicit authorization as `126aba1372d3c5904c00fcbb4de8add9a044858b` (tree `ae97e236e7ce845574576f71a4615c3f8789d04c`). Post-merge CI passed (run 51206407283, attempt 1).

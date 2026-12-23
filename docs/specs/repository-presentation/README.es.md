@@ -20,15 +20,19 @@ Sin verificar: las imágenes de shields.io y GitHub, que vienen de fuera del rep
 
 ## Criterios de aceptación
 
-- [ ] AC-20.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-20.02 · README en tres idiomas con la misma estructura
-- [ ] AC-20.03 · Eslogan, banner, botones de idioma y enlaces al Learning Hub y a las guías
-- [ ] AC-20.04 · Badges técnicos con evidencia verificable y sin afirmaciones falsas
-- [ ] AC-20.05 · Tabla con los 13 módulos, primeras entradas y conteos del manifiesto
-- [ ] AC-20.06 · Página con las 106 entradas en tres idiomas
-- [ ] AC-20.07 · Cómo estudiar, requisitos y uso seguro explicados
-- [ ] AC-20.08 · Sin alegar afiliación, con autoría y licencia visibles
-- [ ] AC-20.09 · HTML y direcciones externas limitados a las partes generadas exactas
-- [ ] AC-20.10 · Pruebas de la comprobación para partes modificadas, ausentes y duplicadas
-- [ ] AC-20.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-20.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-20.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-20.02 · README en tres idiomas con la misma estructura
+- [x] AC-20.03 · Eslogan, banner, botones de idioma y enlaces al Learning Hub y a las guías
+- [x] AC-20.04 · Badges técnicos con evidencia verificable y sin afirmaciones falsas
+- [x] AC-20.05 · Tabla con los 13 módulos, primeras entradas y conteos del manifiesto
+- [x] AC-20.06 · Página con las 106 entradas en tres idiomas
+- [x] AC-20.07 · Cómo estudiar, requisitos y uso seguro explicados
+- [x] AC-20.08 · Sin alegar afiliación, con autoría y licencia visibles
+- [x] AC-20.09 · HTML y direcciones externas limitados a las partes generadas exactas
+- [x] AC-20.10 · Pruebas de la comprobación para partes modificadas, ausentes y duplicadas
+- [x] AC-20.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-20.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #22 (HEAD `24abc0e`) pasó los checks obligatorios (run 51205374804, intento 1), el Codex Review del HEAD exacto tras un hallazgo corregido y la auditoría separada. Se fusionó por squash con autorización explícita como `126aba1372d3c5904c00fcbb4de8add9a044858b` (tree `ae97e236e7ce845574576f71a4615c3f8789d04c`). El CI posterior al merge pasó (run 51206407283, intento 1).
