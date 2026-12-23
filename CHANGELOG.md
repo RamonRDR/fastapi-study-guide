@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- CI: runs only on Ubuntu and Windows. The macOS job and the weekly run were removed, because GitHub often had no macOS runner available ([ADR-0010](docs/adr/0010-platform-compatibility.md)). macOS is no longer verified. Lessons, tags and releases are unchanged.
 - Learning Hub integration: the guide is registered in the Learning Hub, and the other guides and the maintainer's profile link to it. The README has a link to a new [related guides register](docs/specs/learning-hub-foundation/related-guides.md), which maps its topics to the other five guides. Lessons, catalogs, the tag and the release are unchanged.
 
 ## 1.0.0

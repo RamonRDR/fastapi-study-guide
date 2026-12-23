@@ -46,7 +46,7 @@
   <a href="requirements/runtime.txt"><img alt="FastAPI 0.168.4" src="https://img.shields.io/badge/FastAPI-0.168.4-BE185D" /></a>
   <a href="requirements/runtime.txt"><img alt="Pydantic 2.14.4" src="https://img.shields.io/badge/Pydantic-2.14.4-BE185D" /></a>
   <a href="requirements/runtime.txt"><img alt="SQLAlchemy 2.1.10" src="https://img.shields.io/badge/SQLAlchemy-2.1.10-176B87" /></a>
-  <a href="docs/adr/0010-platform-compatibility.md"><img alt="Platforms Ubuntu · Windows · macOS" src="https://img.shields.io/badge/Platforms-Ubuntu%20%C2%B7%20Windows%20%C2%B7%20macOS-334155" /></a>
+  <a href="docs/adr/0010-platform-compatibility.md"><img alt="Platforms Ubuntu · Windows" src="https://img.shields.io/badge/Platforms-Ubuntu%20%C2%B7%20Windows-334155" /></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml"><img alt="GitHub Actions Quality" src="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml/badge.svg?branch=main" /></a>
 </p>
@@ -66,7 +66,6 @@
 <p align="center">
   <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Ubuntu 162 PASS" src="https://img.shields.io/badge/Ubuntu-162%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Windows 162 PASS" src="https://img.shields.io/badge/Windows-162%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml"><img alt="macOS weekly run" src="https://img.shields.io/badge/macOS-weekly%20run-334155" /></a>
 </p>
 
 <hr />
@@ -88,7 +87,7 @@
   <a href="reference/path-operation-parameters/README.md"><img alt="Reference entries 100" src="https://img.shields.io/badge/Reference%20entries-100-BE185D" /></a>
 </p>
 
-<sub>Verified quality snapshot: <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530">GitHub Actions run 51204284530</a> on tree 88e1dc32, main 38cf858, 2026-12-23 UTC. Counts are snapshots, not live metrics. Ubuntu and Windows run the same 162 tests, 129 of the repository and 33 with FastAPI; do not sum the systems. macOS runs once a week and before each release.</sub>
+<sub>Verified quality snapshot: <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530">GitHub Actions run 51204284530</a> on tree 88e1dc32, main 38cf858, 2026-12-23 UTC. Counts are snapshots, not live metrics. Ubuntu and Windows run the same 162 tests, 129 of the repository and 33 with FastAPI; do not sum the systems.</sub>
 <!-- technical-badges:end -->
 
 </div>

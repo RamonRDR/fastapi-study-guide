@@ -10,4 +10,6 @@ Revisión del 2026-12-22, aceptada solo después de su squash autorizado: Ubuntu
 
 Excepción del 2026-12-23, aceptada por el mantenedor para la v1.0.0: en la ejecución manual del commit de la release (run 51210635523), Ubuntu y Windows pasaron por completo y, en macOS, Repository Quality pasó, pero FastAPI Smoke no empezó en tres intentos, porque GitHub no tenía un runner de macOS disponible. El mismo job había pasado en macOS en el Sprint 18 (run 51198523237), y nada de lo que ejecuta cambió después. La regla sigue igual para las próximas releases.
 
+Segunda revisión del 2026-12-23, aceptada solo después del squash autorizado: macOS sale del CI. Repository Quality y FastAPI Smoke se ejecutan en Ubuntu y Windows en cada pull request, en `main` y en ejecuciones manuales; no hay ejecución semanal. Esto reemplaza las reglas de macOS de la revisión anterior. Motivo: los jobs de macOS quedaban esperando un runner y retenían las releases. Consecuencia: un error que solo ocurre en macOS puede no encontrarse, y macOS queda sin verificar de ahora en adelante. Una release necesita que el commit exacto pase en Ubuntu y Windows. Los resultados anteriores en macOS quedan como evidencia histórica.
+
 Revisar mediante un ADR revisado; preservar las revisiones anteriores.

@@ -14,7 +14,7 @@ El HTML sigue prohibido en la guía. La única excepción es la parte generada e
 
 ## Alcance de la evidencia
 
-Los números de pruebas en los badges son un snapshot de una ejecución en `main`, con enlace y fecha; no cambian solos. El badge de macOS no tiene número: ese sistema se ejecuta una vez por semana y antes de cada release ([ADR-0010](../../adr/0010-platform-compatibility.es.md)).
+Los números de pruebas en los badges son un snapshot de una ejecución en `main`, con enlace y fecha; no cambian solos. macOS no tiene badge, porque el CI no se ejecuta en ese sistema ([ADR-0010](../../adr/0010-platform-compatibility.es.md)).
 
 Sin verificar: las imágenes de shields.io y GitHub, que vienen de fuera del repositorio, y el aspecto del README en cada aplicación. Los topics y la imagen de vista previa son configuraciones de GitHub que solo el mantenedor puede guardar.
 
