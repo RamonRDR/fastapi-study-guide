@@ -2,8 +2,15 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Sin publicar
+## 1.0.0
 
+[Notas de la release](../releases/v1.0.0.es.md)
+
+La primera versión tiene el currículo completo en tres idiomas, el Inventory Service y sus carpetas de práctica, los proyectos, la referencia, las evaluaciones, el contrato de integración y la identidad visual V1.
+
+### Historial de desarrollo
+
+- Candidato del Sprint 21: notas de la release en tres idiomas, con los números comparados con el currículo, y la versión en el README; ningún cambio en el currículo.
 - Candidato del Sprint 20: README en el estándar del Learning Hub en tres idiomas, una página generada con las 106 entradas y una comprobación sin conexión de títulos, enlaces, conteos y versiones; ninguna dependencia nueva.
 - Sprint 19 fusionado (`38cf858`).
 - Candidato del Sprint 19: identidad visual V1, con un rayo rosa elegido por el mantenedor, 22 archivos originales, 21 badges compartidos y una comprobación sin conexión de archivos, origen y números de la tarjeta; ninguna dependencia nueva.

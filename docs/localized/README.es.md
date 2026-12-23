@@ -125,7 +125,7 @@ Puedes leer la guía en el navegador. Para ejecutar los ejemplos, necesitas Git,
 
 Módulos: 13 · Entradas publicadas: 106 · Proyectos: 8 · Quizzes: 36 · Desafíos: 12 · Preguntas técnicas: 24 · Simulaciones: 3
 
-Estado: versión 1.0.0 en preparación, aún sin release.
+Versión 1.0.0 · [Notas de la release](../releases/v1.0.0.es.md)
 
 ## Identidad visual
 

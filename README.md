@@ -125,7 +125,7 @@ You can read the guide in a browser. To run the examples, you need Git, Python 3
 
 Modules: 13 · Published entries: 106 · Projects: 8 · Quizzes: 36 · Challenges: 12 · Interview questions: 24 · Mock interviews: 3
 
-Status: version 1.0.0 in preparation, no release yet.
+Version 1.0.0 · [Release notes](docs/releases/v1.0.0.md)
 
 ## Visual identity
 
