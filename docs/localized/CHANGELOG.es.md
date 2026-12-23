@@ -4,6 +4,7 @@
 
 ## No publicado
 
+- CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0010](../adr/0010-platform-compatibility.es.md)). macOS ya no se verifica. Las lecciones, las tags y las releases no cambian.
 - Integración con el Learning Hub: la guía está registrada en el Learning Hub, y las otras guías y el perfil del mantenedor tienen enlaces a ella. El README tiene un enlace a un nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md), que relaciona sus temas con las otras cinco guías. Las lecciones, los catálogos, la etiqueta y la release no cambian.
 
 ## 1.0.0

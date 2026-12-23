@@ -14,7 +14,7 @@ Raw HTML stays forbidden in the guide. The only exception is the exact generated
 
 ## Evidence scope
 
-The numbers of tests in the badges are a snapshot of one run on `main`, with its link and date; they do not change by themselves. The badge of macOS has no number: this system runs once a week and before each release ([ADR-0010](../../adr/0010-platform-compatibility.md)).
+The numbers of tests in the badges are a snapshot of one run on `main`, with its link and date; they do not change by themselves. macOS has no badge, because CI does not run on it ([ADR-0010](../../adr/0010-platform-compatibility.md)).
 
 Not verified: the images of shields.io and GitHub, which come from outside the repository, and how the README looks in every application. The topics and the preview image are settings of GitHub that only the maintainer can save.
 

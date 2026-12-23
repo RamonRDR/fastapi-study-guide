@@ -63,8 +63,7 @@ LABELS = {
                    "Documentation &amp; Repository Integrity", "Engineering &amp; Development"),
         "snapshot": "Verified quality snapshot: {run} on tree {tree}, main {main}, {year}-{month}-{day} UTC. "
                     "Counts are snapshots, not live metrics. Ubuntu and Windows run the same {tests} tests, {unit} of "
-                    "the repository and {runtime} with FastAPI; do not sum the systems. macOS runs once a week and "
-                    "before each release.",
+                    "the repository and {runtime} with FastAPI; do not sum the systems.",
         "table": ("ID", "Module", "First entry", "Entries"),
         "totals": ("Modules", "Published entries", "Projects", "Quizzes", "Challenges",
                    "Interview questions", "Mock interviews"),
@@ -83,8 +82,7 @@ LABELS = {
                    "Documentação e integridade do repositório", "Engenharia e desenvolvimento"),
         "snapshot": "Snapshot de qualidade verificado: {run} na árvore {tree}, main {main}, {day}/{month}/{year} UTC. "
                     "Contagens são snapshots, não métricas ao vivo. Ubuntu e Windows executam os mesmos {tests} testes, "
-                    "{unit} do repositório e {runtime} com o FastAPI; não some os sistemas. O macOS executa uma vez por "
-                    "semana e antes de cada release.",
+                    "{unit} do repositório e {runtime} com o FastAPI; não some os sistemas.",
         "table": ("ID", "Módulo", "Primeira entrada", "Entradas"),
         "totals": ("Módulos", "Entradas publicadas", "Projetos", "Quizzes", "Desafios",
                    "Perguntas técnicas", "Simulados"),
@@ -103,8 +101,7 @@ LABELS = {
                    "Documentación e integridad del repositorio", "Ingeniería y desarrollo"),
         "snapshot": "Snapshot de calidad verificado: {run} en el árbol {tree}, main {main}, {day}/{month}/{year} UTC. "
                     "Los conteos son snapshots, no métricas en vivo. Ubuntu y Windows ejecutan las mismas {tests} pruebas, "
-                    "{unit} del repositorio y {runtime} con FastAPI; no sumes los sistemas. macOS se ejecuta una vez por "
-                    "semana y antes de cada release.",
+                    "{unit} del repositorio y {runtime} con FastAPI; no sumes los sistemas.",
         "table": ("ID", "Módulo", "Primera entrada", "Entradas"),
         "totals": ("Módulos", "Entradas publicadas", "Proyectos", "Quizzes", "Desafíos",
                    "Preguntas técnicas", "Simulaciones"),
@@ -195,7 +192,7 @@ def header(locale):
             *(shield_badge(f"{name} {version(package)}", name, version(package), color, lock)
               for name, package, color in (("FastAPI", "fastapi", "BE185D"), ("Pydantic", "pydantic", "BE185D"),
                                            ("SQLAlchemy", "sqlalchemy", "176B87"))),
-            shield_badge("Platforms Ubuntu · Windows · macOS", "Platforms", "Ubuntu · Windows · macOS", "334155",
+            shield_badge("Platforms Ubuntu · Windows", "Platforms", "Ubuntu · Windows", "334155",
                          relative(locale, f"docs/adr/0010-platform-compatibility{SUFFIX[locale]}.md")),
             shield_badge("License MIT", "License", "MIT", "2E7D32", relative(locale, "LICENSE")),
             link(ACTIONS, f'<img alt="GitHub Actions Quality" src="{ACTIONS}/badge.svg?branch=main" />'),
@@ -209,7 +206,6 @@ def header(locale):
         (
             *(shield_badge(f"{system} {tests} PASS", system, f"{tests} PASS", "2E7D32", RUN_URL)
               for system in ("Ubuntu", "Windows")),
-            shield_badge("macOS weekly run", "macOS", "weekly run", "334155", ACTIONS),
         ),
         (
             shield_badge("Documentation EN · PT-BR · ES", "Documentation", "EN · PT--BR · ES", "176B87",
