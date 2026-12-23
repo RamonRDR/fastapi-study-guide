@@ -1,0 +1,62 @@
+{
+  "geometry": {
+    "repository": "RamonRDR/git-study-guide",
+    "revision": "8d0083b349da34e5a88eefe47d66951f8b80b675",
+    "path": "docs/assets/learning-hub/logo-mark.svg"
+  },
+  "layout": {
+    "repository": "RamonRDR/http-api-study-guide",
+    "revision": "fb1ca4a0aeba5781d10f99b313108cde43bcfc22"
+  },
+  "sharedSource": {
+    "repository": "RamonRDR/learning-hub",
+    "revision": "9a8fc23e0d4db566fcafd2fe4ab45dc589e076ea"
+  },
+  "sharedCopies": {
+    "docs/assets/language-badges/language-en-v2.svg": "83b8396dab24f70a11392abcab179b2f3986a0b0c1d593df34f2c6fca8739f40",
+    "docs/assets/language-badges/language-es-v2.svg": "5d972c578ae4476e39a4c1bc03410b794f5fe3d1a267f1cdb4680b491052db52",
+    "docs/assets/language-badges/language-pt-br-v2.svg": "abbd61dbf8eb290441118c1525bd452a4949918da7dc6ad77ec00aa9b6009fcf",
+    "docs/assets/learning-hub/badge-en.svg": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e",
+    "docs/assets/learning-hub/badge-es.svg": "9ee66b7848848e207f36589a0e0e72a18693d4e1244c6ce57dc470777cec019a",
+    "docs/assets/learning-hub/badge-pt-br.svg": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a",
+    "docs/assets/learning-hub/study-git-en.svg": "400f0e5be8d80f890811edd5805cc352461e5b1f4150b684d3866fc67dc1f414",
+    "docs/assets/learning-hub/study-git-es.svg": "59482a5e493044537b1a6523b1965bff748d8da2f834cdaa65d53299c5f72f66",
+    "docs/assets/learning-hub/study-git-pt-br.svg": "790bdfec450f31c7ace8e091758d6811be5e8e26095a65ee988f8b1c16082541",
+    "docs/assets/learning-hub/study-http-api-en.svg": "977ead265e5f53e797a7daa3013430f2454448a17b91cf9ddc563e65bd355108",
+    "docs/assets/learning-hub/study-http-api-es.svg": "4260430d40b3747b1af0888fb0a01fc18f1be4436322ec7dcfe8cad86baf8399",
+    "docs/assets/learning-hub/study-http-api-pt-br.svg": "e4ec028386fec2b959008e8295cb09415e9129236bc57fb28501e74c8551ab15",
+    "docs/assets/learning-hub/study-python-en.svg": "665258f974609fd88abb0000119ab29eb747fc2174a9b01013c73c6fc5589653",
+    "docs/assets/learning-hub/study-python-es.svg": "262931c97954a0b5a98e22a2125b967bcca5e62630e9c087526bfae96a59e133",
+    "docs/assets/learning-hub/study-python-pt-br.svg": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a",
+    "docs/assets/learning-hub/study-sql-en.svg": "d54684fe5f9b74a8610c0b6a661aa630fc7cf9c78f9c4549cbed0ea5400ccd8c",
+    "docs/assets/learning-hub/study-sql-es.svg": "5a85bf40643e5f4fb7df626c36dc4a896135ad9ad938a237f1f98f13cc2ee4a2",
+    "docs/assets/learning-hub/study-sql-pt-br.svg": "7ac6044aa4b90a1dabf572b66a68917fcf75cdfd2237d8cbf124b7c6182ea0f9",
+    "docs/assets/learning-hub/study-terminal-en.svg": "28c198e7ce2c283f40f2ef87b7677b682eec1784c24b4d4f47f96ac7e45f398f",
+    "docs/assets/learning-hub/study-terminal-es.svg": "ccc8eaa50c8f9e3a732401ce7f3c6bccd02e55d8e830eb45cbcc7360e719f7f0",
+    "docs/assets/learning-hub/study-terminal-pt-br.svg": "0aa194d25c8c4dcced08ac7e83bd3c28f05d3487d8fb2a8416360fa34943f99e"
+  },
+  "ownExports": {
+    "docs/assets/learning-hub/banner.png": "18caf96c86ed0f1344888c07e52a4a15bd5e08bbe2f9b654b2b74bac6ce10a05",
+    "docs/assets/learning-hub/banner.svg": "8a522ddefb609769b4b797ddbc0147f49d11103fd26296db94468758e40fa6ea",
+    "docs/assets/learning-hub/logo-mark-light.png": "e087997027dda9a964fb27b0c8a4e072b8ceadaa41f31934167f4e2ded95de0a",
+    "docs/assets/learning-hub/logo-mark-light.svg": "e2cce4ca96a35edad6203e619400a1702a67acc4bb1af368e26c2e7d2db44832",
+    "docs/assets/learning-hub/logo-mark-mono-dark.png": "86252dbb2e5b67c1b062dc02cb004718fbb7c1b5b05373e7cf481bc5bb1b52e1",
+    "docs/assets/learning-hub/logo-mark-mono-dark.svg": "8024faea93209c97aef39186f4c7079716654402754ca0e2d3cd955784948bc2",
+    "docs/assets/learning-hub/logo-mark-mono-light.png": "f15c789be07e5e7bee103ae79513ecd81192e97237d877e7f03f0efaaa7d396f",
+    "docs/assets/learning-hub/logo-mark-mono-light.svg": "184442db669d4c084a76c75db9aa5ce12076cfd1e9c65de127b580d15479b4c0",
+    "docs/assets/learning-hub/logo-mark.png": "d7602d6c75873f8df153b390633481f9cf493b7d937117dd9faaf1261d6b1e6a",
+    "docs/assets/learning-hub/logo-mark.svg": "7084c3589554ff1a6875d1ac9f36ad2028bcf646d85fe0a87050bd8834d0aefb",
+    "docs/assets/learning-hub/logo.png": "4f370a507b46d4c954b00b98f1bf72c0217898091e83534541e10e6af042cb34",
+    "docs/assets/learning-hub/logo.svg": "402707bf17626622657c3527dbb11a7278230ecda8b4cf80acee48f74afdef8f",
+    "docs/assets/learning-hub/repository-preview.png": "41543084044f81861dfb1dcb06cf7a34d1e72bac6f4ef4a5099d638f5a9cbdf8",
+    "docs/assets/learning-hub/repository-preview.svg": "5da2190a4c124b3241c4c9d4e0a2954c9f21b83a440a20417df8c67e2ab07363",
+    "docs/assets/learning-hub/study-fastapi-en.png": "42afe1ac1cc80f5d9165a870ad85fd9e70c817b7c968386af8d19a84986ae51e",
+    "docs/assets/learning-hub/study-fastapi-en.svg": "383afbf246e31bc8cef6d8862382e4de898a76a6e1433d9093b666ebff287291",
+    "docs/assets/learning-hub/study-fastapi-es.png": "a9d15c6f488d038f5f1757287f7fb159d1be40a7d6e1bf7a223f358295529942",
+    "docs/assets/learning-hub/study-fastapi-es.svg": "2d5b9d0ea9d3b6b3cb48471d246819e5697d6657061270cd5fb5a83837f65b01",
+    "docs/assets/learning-hub/study-fastapi-pt-br.png": "3b7e3d9eb3cb79facae6b904b19f325a1b2f3e6236bdfb5b9eb463ef67978737",
+    "docs/assets/learning-hub/study-fastapi-pt-br.svg": "a531fa9693aa26d42df56f090896e3a947a8ad9fa15e3d3671327dc0179bbd81",
+    "docs/assets/learning-hub/study-guide-card.png": "9553a324c00bcc51ac89eb78c95bc5a4242f43825980d23381e66834577220cf",
+    "docs/assets/learning-hub/study-guide-card.svg": "4741d9ce933f2aacfe6d1258dcd4c72c71c872651dddff7b4c72df1722f1a155"
+  }
+}

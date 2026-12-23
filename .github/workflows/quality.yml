@@ -53,6 +53,8 @@ jobs:
         run: python -m scripts.learning_hub_consumer --repository . --lock tests/fixtures/learning-hub/reference-lock.json
       - name: Languages, addresses and unfinished text (read-only)
         run: python -m scripts.curriculum_qa
+      - name: Visual identity files, origin and card numbers (offline)
+        run: python -m scripts.validate_assets
       - name: Unit tests (standard library only)
         env:
           LEARNING_HUB_REQUIRE_PIN: '1'

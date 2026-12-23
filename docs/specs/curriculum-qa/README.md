@@ -29,15 +29,19 @@ Not verified: every sentence outside the sections above, whether external docume
 
 ## Acceptance criteria
 
-- [ ] AC-18.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-18.02 · Trilingual specification with method, findings and limitations
-- [ ] AC-18.03 · Read-only check of every tracked Markdown file, in CI
-- [ ] AC-18.04 · The three languages have the same lines, headings, code blocks and inline code of the curriculum
-- [ ] AC-18.05 · Addresses inside the policy and no unfinished text
-- [ ] AC-18.06 · Human review recorded with its coverage
-- [ ] AC-18.07 · Each finding corrected in the languages that it affects
-- [ ] AC-18.08 · IDs, paths, examples, fixed cases, dependencies and reference lock unchanged
-- [ ] AC-18.09 · Tests of the check, with mutations
-- [ ] AC-18.10 · Manual run on Ubuntu, Windows and macOS, with the result in the pull request
-- [ ] AC-18.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
-- [ ] AC-18.12 · Authorized squash and post-merge closure
+- [x] AC-18.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-18.02 · Trilingual specification with method, findings and limitations
+- [x] AC-18.03 · Read-only check of every tracked Markdown file, in CI
+- [x] AC-18.04 · The three languages have the same lines, headings, code blocks and inline code of the curriculum
+- [x] AC-18.05 · Addresses inside the policy and no unfinished text
+- [x] AC-18.06 · Human review recorded with its coverage
+- [x] AC-18.07 · Each finding corrected in the languages that it affects
+- [x] AC-18.08 · IDs, paths, examples, fixed cases, dependencies and reference lock unchanged
+- [x] AC-18.09 · Tests of the check, with mutations
+- [x] AC-18.10 · Manual run on Ubuntu, Windows and macOS, with the result in the pull request
+- [x] AC-18.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
+- [x] AC-18.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #20 (HEAD `6cd13ef`) passed the required checks (run 51198208980, attempt 1), Codex Review on its exact HEAD with no findings, and the separate audit. It was squashed with explicit authorization as `022fcc185a918085db25e60609cf142e2479f980` (tree `8caa1d6f304ba3fa5241c3a910efc24ecf690e0f`). Post-merge CI passed (run 51201905181, attempt 1).

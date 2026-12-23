@@ -4,6 +4,8 @@
 
 ## Não lançado
 
+- Candidato da Sprint 19: identidade visual V1, com um raio rosa escolhido pelo mantenedor, 22 arquivos originais, 21 badges compartilhados e uma verificação offline de arquivos, origem e números do card; nenhuma dependência nova.
+- Sprint 18 mergeada (`022fcc1`).
 - Candidato da Sprint 18: revisão final do currículo nos três idiomas, com quatro correções nas lições (uma delas sobre CORS com credenciais), e uma verificação somente leitura de idiomas, endereços e texto inacabado no CI; nenhuma dependência nova.
 - Sprint 17 mergeada (`7799a14`).
 - Candidato da Sprint 17: contrato de integração com o Learning Hub 1.0.0, schema do lock de revisão, um consumidor somente leitura que confere um commit fixado sem executá-lo, e testes locais de rollback; nenhuma mudança no currículo e nenhuma dependência nova.
