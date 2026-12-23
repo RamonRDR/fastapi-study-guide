@@ -125,7 +125,7 @@ Você pode ler o guia no navegador. Para executar os exemplos, você precisa de 
 
 Módulos: 13 · Entradas publicadas: 106 · Projetos: 8 · Quizzes: 36 · Desafios: 12 · Perguntas técnicas: 24 · Simulados: 3
 
-Versão 1.0.0 · [Notas da release](../releases/v1.0.0.pt-BR.md)
+Versão 1.1.0 · [Notas da release](../releases/v1.1.0.pt-BR.md)
 
 ## Identidade visual
 

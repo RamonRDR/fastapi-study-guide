@@ -57,7 +57,7 @@ def required_groups():
          "docs/specs/repository-presentation/README",
          "docs/curriculum",
          "docs/specs/final-release/README",
-         "docs/releases/v1.0.0"] + [
+         "docs/releases/v1.0.0", "docs/releases/v1.1.0"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
