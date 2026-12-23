@@ -2,11 +2,11 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 01: 01A–01D encerradas; só o AC-01.03 continua aberto. Os itens marcados têm evidência registrada; o resto está pendente. Não confundir um arquivo ou CI verde com aceite final. O AC-01.03 continua aberto: a descrição, o site e os seis topics iniciais estão definidos, e o conjunto institucional completo de topics é aplicado antes da release, quando o conteúdo existir.
+Sprint 01: 01A–01D encerradas; todos os critérios foram atendidos. Os itens marcados têm evidência registrada; o resto está pendente. Não confundir um arquivo ou CI verde com aceite final. O AC-01.03 foi fechado em 2026-12-23: a descrição, o site, 15 topics e a imagem de preview foram conferidos no GitHub antes da release.
 
 - [x] AC-01.01 · Repositório público e slug correto
 - [x] AC-01.02 · Licença MIT e branch main
-- [ ] AC-01.03 · Descrição, site e topics pertinentes
+- [x] AC-01.03 · Descrição, site e topics pertinentes
 - [x] AC-01.04 · Baseline e autoria verificadas
 - [x] AC-01.05 · Constituição trilíngue
 - [x] AC-01.06 · Especificação trilíngue

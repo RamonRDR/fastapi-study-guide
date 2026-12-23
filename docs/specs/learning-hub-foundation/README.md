@@ -6,7 +6,7 @@ Scope: the guide side of the integration with the Learning Hub, and nothing else
 
 ## Pinned content
 
-The reference lock names `main` after Sprint 16: commit `211588b9790a5e4eee51541c0ffa5005cad4b45a`, tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`, 748 regular files and 3,111,558 bytes, with 13 modules and 106 published entries. It locks the Git blob IDs of eight data files, the manifest 0.1.0 and the Inventory Service contract 0.1.0. It is data for tests and CI, not an active lock of a site, and it does not name the commit that adds it.
+The reference lock names the release v1.0.0: commit `d1bb4a77bfd2480849cd7ad2f5ff95f77429238a`, tree `1a26171c122a07c8f183e271a92fae760ebb08aa`, 830 regular files and 3,919,653 bytes, with 13 modules and 106 published entries. It named `main` after Sprint 16 (`211588b`) until the release; the eight blob IDs are the same in the two commits. It locks the Git blob IDs of eight data files, the manifest 0.1.0 and the Inventory Service contract 0.1.0. It is data for tests and CI, not an active lock of a site, and it does not name the commit that adds it.
 
 ## Evidence scope
 

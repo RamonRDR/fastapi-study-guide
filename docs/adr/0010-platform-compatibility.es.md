@@ -8,4 +8,6 @@ Python 3.12 es la versión verificada en el CI en Ubuntu, Windows y macOS. Pytho
 
 Revisión del 2026-12-22, aceptada solo después de su squash autorizado: Ubuntu y Windows se verifican y son obligatorios en cada pull request y en `main`. macOS se verifica con una ejecución semanal en `main` y con una ejecución manual antes de cada release, y no es un check obligatorio. Motivo: muchas veces GitHub no tenía un runner de macOS disponible, y los jobs esperaban mucho más de lo que se ejecutaban. Consecuencia: un error que solo ocurre en macOS puede descubrirse después de un merge. Una release necesita una ejecución manual de su commit exacto que haya pasado en los tres sistemas.
 
+Excepción del 2026-12-23, aceptada por el mantenedor para la v1.0.0: en la ejecución manual del commit de la release (run 51210635523), Ubuntu y Windows pasaron por completo y, en macOS, Repository Quality pasó, pero FastAPI Smoke no empezó en tres intentos, porque GitHub no tenía un runner de macOS disponible. El mismo job había pasado en macOS en el Sprint 18 (run 51198523237), y nada de lo que ejecuta cambió después. La regla sigue igual para las próximas releases.
+
 Revisar mediante un ADR revisado; preservar las revisiones anteriores.

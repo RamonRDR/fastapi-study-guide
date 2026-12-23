@@ -6,7 +6,7 @@ Escopo: o lado do guia na integração com o Learning Hub, e nada mais. Esta spr
 
 ## Conteúdo fixado
 
-O lock de referência aponta para a `main` depois da Sprint 16: commit `211588b9790a5e4eee51541c0ffa5005cad4b45a`, tree `cc479aaf7fbdf770ef6c75afc83da0d9bb1f7c26`, 748 arquivos regulares e 3.111.558 bytes, com 13 módulos e 106 entradas publicadas. Ele trava os IDs de blob do Git de oito arquivos de dados, o manifesto 0.1.0 e o contrato 0.1.0 do Inventory Service. É um dado para testes e CI, não um lock ativo de um site, e não aponta para o commit que o adiciona.
+O lock de referência aponta para a release v1.0.0: commit `d1bb4a77bfd2480849cd7ad2f5ff95f77429238a`, tree `1a26171c122a07c8f183e271a92fae760ebb08aa`, 830 arquivos regulares e 3.919.653 bytes, com 13 módulos e 106 entradas publicadas. Até a release, ele apontava para a `main` depois da Sprint 16 (`211588b`); os oito IDs de blob são os mesmos nos dois commits. Ele trava os IDs de blob do Git de oito arquivos de dados, o manifesto 0.1.0 e o contrato 0.1.0 do Inventory Service. É um dado para testes e CI, não um lock ativo de um site, e não aponta para o commit que o adiciona.
 
 ## Escopo da evidência
 

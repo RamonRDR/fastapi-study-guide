@@ -2,11 +2,11 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 01: 01A–01D closed; only AC-01.03 stays open. Checked items have recorded evidence; everything else is pending. Do not equate a file or green CI with final acceptance. AC-01.03 stays open: the description, website and six initial topics are set, and the full institutional topic set is applied before the release, when the content exists.
+Sprint 01: 01A–01D closed; all the criteria are met. Checked items have recorded evidence; everything else is pending. Do not equate a file or green CI with final acceptance. AC-01.03 was closed on 2026-12-23: the description, the website, 15 topics and the preview image were read in GitHub before the release.
 
 - [x] AC-01.01 · Public repository and correct slug
 - [x] AC-01.02 · MIT license and main branch
-- [ ] AC-01.03 · Description, website and relevant topics
+- [x] AC-01.03 · Description, website and relevant topics
 - [x] AC-01.04 · Verified baseline and authorship
 - [x] AC-01.05 · Trilingual constitution
 - [x] AC-01.06 · Trilingual specification
