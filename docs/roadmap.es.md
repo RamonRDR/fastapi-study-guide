@@ -21,7 +21,7 @@
 - 16 · Simulacros de entrevista: completado ([especificación](specs/mock-interviews/README.es.md))
 - 17 · Fundación del Learning Hub: completado ([especificación](specs/learning-hub-foundation/README.es.md))
 - 18 · QA final del currículo: completado ([especificación](specs/curriculum-qa/README.es.md))
-- 19 · Identidad visual: en curso ([especificación](specs/visual-identity/README.es.md))
+- 19 · Identidad visual: completado ([especificación](specs/visual-identity/README.es.md))
 - 20 · README y presentación del repositorio: en curso ([especificación](specs/repository-presentation/README.es.md))
 - 21 · Release final v1.0.0: planificado
 

@@ -5,6 +5,7 @@
 ## Sin publicar
 
 - Candidato del Sprint 20: README en el estándar del Learning Hub en tres idiomas, una página generada con las 106 entradas y una comprobación sin conexión de títulos, enlaces, conteos y versiones; ninguna dependencia nueva.
+- Sprint 19 fusionado (`38cf858`).
 - Candidato del Sprint 19: identidad visual V1, con un rayo rosa elegido por el mantenedor, 22 archivos originales, 21 badges compartidos y una comprobación sin conexión de archivos, origen y números de la tarjeta; ninguna dependencia nueva.
 - Sprint 18 fusionado (`022fcc1`).
 - Candidato del Sprint 18: revisión final del currículo en los tres idiomas, con cuatro correcciones en las lecciones (una de ellas sobre CORS con credenciales), y una comprobación de solo lectura de idiomas, direcciones y texto sin terminar en el CI; ninguna dependencia nueva.

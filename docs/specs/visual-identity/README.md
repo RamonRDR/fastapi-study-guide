@@ -18,15 +18,19 @@ Not verified: how each site shows the preview image, which the maintainer must u
 
 ## Acceptance criteria
 
-- [ ] AC-19.01 · Previous sprint closure recorded and governance unchanged
-- [ ] AC-19.02 · Art chosen by the maintainer before the implementation
-- [ ] AC-19.03 · Same geometry and layout of the other guides
-- [ ] AC-19.04 · 22 original files, in SVG and PNG, with the approved sizes
-- [ ] AC-19.05 · 21 shared badges equal to their source
-- [ ] AC-19.06 · Origin and SHA-256 of each file recorded
-- [ ] AC-19.07 · SVG files without scripts, external addresses or live text
-- [ ] AC-19.08 · Numbers of the card compared with the curriculum
-- [ ] AC-19.09 · Page of the assets in three languages, with authorship and licenses
-- [ ] AC-19.10 · Tests of the check for changed, missing and extra files
-- [ ] AC-19.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
-- [ ] AC-19.12 · Authorized squash and post-merge closure
+- [x] AC-19.01 · Previous sprint closure recorded and governance unchanged
+- [x] AC-19.02 · Art chosen by the maintainer before the implementation
+- [x] AC-19.03 · Same geometry and layout of the other guides
+- [x] AC-19.04 · 22 original files, in SVG and PNG, with the approved sizes
+- [x] AC-19.05 · 21 shared badges equal to their source
+- [x] AC-19.06 · Origin and SHA-256 of each file recorded
+- [x] AC-19.07 · SVG files without scripts, external addresses or live text
+- [x] AC-19.08 · Numbers of the card compared with the curriculum
+- [x] AC-19.09 · Page of the assets in three languages, with authorship and licenses
+- [x] AC-19.10 · Tests of the check for changed, missing and extra files
+- [x] AC-19.11 · Required checks with actual logs, Codex Review on exact HEAD and separate audit
+- [x] AC-19.12 · Authorized squash and post-merge closure
+
+## Closure
+
+PR #21 (HEAD `595a3f8`) passed the required checks (run 51202849098, attempt 1), Codex Review on its exact HEAD with no findings, and the separate audit. It was squashed with explicit authorization as `38cf8587abc72f60ce8a8ea9f659585c80dfc0fd` (tree `88e1dc3240a2ca7f5bccea3cb009c3c5c3ccdb8f`). Post-merge CI passed (run 51204284530, attempt 1).

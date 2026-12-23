@@ -18,15 +18,19 @@ Não verificados: como cada site mostra a imagem de preview, que o mantenedor pr
 
 ## Critérios de aceite
 
-- [ ] AC-19.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-19.02 · Arte escolhida pelo mantenedor antes da implementação
-- [ ] AC-19.03 · Mesma geometria e desenho dos outros guias
-- [ ] AC-19.04 · 22 arquivos originais, em SVG e PNG, com os tamanhos aprovados
-- [ ] AC-19.05 · 21 badges compartilhados iguais à origem
-- [ ] AC-19.06 · Origem e SHA-256 de cada arquivo registrados
-- [ ] AC-19.07 · Arquivos SVG sem scripts, endereços externos ou texto vivo
-- [ ] AC-19.08 · Números do card comparados com o currículo
-- [ ] AC-19.09 · Página dos arquivos em três idiomas, com autoria e licenças
-- [ ] AC-19.10 · Testes da verificação para arquivos alterados, ausentes e a mais
-- [ ] AC-19.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
-- [ ] AC-19.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-19.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-19.02 · Arte escolhida pelo mantenedor antes da implementação
+- [x] AC-19.03 · Mesma geometria e desenho dos outros guias
+- [x] AC-19.04 · 22 arquivos originais, em SVG e PNG, com os tamanhos aprovados
+- [x] AC-19.05 · 21 badges compartilhados iguais à origem
+- [x] AC-19.06 · Origem e SHA-256 de cada arquivo registrados
+- [x] AC-19.07 · Arquivos SVG sem scripts, endereços externos ou texto vivo
+- [x] AC-19.08 · Números do card comparados com o currículo
+- [x] AC-19.09 · Página dos arquivos em três idiomas, com autoria e licenças
+- [x] AC-19.10 · Testes da verificação para arquivos alterados, ausentes e a mais
+- [x] AC-19.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
+- [x] AC-19.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #21 (HEAD `595a3f8`) passou nos checks obrigatórios (run 51202849098, tentativa 1), no Codex Review do HEAD exato sem achados e na auditoria separada. Foi mergeado por squash com autorização explícita como `38cf8587abc72f60ce8a8ea9f659585c80dfc0fd` (tree `88e1dc3240a2ca7f5bccea3cb009c3c5c3ccdb8f`). O CI pós-merge passou (run 51204284530, tentativa 1).

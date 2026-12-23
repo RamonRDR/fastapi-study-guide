@@ -18,15 +18,19 @@ Sin verificar: cómo muestra cada sitio la imagen de vista previa, que el manten
 
 ## Criterios de aceptación
 
-- [ ] AC-19.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
-- [ ] AC-19.02 · Arte elegido por el mantenedor antes de la implementación
-- [ ] AC-19.03 · Misma geometría y diseño de las otras guías
-- [ ] AC-19.04 · 22 archivos originales, en SVG y PNG, con los tamaños aprobados
-- [ ] AC-19.05 · 21 badges compartidos iguales a su origen
-- [ ] AC-19.06 · Origen y SHA-256 de cada archivo registrados
-- [ ] AC-19.07 · Archivos SVG sin scripts, direcciones externas ni texto vivo
-- [ ] AC-19.08 · Números de la tarjeta comparados con el currículo
-- [ ] AC-19.09 · Página de los archivos en tres idiomas, con autoría y licencias
-- [ ] AC-19.10 · Pruebas de la comprobación para archivos modificados, ausentes y de más
-- [ ] AC-19.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
-- [ ] AC-19.12 · Squash autorizado y cierre posterior al merge
+- [x] AC-19.01 · Cierre del sprint anterior registrado y gobernanza sin cambios
+- [x] AC-19.02 · Arte elegido por el mantenedor antes de la implementación
+- [x] AC-19.03 · Misma geometría y diseño de las otras guías
+- [x] AC-19.04 · 22 archivos originales, en SVG y PNG, con los tamaños aprobados
+- [x] AC-19.05 · 21 badges compartidos iguales a su origen
+- [x] AC-19.06 · Origen y SHA-256 de cada archivo registrados
+- [x] AC-19.07 · Archivos SVG sin scripts, direcciones externas ni texto vivo
+- [x] AC-19.08 · Números de la tarjeta comparados con el currículo
+- [x] AC-19.09 · Página de los archivos en tres idiomas, con autoría y licencias
+- [x] AC-19.10 · Pruebas de la comprobación para archivos modificados, ausentes y de más
+- [x] AC-19.11 · Checks obligatorios con logs reales, Codex Review en el HEAD exacto y auditoría separada
+- [x] AC-19.12 · Squash autorizado y cierre posterior al merge
+
+## Cierre
+
+El PR #21 (HEAD `595a3f8`) pasó los checks obligatorios (run 51202849098, intento 1), el Codex Review del HEAD exacto sin hallazgos y la auditoría separada. Se fusionó por squash con autorización explícita como `38cf8587abc72f60ce8a8ea9f659585c80dfc0fd` (tree `88e1dc3240a2ca7f5bccea3cb009c3c5c3ccdb8f`). El CI posterior al merge pasó (run 51204284530, intento 1).
