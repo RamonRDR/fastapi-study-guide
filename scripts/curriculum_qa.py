@@ -26,6 +26,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from scripts.presentation import allowed_urls, html_lines
 from scripts.validate import ROOT
 
 LOCALES = ("en", "pt-BR", "es")
@@ -60,14 +61,6 @@ PLACEHOLDER_HOSTS = {"host"}
 SQLITE = re.compile(r"sqlite://(?:/[A-Za-z0-9_-]+\.db)?")
 # The only address of the internet that a reader is asked to clone.
 REPOSITORY = "https://github.com/RamonRDR/fastapi-study-guide.git"
-
-
-def allowed_urls(path):
-    return set()
-
-
-def html_lines(path, text):
-    return set()
 
 
 def tracked_markdown(root):

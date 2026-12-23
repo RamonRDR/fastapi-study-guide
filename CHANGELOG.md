@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Sprint 20 candidate: README in the standard of the Learning Hub in three languages, a generated page with the 106 entries and an offline check of titles, links, counts and versions; no new dependency.
+- Sprint 19 merged (`38cf858`).
 - Sprint 19 candidate: visual identity V1, with a pink lightning bolt chosen by the maintainer, 22 original files, 21 shared badges and an offline check of files, origin and card numbers; no new dependency.
 - Sprint 18 merged (`022fcc1`).
 - Sprint 18 candidate: final review of the curriculum in three languages, with four corrections in the lessons (one of them about CORS with credentials), and a read-only check of languages, addresses and unfinished text in CI; no new dependency.

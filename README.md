@@ -2,160 +2,142 @@
 
 [English](README.md) · [Português](docs/localized/README.pt-BR.md) · [Español](docs/localized/README.es.md)
 
-**Study. Understand. Practice.**
+<div align="center">
 
-A free, independent and trilingual FastAPI guide from Ramon Rodriguez Learning Hub: path operations and routing, Pydantic models and validation, dependency injection, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, testing basics, async work, and OpenAPI contracts. Practice builds a local inventory API on your own machine, bound to `127.0.0.1`, with SQLite and fictional data.
+### Study. Understand. Practice.
 
-Status: in development. No release yet; the 13 modules, M00 to M12, are published.
+<img src="docs/assets/learning-hub/banner.png" alt="Ramon Rodriguez Learning Hub, FastAPI Study Guide. Pink lightning bolt inside cyan code braces and hexagon, with an open book. Study. Understand. Practice." width="100%" />
 
-## Start here: M00 · Getting Started & Environment
+<p align="center"><strong>Choose your language</strong><br/><sub>Available in 3 languages</sub></p>
+<p align="center">
+  <a href="README.md"><img src="docs/assets/language-badges/language-en-v2.svg" alt="English (EN)" width="207" height="34" /></a>
+  <a href="docs/localized/README.pt-BR.md"><img src="docs/assets/language-badges/language-pt-br-v2.svg" alt="Português do Brasil (PT-BR)" width="207" height="34" /></a>
+  <a href="docs/localized/README.es.md"><img src="docs/assets/language-badges/language-es-v2.svg" alt="Español (ES)" width="207" height="34" /></a>
+</p>
 
-1. [What FastAPI Is](modules/m00/what-is-fastapi/README.md)
-2. [Python, Virtual Environments and Pinned Dependencies](modules/m00/python-environment/README.md)
-3. [ASGI and the Uvicorn Server](modules/m00/asgi-and-uvicorn/README.md)
-4. [Your First FastAPI Application](modules/m00/first-application/README.md)
-5. [Interactive Docs: Swagger UI and ReDoc](modules/m00/interactive-docs/README.md)
-6. [Project Layout and the Inventory Service](modules/m00/project-layout/README.md)
-7. [Auto-reload, Logs and Debugging](modules/m00/reload-and-debugging/README.md)
-8. [Calling Your API with curl and Python](modules/m00/calling-your-api/README.md)
+<!-- learning-hub:start -->
+<p align="center"><strong>Ramon Rodriguez Learning Hub</strong><br/><sub>Study. Understand. Practice.</sub></p>
+<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/README.md"><img src="docs/assets/learning-hub/badge-en.svg" alt="Explore Learning Hub" width="207" height="34" /></a></p>
+<p align="center">
+  <a href="https://github.com/RamonRDR/python-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-python-en.svg" alt="Study Python" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/git-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-git-en.svg" alt="Study Git" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/sql-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-sql-en.svg" alt="Study SQL" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/terminal-cli-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-terminal-en.svg" alt="Study Terminal" width="207" height="34" /></a>
+  <a href="https://github.com/RamonRDR/http-api-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-http-api-en.svg" alt="Study HTTP &amp; API" width="207" height="34" /></a>
+  <a href="README.md" title="Current guide"><img src="docs/assets/learning-hub/study-fastapi-en.svg" alt="Study FastAPI (Current guide)" width="207" height="34" /></a>
+  <br/><sub>Current guide: FastAPI</sub>
+</p>
+<!-- learning-hub:end -->
 
-## M01 · Path Operations & Routing
+<p align="center"><sub>Created and maintained by Ramon Rodriguez</sub></p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/ramon-e-rodriguez/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2" /></a>
+  <a href="https://ramonrodriguez.com.br/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-334155" /></a>
+  <a href="https://rdrlabs.com.br/"><img alt="RDR Labs" src="https://img.shields.io/badge/RDR%20Labs-0F766E" /></a>
+  <a href="https://github.com/RamonRDR"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-24292F" /></a>
+</p>
 
-1. [Path Operations and HTTP Methods](modules/m01/path-operations/README.md)
-2. [Path Parameters and Type Conversion](modules/m01/path-parameters/README.md)
-3. [Query Parameters, Defaults and Optional Values](modules/m01/query-parameters/README.md)
-4. [Validating Parameters with Path and Query](modules/m01/parameter-validation/README.md)
-5. [Receiving a Request Body](modules/m01/request-body-basics/README.md)
-6. [Choosing Status Codes](modules/m01/status-codes/README.md)
-7. [Reading Headers and Cookies](modules/m01/headers-and-cookies/README.md)
-8. [Route Order, Conflicts and Method Semantics](modules/m01/route-order-and-methods/README.md)
+<hr />
 
-## M02 · Pydantic Models & Validation
+<!-- technical-badges:start -->
+<p align="center"><strong>Technology &amp; Continuous Integration</strong></p>
+<p align="center">
+  <a href="requirements/runtime.txt"><img alt="FastAPI 0.168.4" src="https://img.shields.io/badge/FastAPI-0.168.4-BE185D" /></a>
+  <a href="requirements/runtime.txt"><img alt="Pydantic 2.14.4" src="https://img.shields.io/badge/Pydantic-2.14.4-BE185D" /></a>
+  <a href="requirements/runtime.txt"><img alt="SQLAlchemy 2.1.10" src="https://img.shields.io/badge/SQLAlchemy-2.1.10-176B87" /></a>
+  <a href="docs/adr/0010-platform-compatibility.md"><img alt="Platforms Ubuntu · Windows · macOS" src="https://img.shields.io/badge/Platforms-Ubuntu%20%C2%B7%20Windows%20%C2%B7%20macOS-334155" /></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml"><img alt="GitHub Actions Quality" src="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml/badge.svg?branch=main" /></a>
+</p>
 
-1. [Pydantic v2 Models](modules/m02/pydantic-basics/README.md)
-2. [Field Types and Constraints](modules/m02/field-types-and-constraints/README.md)
-3. [Nested Models and Collections](modules/m02/nested-models/README.md)
-4. [Field and Model Validators](modules/m02/validators/README.md)
-5. [Separate Input and Output Models](modules/m02/input-output-models/README.md)
-6. [Filtering Output with response_model](modules/m02/response-model/README.md)
-7. [Reading Validation Errors (422)](modules/m02/validation-errors/README.md)
-8. [Serialization, Aliases and JSON Mode](modules/m02/serialization/README.md)
-9. [Partial Updates with PATCH](modules/m02/partial-updates/README.md)
+<hr />
 
-## M03 · Dependencies & App Structure
+<p align="center"><strong>Tools &amp; Dependencies</strong></p>
+<p align="center">
+  <a href=".github/workflows/quality.yml"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB" /></a>
+  <a href="requirements/runtime.txt"><img alt="Dependencies exact versions and hashes" src="https://img.shields.io/badge/Dependencies-exact%20versions%20and%20hashes-176B87" /></a>
+  <img alt="No third-party API" src="https://img.shields.io/badge/Third--party%20API-none-334155" />
+</p>
 
-1. [Dependency Injection with Depends](modules/m03/dependency-injection/README.md)
-2. [Class Dependencies and Dependencies with yield](modules/m03/class-and-yield-dependencies/README.md)
-3. [Sub-dependencies, Caching and Annotated Aliases](modules/m03/sub-dependencies/README.md)
-4. [Organizing with APIRouter](modules/m03/routers/README.md)
-5. [Settings and Environment Variables](modules/m03/settings/README.md)
-6. [Lifespan: Startup and Shutdown](modules/m03/lifespan/README.md)
-7. [Separating Routes, Services and Repositories](modules/m03/service-layer/README.md)
+<hr />
 
-## M04 · Errors & Responses
+<p align="center"><strong>Testing &amp; Execution</strong></p>
+<p align="center">
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Ubuntu 162 PASS" src="https://img.shields.io/badge/Ubuntu-162%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Windows 162 PASS" src="https://img.shields.io/badge/Windows-162%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/workflows/quality.yml"><img alt="macOS weekly run" src="https://img.shields.io/badge/macOS-weekly%20run-334155" /></a>
+</p>
 
-1. [Raising HTTPException](modules/m04/http-exception/README.md)
-2. [Custom Exception Handlers](modules/m04/exception-handlers/README.md)
-3. [A Consistent Error Contract](modules/m04/error-contract/README.md)
-4. [Response Classes and Media Types](modules/m04/response-classes/README.md)
-5. [Response Headers and Location](modules/m04/response-headers/README.md)
-6. [Pagination, Filtering and Sorting](modules/m04/pagination/README.md)
-7. [Empty and Conditional Responses](modules/m04/conditional-responses/README.md)
+<hr />
 
-## M05 · Persistence, ORM & Migrations
+<p align="center"><strong>Documentation &amp; Repository Integrity</strong></p>
+<p align="center">
+  <a href="scripts/curriculum_qa.py"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Curriculum QA PASS" src="https://img.shields.io/badge/Curriculum%20QA-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Learning Hub contract PASS" src="https://img.shields.io/badge/Learning%20Hub%20contract-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530"><img alt="Visual assets PASS" src="https://img.shields.io/badge/Visual%20assets-PASS-2E7D32" /></a>
+</p>
 
-1. [SQLite and SQLAlchemy 2.x](modules/m05/sqlite-and-sqlalchemy/README.md)
-2. [Declarative ORM Models](modules/m05/orm-models/README.md)
-3. [One Session per Request](modules/m05/session-per-request/README.md)
-4. [CRUD with select, insert, update and delete](modules/m05/crud-statements/README.md)
-5. [Relationships and Loading Strategies](modules/m05/relationships/README.md)
-6. [Transactions, Constraints and Integrity Errors](modules/m05/transactions-and-integrity/README.md)
-7. [From ORM Objects to Response Models](modules/m05/orm-to-response-models/README.md)
-8. [Migrations with Alembic](modules/m05/alembic-migrations/README.md)
-9. [Evolving Data Safely](modules/m05/data-evolution/README.md)
+<hr />
 
-## M06 · Authentication, Authorization & Security
+<p align="center"><strong>Engineering &amp; Development</strong></p>
+<p align="center">
+  <a href="projects/inventory-crud-api/README.md"><img alt="Practical projects 8" src="https://img.shields.io/badge/Practical%20projects-8-BE185D" /></a>
+  <a href="docs/specs/project-foundation/specification.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-BE185D" /></a>
+  <a href="reference/path-operation-parameters/README.md"><img alt="Reference entries 100" src="https://img.shields.io/badge/Reference%20entries-100-BE185D" /></a>
+</p>
 
-1. [Security Fundamentals for APIs](modules/m06/security-fundamentals/README.md)
-2. [Password Hashing](modules/m06/password-hashing/README.md)
-3. [The OAuth2 Password Flow](modules/m06/oauth2-password-flow/README.md)
-4. [Issuing and Validating Tokens](modules/m06/tokens/README.md)
-5. [The Current User Dependency](modules/m06/current-user/README.md)
-6. [Scopes and Role-Based Authorization](modules/m06/scopes-and-roles/README.md)
-7. [API Keys and Security Headers](modules/m06/api-keys-and-security-headers/README.md)
-8. [CORS Configuration](modules/m06/cors/README.md)
-9. [Secrets, Rate Limits and Hardening](modules/m06/secrets-and-hardening/README.md)
+<sub>Verified quality snapshot: <a href="https://github.com/RamonRDR/fastapi-study-guide/actions/runs/51204284530">GitHub Actions run 51204284530</a> on tree 88e1dc32, main 38cf858, 2026-12-23 UTC. Counts are snapshots, not live metrics. Ubuntu and Windows run the same 162 tests, 129 of the repository and 33 with FastAPI; do not sum the systems. macOS runs once a week and before each release.</sub>
+<!-- technical-badges:end -->
 
-## M07 · Testing FastAPI Apps
+</div>
 
-1. [A Testing Strategy for APIs](modules/m07/testing-strategy/README.md)
-2. [Testing with TestClient](modules/m07/test-client/README.md)
-3. [Dependency Overrides](modules/m07/dependency-overrides/README.md)
-4. [Testing with an Isolated Database](modules/m07/database-tests/README.md)
-5. [Testing Authentication and Authorization](modules/m07/testing-auth/README.md)
-6. [Fixtures, Factories and Fictional Data](modules/m07/fixtures-and-factories/README.md)
-7. [Contract and Regression Tests](modules/m07/contract-regression-tests/README.md)
+A free, independent guide to FastAPI in English, Brazilian Portuguese and Spanish. Study path operations and routing, Pydantic models and validation, dependencies, errors and responses, persistence with SQLAlchemy and Alembic, authentication and authorization, tests, async work and OpenAPI contracts, then apply them in projects and technical interview practice.
 
-## M08 · Async, Background Tasks & Performance
+## How to study
 
-1. [Sync or Async Path Operations](modules/m08/sync-vs-async/README.md)
-2. [The Event Loop and Blocking Calls](modules/m08/event-loop-and-blocking/README.md)
-3. [Background Tasks](modules/m08/background-tasks/README.md)
-4. [Streaming and Large Responses](modules/m08/streaming-responses/README.md)
-5. [Middleware and Request Timing](modules/m08/middleware/README.md)
-6. [Measuring Performance](modules/m08/measuring-performance/README.md)
-7. [Workers, Concurrency and Limits](modules/m08/workers-and-concurrency/README.md)
+Start with M00 and follow the sequence below: the [full curriculum](docs/curriculum.md) lists every entry. Read the lesson, run its example, then complete the exercise in the `start` folder and compare it with `solution`. Use M10 for projects, M11 for reference and M12 for quizzes, challenges and interview practice.
 
-## M09 · OpenAPI, Contracts & Versioning
+## Prerequisites
 
-1. [How FastAPI Generates OpenAPI](modules/m09/openapi-generation/README.md)
-2. [Documenting Operations](modules/m09/documenting-operations/README.md)
-3. [Customizing the OpenAPI Document](modules/m09/customizing-openapi/README.md)
-4. [Reviewing a Contract Change](modules/m09/contract-review/README.md)
-5. [API Versioning Strategies](modules/m09/versioning-strategies/README.md)
-6. [Deprecation and Sunset](modules/m09/deprecation/README.md)
-7. [GraphQL and WebSockets in Brief](modules/m09/graphql-and-websockets/README.md)
+You can read the guide in a browser. To run the examples, you need Git, Python 3.12 and curl (`curl.exe` on Windows): [M00 shows the setup](modules/m00/python-environment/README.md), with a virtual environment and the exact versions of the libraries. Everything runs on your own machine, on `127.0.0.1`, with SQLite and fictional data. No paid service or third-party API is required.
 
-## M10 · Practical Projects
+## Learning roadmap
 
-1. [Inventory CRUD API](projects/inventory-crud-api/README.md) · Junior
-2. [Validation & Error Contract](projects/validation-error-contract/README.md) · Junior
-3. [Persistent Catalog with SQLite](projects/persistent-catalog-sqlite/README.md) · Junior
-4. [Authenticated Inventory](projects/authenticated-inventory/README.md) · Mid-level
-5. [Migrations & Data Evolution](projects/migrations-data-evolution/README.md) · Mid-level
-6. [Tested Service Layer](projects/tested-service-layer/README.md) · Mid-level
-7. [Versioned Public Contract](projects/versioned-public-contract/README.md) · Senior
-8. [Production Readiness Review](projects/production-readiness-review/README.md) · Senior
+<table align="center">
+<thead><tr><th scope="col">ID</th><th scope="col">Module</th><th scope="col">First entry</th><th scope="col">Entries</th></tr></thead>
+<tbody>
+  <tr><td>M00</td><td>Getting Started &amp; Environment</td><td><a href="modules/m00/what-is-fastapi/README.md">What FastAPI Is</a></td><td align="right">8</td></tr>
+  <tr><td>M01</td><td>Path Operations &amp; Routing</td><td><a href="modules/m01/path-operations/README.md">Path Operations and HTTP Methods</a></td><td align="right">8</td></tr>
+  <tr><td>M02</td><td>Pydantic Models &amp; Validation</td><td><a href="modules/m02/pydantic-basics/README.md">Pydantic v2 Models</a></td><td align="right">9</td></tr>
+  <tr><td>M03</td><td>Dependencies &amp; App Structure</td><td><a href="modules/m03/dependency-injection/README.md">Dependency Injection with Depends</a></td><td align="right">7</td></tr>
+  <tr><td>M04</td><td>Errors &amp; Responses</td><td><a href="modules/m04/http-exception/README.md">Raising HTTPException</a></td><td align="right">7</td></tr>
+  <tr><td>M05</td><td>Persistence, ORM &amp; Migrations</td><td><a href="modules/m05/sqlite-and-sqlalchemy/README.md">SQLite and SQLAlchemy 2.x</a></td><td align="right">9</td></tr>
+  <tr><td>M06</td><td>Authentication, Authorization &amp; Security</td><td><a href="modules/m06/security-fundamentals/README.md">Security Fundamentals for APIs</a></td><td align="right">9</td></tr>
+  <tr><td>M07</td><td>Testing FastAPI Apps</td><td><a href="modules/m07/testing-strategy/README.md">A Testing Strategy for APIs</a></td><td align="right">7</td></tr>
+  <tr><td>M08</td><td>Async, Background Tasks &amp; Performance</td><td><a href="modules/m08/sync-vs-async/README.md">Sync or Async Path Operations</a></td><td align="right">7</td></tr>
+  <tr><td>M09</td><td>OpenAPI, Contracts &amp; Versioning</td><td><a href="modules/m09/openapi-generation/README.md">How FastAPI Generates OpenAPI</a></td><td align="right">7</td></tr>
+  <tr><td>M10</td><td>Practical Projects</td><td><a href="projects/inventory-crud-api/README.md">Inventory CRUD API</a></td><td align="right">8</td></tr>
+  <tr><td>M11</td><td>FastAPI Reference</td><td><a href="reference/path-operation-parameters/README.md">Path Operation Parameters</a></td><td align="right">12</td></tr>
+  <tr><td>M12</td><td>Practice &amp; Technical Interviews</td><td><a href="quizzes/junior/README.md">Junior Quiz</a></td><td align="right">8</td></tr>
+</tbody>
+</table>
 
-## M11 · FastAPI Reference
+Modules: 13 · Published entries: 106 · Projects: 8 · Quizzes: 36 · Challenges: 12 · Interview questions: 24 · Mock interviews: 3
 
-1. [Path Operation Parameters](reference/path-operation-parameters/README.md)
-2. [Pydantic Field Options](reference/pydantic-field-options/README.md)
-3. [Dependency Patterns](reference/dependency-patterns/README.md)
-4. [Response Classes](reference/response-classes/README.md)
-5. [Status Codes and Helpers](reference/status-helpers/README.md)
-6. [Exceptions and Handlers](reference/exceptions-and-handlers/README.md)
-7. [Security Utilities](reference/security-utilities/README.md)
-8. [Application and Router Options](reference/app-and-router-options/README.md)
-9. [Middleware](reference/middleware/README.md)
-10. [Testing Utilities](reference/testing-utilities/README.md)
-11. [SQLAlchemy Patterns](reference/sqlalchemy-patterns/README.md)
-12. [Uvicorn Options](reference/uvicorn-options/README.md)
+Status: version 1.0.0 in preparation, no release yet.
 
-## M12 · Practice & Technical Interviews
+## Visual identity
 
-1. [Junior Quiz](quizzes/junior/README.md)
-2. [Mid-level Quiz](quizzes/mid/README.md)
-3. [Senior Quiz](quizzes/senior/README.md)
-4. [Challenges](challenges/README.md)
-5. [Technical Interview Questions](interviews/questions/README.md)
-6. [Junior Mock Interview](interviews/mocks/junior/README.md)
-7. [Mid-level Mock Interview](interviews/mocks/mid/README.md)
-8. [Senior Mock Interview](interviews/mocks/senior/README.md)
+The [V1 visual identity](docs/assets/learning-hub/README.md) documents the lightning bolt mark, credits and downloads.
 
-## Project
+## Resources
 
-- [Roadmap](docs/roadmap.md)
-- [Specification](docs/specs/project-foundation/specification.md)
+- [Sprint roadmap](docs/roadmap.md)
+- [Project specification](docs/specs/project-foundation/specification.md)
+- [Python environment setup](modules/m00/python-environment/README.md)
+- [Guide authors](AUTHORS.md)
 - [Contributing](CONTRIBUTING.md)
 - [MIT License](LICENSE)
+
+Ramon Rodriguez maintains this independent project. It is not affiliated with or endorsed by the authors of FastAPI or of the other tools.
