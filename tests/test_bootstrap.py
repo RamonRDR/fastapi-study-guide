@@ -139,7 +139,7 @@ class BootstrapTests(unittest.TestCase):
                          "scripts/learning_hub_consumer.py", "tests/test_learning_hub_consumer.py",
                          "scripts/curriculum_qa.py", "tests/test_curriculum_qa.py",
                          "scripts/validate_assets.py", "tests/test_validate_assets.py",
-                         "scripts/presentation.py", "tests/test_presentation.py"):
+                         "scripts/presentation.py", "tests/test_presentation.py", "tests/test_release.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):

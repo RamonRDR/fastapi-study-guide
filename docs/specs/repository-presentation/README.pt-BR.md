@@ -20,15 +20,19 @@ Não verificados: as imagens do shields.io e do GitHub, que vêm de fora do repo
 
 ## Critérios de aceite
 
-- [ ] AC-20.01 · Encerramento da sprint anterior registrado e governança inalterada
-- [ ] AC-20.02 · README em três idiomas com a mesma estrutura
-- [ ] AC-20.03 · Slogan, banner, botões de idioma e links para o Learning Hub e os guias
-- [ ] AC-20.04 · Badges técnicos com evidência verificável e sem afirmação falsa
-- [ ] AC-20.05 · Tabela com os 13 módulos, primeiras entradas e contagens do manifesto
-- [ ] AC-20.06 · Página com as 106 entradas em três idiomas
-- [ ] AC-20.07 · Como estudar, pré-requisitos e uso seguro explicados
-- [ ] AC-20.08 · Sem alegação de afiliação, com autoria e licença visíveis
-- [ ] AC-20.09 · HTML e endereços externos limitados às partes geradas exatas
-- [ ] AC-20.10 · Testes da verificação para partes alteradas, ausentes e duplicadas
-- [ ] AC-20.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
-- [ ] AC-20.12 · Squash autorizado e encerramento pós-merge
+- [x] AC-20.01 · Encerramento da sprint anterior registrado e governança inalterada
+- [x] AC-20.02 · README em três idiomas com a mesma estrutura
+- [x] AC-20.03 · Slogan, banner, botões de idioma e links para o Learning Hub e os guias
+- [x] AC-20.04 · Badges técnicos com evidência verificável e sem afirmação falsa
+- [x] AC-20.05 · Tabela com os 13 módulos, primeiras entradas e contagens do manifesto
+- [x] AC-20.06 · Página com as 106 entradas em três idiomas
+- [x] AC-20.07 · Como estudar, pré-requisitos e uso seguro explicados
+- [x] AC-20.08 · Sem alegação de afiliação, com autoria e licença visíveis
+- [x] AC-20.09 · HTML e endereços externos limitados às partes geradas exatas
+- [x] AC-20.10 · Testes da verificação para partes alteradas, ausentes e duplicadas
+- [x] AC-20.11 · Checks obrigatórios com logs reais, Codex Review no HEAD exato e auditoria separada
+- [x] AC-20.12 · Squash autorizado e encerramento pós-merge
+
+## Encerramento
+
+O PR #22 (HEAD `24abc0e`) passou nos checks obrigatórios (run 51205374804, tentativa 1), no Codex Review do HEAD exato depois de um achado corrigido e na auditoria separada. Foi mergeado por squash com autorização explícita como `126aba1372d3c5904c00fcbb4de8add9a044858b` (tree `ae97e236e7ce845574576f71a4615c3f8789d04c`). O CI pós-merge passou (run 51206407283, tentativa 1).
