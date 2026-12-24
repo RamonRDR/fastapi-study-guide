@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-FastAPI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, Terminal & CLI Study Guide v1.0.0 and HTTP & API Study Guide v1.0.0. These optional references connect published FastAPI v1.0.0 topics to the other guides. Every guide remains independently usable; lessons, manifests and tags do not change.
+FastAPI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, Terminal & CLI Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 and Software Testing Study Guide v1.0.0. These optional references connect published FastAPI v1.0.0 topics to the other guides. Every guide remains independently usable; lessons, manifests and tags do not change.
 
 ## Python
 
@@ -68,6 +68,19 @@ FastAPI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub toge
 | OpenAPI | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m09/openapi-generation/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/openapi-reading/README.md) |
 | API versions | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m09/versioning-strategies/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/versioning/README.md) |
 | Independent integration contracts | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+## Software Testing
+
+| Topic | FastAPI source (v1.0.0) | Software Testing complement (v1.0.0) |
+| --- | --- | --- |
+| API tests with TestClient | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/test-client/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/api-tests/README.md) |
+| Fixtures and data factories | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/fixtures-and-factories/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m03/data-factories/README.md) |
+| Replacing dependencies | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/dependency-overrides/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m04/dependencies-as-parameters/README.md) |
+| Database tests | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/database-tests/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/sqlite-isolation/README.md) |
+| Contract tests | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/contract-regression-tests/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/contract-between-layers/README.md) |
+| Test strategy | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/testing-strategy/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m08/risk-based-strategy/README.md) |
+| Invalid data | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m02/validation-errors/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m02/negative-cases/README.md) |
+| Independent integration contracts | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.md) |
 
 The pairs are the same in the registers of the other guides. Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
 

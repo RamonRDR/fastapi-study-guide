@@ -29,7 +29,8 @@ OWN = {
 }
 SHARED = {
     HUB / f"{prefix}-{locale}.svg"
-    for prefix in ("badge", "study-python", "study-git", "study-sql", "study-terminal", "study-http-api")
+    for prefix in ("badge", "study-python", "study-git", "study-sql", "study-terminal", "study-http-api",
+                   "study-software-testing")
     for locale in LOCALES
 } | {LANG / f"language-{locale}-v2.svg" for locale in LOCALES}
 LEGACY_TEXT = {p for p in SHARED if p.parent == LANG or p.stem.startswith("study-python-")}

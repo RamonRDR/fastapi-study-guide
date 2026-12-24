@@ -10,7 +10,7 @@
   },
   "sharedSource": {
     "repository": "RamonRDR/learning-hub",
-    "revision": "9a8fc23e0d4db566fcafd2fe4ab45dc589e076ea"
+    "revision": "abe06c460744e2404e6c63add3dea6f2de4d955b"
   },
   "sharedCopies": {
     "docs/assets/language-badges/language-en-v2.svg": "83b8396dab24f70a11392abcab179b2f3986a0b0c1d593df34f2c6fca8739f40",
@@ -28,6 +28,9 @@
     "docs/assets/learning-hub/study-python-en.svg": "665258f974609fd88abb0000119ab29eb747fc2174a9b01013c73c6fc5589653",
     "docs/assets/learning-hub/study-python-es.svg": "262931c97954a0b5a98e22a2125b967bcca5e62630e9c087526bfae96a59e133",
     "docs/assets/learning-hub/study-python-pt-br.svg": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a",
+    "docs/assets/learning-hub/study-software-testing-en.svg": "f116f10372c7e69712f3b23e3f3809a648d6dc6b35e91621c30f0338208a8553",
+    "docs/assets/learning-hub/study-software-testing-es.svg": "56f8d7b6ee04a68811f83ec6354f7057207d5824e7ccf3bc7b6fa5a88ecc0e36",
+    "docs/assets/learning-hub/study-software-testing-pt-br.svg": "6e17dc5699ed04cf1aa48581a21770ee69fe8b435f54897bac2263fa9b8031d3",
     "docs/assets/learning-hub/study-sql-en.svg": "d54684fe5f9b74a8610c0b6a661aa630fc7cf9c78f9c4549cbed0ea5400ccd8c",
     "docs/assets/learning-hub/study-sql-es.svg": "5a85bf40643e5f4fb7df626c36dc4a896135ad9ad938a237f1f98f13cc2ee4a2",
     "docs/assets/learning-hub/study-sql-pt-br.svg": "7ac6044aa4b90a1dabf572b66a68917fcf75cdfd2237d8cbf124b7c6182ea0f9",

@@ -66,8 +66,8 @@ REPOSITORY = "https://github.com/RamonRDR/fastapi-study-guide.git"
 RELATED = "docs/specs/learning-hub-foundation/related-guides"
 RELATED_URL = re.compile(
     r"(https://github\.com/RamonRDR/(?:python-study-guide/blob/v2\.0\.0"
-    r"|(?:git|sql|terminal-cli|http-api|fastapi)-study-guide/blob/v1\.0\.0)"
-    r"/(?:[a-z0-9-]+/)+(?:README|integration-contract))(|\.pt-BR|\.es)\.md")
+    r"|(?:git|sql|terminal-cli|http-api|fastapi|software-testing)-study-guide/blob/v1\.0\.0)"
+    r"/(?:[a-z0-9-]+/)+(?:README|(?:0007-)?integration-contract))(|\.pt-BR|\.es)\.md")
 
 
 def tracked_markdown(root):
