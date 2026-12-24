@@ -154,10 +154,13 @@ class CurriculumQaTests(unittest.TestCase):
         good = base + "sql-study-guide/blob/v1.0.0/modules/m07/transactions/README.es.md"
         self.assertEqual(qa.url_errors(page, good), [])
         self.assertEqual(qa.url_errors(page, base + "python-study-guide/blob/v2.0.0/functions/05-type-hints/README.es.md"), [])
+        contract = base + "software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.es.md"
+        self.assertEqual(qa.url_errors(page, contract), [])
         for path, url in (("README.md", good), (qa.RELATED + ".md", good), (page, good.replace(".es.md", ".md")),
                           (page, good.replace("v1.0.0", "main")), (page, good.replace("v1.0.0", "v2.0.0")),
                           (page, good.replace("sql-study-guide", "other")), (page, good.replace("RamonRDR", "someone")),
-                          (page, good.replace("modules", "..")), (page, good + "?raw=1")):
+                          (page, good.replace("modules", "..")), (page, good + "?raw=1"),
+                          (page, contract.replace("0007-", "0008-"))):
             with self.subTest(path=path, url=url):
                 self.assertEqual(len(qa.url_errors(path, url)), 1)
         # A different destination in one language is still a difference.

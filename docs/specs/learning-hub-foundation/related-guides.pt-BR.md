@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-O FastAPI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning Hub junto com o Python Study Guide v2.0.0, o Git Study Guide v1.0.0, o SQL Study Guide v1.0.0, o Terminal & CLI Study Guide v1.0.0 e o HTTP & API Study Guide v1.0.0. Estas referências opcionais conectam temas publicados do FastAPI v1.0.0 aos outros guias. Cada guia permanece independente; aulas, manifestos e tags não mudam.
+O FastAPI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning Hub junto com o Python Study Guide v2.0.0, o Git Study Guide v1.0.0, o SQL Study Guide v1.0.0, o Terminal & CLI Study Guide v1.0.0, o HTTP & API Study Guide v1.0.0 e o Software Testing Study Guide v1.0.0. Estas referências opcionais conectam temas publicados do FastAPI v1.0.0 aos outros guias. Cada guia permanece independente; aulas, manifestos e tags não mudam.
 
 ## Python
 
@@ -68,6 +68,19 @@ O FastAPI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning Hub jun
 | OpenAPI | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m09/openapi-generation/README.pt-BR.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/openapi-reading/README.pt-BR.md) |
 | Versões da API | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m09/versioning-strategies/README.pt-BR.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m04/versioning/README.pt-BR.md) |
 | Contratos de integração independentes | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) |
+
+## Software Testing
+
+| Tema | Origem FastAPI (v1.0.0) | Complemento Software Testing (v1.0.0) |
+| --- | --- | --- |
+| Testes de API com TestClient | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/test-client/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/api-tests/README.pt-BR.md) |
+| Fixtures e fábricas de dados | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/fixtures-and-factories/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m03/data-factories/README.pt-BR.md) |
+| Substituir dependências | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/dependency-overrides/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m04/dependencies-as-parameters/README.pt-BR.md) |
+| Testes com banco de dados | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/database-tests/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/sqlite-isolation/README.pt-BR.md) |
+| Testes de contrato | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/contract-regression-tests/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/contract-between-layers/README.pt-BR.md) |
+| Estratégia de testes | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m07/testing-strategy/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m08/risk-based-strategy/README.pt-BR.md) |
+| Dados inválidos | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m02/validation-errors/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m02/negative-cases/README.pt-BR.md) |
+| Contratos de integração independentes | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.pt-BR.md) |
 
 Os pares são os mesmos nos registros dos outros guias. Antes de cada atualização, verifique destinos das releases, paridade de idiomas e integridade canônica. Consumidores web devem usar os SHAs de conteúdo aprovados e contratos independentes, não estes links de apresentação.
 

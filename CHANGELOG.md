@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
+## Unreleased
+
+- Learning Hub update: the README hub block now also links Software Testing, and the [related guides register](docs/specs/learning-hub-foundation/related-guides.md) covers it. Lessons, catalogs, tags and releases are unchanged.
+
 ## 1.1.0
 
 [Release notes](docs/releases/v1.1.0.md)

@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
+## No publicado
+
+- Actualización del Learning Hub: el bloque del hub en el README ahora también enlaza Software Testing, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre esa guía. Las lecciones, los catálogos, las tags y las releases no cambian.
+
 ## 1.1.0
 
 [Notas de la release](../releases/v1.1.0.es.md)

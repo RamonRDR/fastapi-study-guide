@@ -22,4 +22,4 @@ The mark shows a pink lightning bolt, for speed, inside cyan braces, above a sma
 
 Ramon Rodriguez created the visual identity for the Learning Hub. Original artwork is covered by the repository [MIT license](../../../LICENSE). Inter 4.0 (SIL OFL 1.1) was converted to outlines. The static artwork uses English and the three study badges use their respective languages. FastAPI is the work of its own authors: the mark uses original shapes and does not suggest their support.
 
-The 21 shared badges preserve the source bytes, including the original text in the Python and language badges. See [asset provenance](../../specs/visual-identity/asset-provenance.json).
+The 24 shared badges preserve the source bytes, including the original text in the Python and language badges. See [asset provenance](../../specs/visual-identity/asset-provenance.json).
